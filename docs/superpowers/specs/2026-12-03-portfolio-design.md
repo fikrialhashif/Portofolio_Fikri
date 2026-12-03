@@ -139,3 +139,22 @@ Untuk 6 proyek lain, "masalah", "tantangan & solusi", "hasil", dan fitur rinci b
 
 ## 8. Diserahkan ke builder
 Pilihan font spesifik, nilai warna akhir (asal lolos AA), detail tata letak dan jarak, struktur komponen, slug proyek, isi kalimat "Tentang saya" (hanya dari fakta di dokumen ini), desain gambar OG, desain favicon.
+
+## Revisi 1 (2026-12-03): animasi lebih kaya dan badge 3D
+
+Fikri meminta animasi yang terasa seperti kedua referensi, dengan badge **3D sungguhan**. Pendekatan dipilih: **B**.
+
+| | Pendekatan | Trade-off |
+|---|---|---|
+| A | Three.js + fisika Rapier | Paling realistis; +600–700 KB, lambat di HP murah |
+| **B ✅** | **Three.js (React Three Fiber) + fisika tali ringan buatan sendiri** | 3D sungguhan (ketebalan, cahaya, sisi belakang), ±150–180 KB, dimuat belakangan |
+| C | 3D palsu dengan CSS | Paling ringan, tapi bukan 3D dan kaku |
+
+Yang ditambahkan:
+- **Badge 3D**: kartu ID bertali, bisa ditarik (mouse/jari) lalu berayun dan berputar memperlihatkan sisi belakang. Dimuat setelah halaman siap; sampai siap, dan jika WebGL tidak ada atau *reduce motion* aktif, kartu foto statis tetap tampil. Di HP, scroll vertikal tetap berjalan (canvas `touch-action: pan-y`). Render berhenti saat badge di luar layar.
+- **Scroll halus** (Lenis), mati di *reduce motion*; tautan anchor tetap memperhitungkan navbar.
+- **Nama muncul per huruf** saat halaman dibuka (CSS, selesai < 1,2 detik); pembaca layar membaca nama utuh.
+- **Kartu proyek melayang**: miring mengikuti kursor dan terangkat saat hover (hanya perangkat dengan mouse, mati di *reduce motion*).
+- **Muncul berurutan** (stagger) untuk daftar fitur, keahlian, dan kartu.
+
+Tetap berlaku: tidak menghalangi membaca, konten terlihat tanpa JS, kontras dan keyboard seperti sebelumnya.
