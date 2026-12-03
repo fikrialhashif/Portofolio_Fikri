@@ -1,0 +1,99 @@
+# Portofolio Fikri Al Hashif
+
+Website portofolio pribadi untuk melamar kerja sebagai Fullstack Software Engineer.
+Dibangun dengan Next.js (App Router), TypeScript, dan Tailwind CSS. Semua halaman dibuat statis, jadi cepat dan siap di-deploy ke Vercel.
+
+## Menjalankan di komputer sendiri
+
+Butuh Node.js 20 atau lebih baru.
+
+```bash
+npm install
+npm run dev
+```
+
+Buka http://localhost:3000.
+
+Perintah lain:
+
+| Perintah | Fungsi |
+|---|---|
+| `npm run build` | Membuat versi produksi (cek sebelum deploy) |
+| `npm start` | Menjalankan hasil build |
+| `npm test` | Menjalankan tes |
+| `npm run lint` / `npm run typecheck` | Cek kualitas kode |
+| `npm run check:content` | Menampilkan bagian proyek yang masih kosong |
+
+## Mengubah isi
+
+Semua teks ada di dua file. Kamu tidak perlu menyentuh file lain.
+
+- **`src/data/profile.ts`**: nama, tagline, "Tentang saya", kontak, pendidikan, pengalaman, keahlian, sertifikasi, organisasi, dan proyek kampus.
+- **`src/data/projects.ts`**: semua proyek magang. Urutan di file = urutan tampil. Hanya satu proyek boleh punya `featured: true`.
+
+### Field proyek
+
+| Field | Wajib | Tampil sebagai |
+|---|---|---|
+| `slug` | ya | Alamat halaman: `/proyek/<slug>`. Huruf kecil dan tanda `-` saja |
+| `title`, `summary`, `role`, `stack` | ya | Judul, satu kalimat fungsi, peranmu, daftar teknologi |
+| `status` | tidak | Badge, mis. `"Uji coba"` |
+| `problem` | tidak | Bagian **Masalah** |
+| `features` | tidak | Bagian **Fitur** (daftar) |
+| `challenge` + `solution` | tidak | Bagian **Tantangan & solusi** |
+| `result` | tidak | Bagian **Hasil** |
+
+**Field yang kosong:**
+- Di `npm run dev`, bagian yang kosong tampil sebagai kotak oranye bertuliskan `[PLACEHOLDER: …]`, supaya kamu tahu apa yang belum diisi.
+- Di situs yang sudah di-deploy, bagian kosong **otomatis disembunyikan**. HRD tidak akan pernah melihat kata "placeholder".
+
+Jalankan `npm run check:content` untuk melihat daftar bagian yang masih kosong. Jangan isi dengan cerita atau angka yang tidak benar.
+
+### Tanggal magang
+
+Tanggal ditulis dengan format `yyyy-mm-dd` di `experiences`. Teks "Agu 2026 – Sekarang" otomatis berubah menjadi "Agu – Des 2026" setelah tanggal selesai, tanpa perlu deploy ulang.
+
+## Mengganti foto dan CV
+
+- **Foto:** timpa `public/images/fikri.jpg`. Kalau rasio fotonya berbeda, sesuaikan juga `width` dan `height` di `src/components/sections/Hero.tsx`.
+- **CV:** timpa `public/cv/CV-Fikri-Al-Hashif.pdf` dengan nama file yang sama persis.
+  - **Hapus alamat rumah** sebelum mengunggah, karena siapa pun bisa mengunduh file ini. Kota saja sudah cukup.
+  - Pastikan CV sudah mencantumkan **magang di PT Bumi Siak Pusako**.
+  - Kalau file CV dihapus, tombol "Unduh CV" otomatis hilang.
+  - Ada skrip bantu untuk menghapus alamat dari PDF: `python3 scripts/redact-cv.py cv-asli.pdf public/cv/CV-Fikri-Al-Hashif.pdf` (butuh `pip install pymupdf`; sesuaikan teks `ADDRESS` di skrip).
+
+## Menambah screenshot proyek
+
+Proyek magang adalah milik PT Bumi Siak Pusako. Sebelum menampilkan screenshot, potongan kode, atau detail internal:
+
+1. **Minta izin perusahaan** terlebih dahulu.
+2. Pakai **data dummy** saja: tanpa wajah, nama, lokasi, atau dokumen asli.
+
+## Deploy ke Vercel
+
+1. Push repo ini ke GitHub (sudah: `fikrialhashif/Portofolio_Fikri`).
+2. Buka https://vercel.com/new dan login dengan akun GitHub.
+3. Pilih **Import** pada repo `Portofolio_Fikri`.
+4. Framework terdeteksi otomatis sebagai **Next.js**. Tidak ada pengaturan atau environment variable yang wajib. Klik **Deploy**.
+5. Setelah selesai, kamu mendapat alamat seperti `portofolio-fikri.vercel.app`. Nama ini bisa diganti di **Settings → Domains**.
+
+Setiap kali kamu push ke branch utama (`main`), Vercel otomatis men-deploy ulang. Branch lain mendapat link preview sendiri.
+
+### Kalau nanti punya domain sendiri
+
+1. Tambahkan domain di **Vercel → Settings → Domains**.
+2. Tambahkan environment variable `NEXT_PUBLIC_SITE_URL` dengan nilai `https://domainkamu.com` di **Settings → Environment Variables**, lalu deploy ulang. Ini memastikan preview link WhatsApp/LinkedIn dan sitemap memakai domain tersebut.
+
+## Struktur singkat
+
+```
+src/
+  app/            halaman (/, /proyek/[slug]), sitemap, robots, gambar preview
+  components/     komponen tampilan dan bagian-bagian halaman utama
+  data/           ← ISI WEBSITE: profile.ts, projects.ts
+  lib/            logika kecil (tanggal, placeholder, CV, URL situs)
+public/
+  cv/             file CV
+  images/         foto profil
+scripts/          cek isi, redaksi CV, verifikasi akhir
+```
