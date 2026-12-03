@@ -1,0 +1,121 @@
+/* Verifikasi akhir terhadap server produksi (npm run build && npm start).
+ * Pemakaian: node scripts/verify.cjs [baseUrl] [folderScreenshot]
+ * Keluar dengan kode 1 jika ada pemeriksaan yang gagal. */
+const { chromium } = require("playwright");
+
+const BASE = process.argv[2] || "http://localhost:3000";
+const SHOTS = process.argv[3] || "docs/screenshots";
+const SLUGS = [
+  "absensi-karyawan-mobile",
+  "monitoring-kontrak-lelang",
+  "spd-dpd",
+  "pengumpulan-media-kolektif",
+  "peminjaman-ruangan",
+  "tlht",
+  "website-template",
+];
+const PAGES = ["/", ...SLUGS.map((s) => `/proyek/${s}`)];
+const EXTERNAL = [
+  "mailto:fikrialhashif17@gmail.com",
+  "https://github.com/fikrialhashif",
+  "https://www.linkedin.com/in/fikri-al-hashif-9a10973a3/",
+];
+
+const failures = [];
+const fail = (msg) => {
+  failures.push(msg);
+  console.log("  ✗ " + msg);
+};
+const ok = (msg) => console.log("  ✓ " + msg);
+
+(async () => {
+  const browser = await chromium.launch();
+
+  console.log("Tanpa scroll horizontal");
+  for (const width of [360, 390, 1440]) {
+    const page = await browser.newPage({ viewport: { width, height: 800 } });
+    for (const path of PAGES) {
+      await page.goto(BASE + path, { waitUntil: "networkidle" });
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (over > 0) fail(`${path} @${width}px meluap ${over}px`);
+    }
+    await page.close();
+    ok(`lebar ${width}px diperiksa`);
+  }
+
+  console.log("Tautan, CV, dan placeholder");
+  const page = await browser.newPage();
+  const internal = new Set();
+  for (const path of PAGES) {
+    const res = await page.goto(BASE + path, { waitUntil: "networkidle" });
+    if (res.status() !== 200) fail(`${path} status ${res.status()}`);
+    const html = await page.content();
+    if (/PLACEHOLDER/.test(html)) fail(`${path} mengandung PLACEHOLDER`);
+    const hrefs = await page.$$eval("a[href]", (as) => as.map((a) => a.getAttribute("href")));
+    for (const h of hrefs) {
+      if (h.startsWith("#")) {
+        const exists = await page.$(`[id="${h.slice(1)}"]`);
+        if (!exists) fail(`${path}: anchor ${h} tidak ada`);
+      } else if (h.startsWith("/")) internal.add(h);
+    }
+    if (path === "/") {
+      for (const e of EXTERNAL) if (!hrefs.includes(e)) fail(`tautan eksternal hilang: ${e}`);
+    }
+  }
+  for (const h of internal) {
+    const [p, hash] = h.split("#");
+    const res = await page.request.get(BASE + (p || "/"));
+    if (res.status() !== 200) fail(`tautan ${h} status ${res.status()}`);
+    if (hash) {
+      await page.goto(BASE + (p || "/"), { waitUntil: "domcontentloaded" });
+      if (!(await page.$(`[id="${hash}"]`))) fail(`tautan ${h}: anchor tidak ada`);
+    }
+  }
+  ok(`${internal.size} tautan internal diperiksa`);
+  const cv = await page.request.get(BASE + "/cv/CV-Fikri-Al-Hashif.pdf");
+  if (cv.status() !== 200 || !cv.headers()["content-type"].includes("application/pdf")) fail("CV tidak bisa diunduh sebagai PDF");
+  else ok("CV terunduh sebagai PDF");
+
+  console.log("Konten terlihat tanpa JavaScript dan dengan reduced motion");
+  for (const opts of [{ javaScriptEnabled: false }, { reducedMotion: "reduce" }]) {
+    const ctx = await browser.newContext(opts);
+    const p = await ctx.newPage();
+    for (const path of ["/", "/proyek/absensi-karyawan-mobile"]) {
+      await p.goto(BASE + path, { waitUntil: "networkidle" });
+      const hidden = await p.$$eval("main *", (els) => els.filter((el) => getComputedStyle(el).opacity === "0").length);
+      if (hidden) fail(`${path} ${JSON.stringify(opts)}: ${hidden} elemen tak terlihat`);
+    }
+    await ctx.close();
+    ok(JSON.stringify(opts));
+  }
+
+  console.log("Keyboard");
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  await page.keyboard.press("Tab");
+  const first = await page.evaluate(() => document.activeElement.textContent.trim());
+  if (first !== "Lewati ke konten") fail(`Tab pertama memfokuskan "${first}"`);
+  else ok("Tab pertama: Lewati ke konten");
+  await page.keyboard.press("Enter");
+  const afterSkip = await page.evaluate(() => location.hash);
+  if (afterSkip !== "#konten") fail("skip link tidak berpindah ke #konten");
+
+  console.log("Screenshot");
+  const shots = [
+    ["home-mobile", "/", { width: 390, height: 844 }],
+    ["home-desktop", "/", { width: 1440, height: 900 }],
+    ["detail-mobile", "/proyek/absensi-karyawan-mobile", { width: 390, height: 844 }],
+    ["detail-desktop", "/proyek/absensi-karyawan-mobile", { width: 1440, height: 900 }],
+  ];
+  for (const [name, path, viewport] of shots) {
+    const ctx = await browser.newContext({ viewport, deviceScaleFactor: 2, reducedMotion: "reduce" });
+    const p = await ctx.newPage();
+    await p.goto(BASE + path, { waitUntil: "networkidle" });
+    await p.screenshot({ path: `${SHOTS}/${name}.png`, fullPage: true });
+    await ctx.close();
+  }
+  ok(`4 screenshot di ${SHOTS}`);
+
+  await browser.close();
+  console.log(failures.length ? `\nGAGAL: ${failures.length} masalah` : "\nSEMUA PEMERIKSAAN LULUS");
+  process.exit(failures.length ? 1 : 0);
+})();
