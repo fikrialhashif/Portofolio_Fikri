@@ -70,7 +70,7 @@ export function Hero({ cvAvailable }: { cvAvailable: boolean }) {
         </div>
 
         <BadgeSlot>
-          <figure className="relative mx-auto w-[17rem] md:w-72">
+          <figure className="badge-drop relative mx-auto w-[17rem] md:w-72">
             {/* Tali gantungan ala ID card */}
             <div aria-hidden className="mx-auto h-10 w-px bg-gradient-to-b from-transparent to-accent" />
             <div className="rounded-2xl border border-line bg-surface p-3 shadow-[0_30px_80px_-30px_rgba(255,122,26,0.35)] motion-safe:transition-transform motion-safe:duration-500 md:-rotate-2 md:hover:rotate-0">

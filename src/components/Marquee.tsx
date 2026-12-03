@@ -40,7 +40,7 @@ export function Marquee({ items }: { items: string[] }) {
   );
 
   return (
-    <div aria-hidden="true" className="overflow-hidden border-y border-line bg-surface/40 py-5 md:py-7">
+    <div aria-hidden="true" className="intro-late overflow-hidden border-y border-line bg-surface/40 py-5 md:py-7">
       <div ref={track} className="marquee flex w-max">
         {row("a")}
         {row("b")}

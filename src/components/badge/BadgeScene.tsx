@@ -6,7 +6,7 @@ import * as THREE from "three";
 import { Line2 } from "three/examples/jsm/lines/Line2.js";
 import { LineGeometry } from "three/examples/jsm/lines/LineGeometry.js";
 import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
-import { createBadge, nudgeBadge, pinPoint, releasePin, stepBadge, type Vec } from "@/lib/badgePhysics";
+import { createBadge, nudgeBadge, pinPoint, raiseBadge, releasePin, stepBadge, type Vec } from "@/lib/badgePhysics";
 import { BADGE_NUDGE_EVENT } from "../HeroParallax";
 import { CARD_H, CARD_W, makeCardTextures } from "./cardTexture";
 
@@ -60,10 +60,8 @@ function Badge({ onReady }: { onReady: () => void }) {
       segmentLength: SEGMENT,
       cardLength: CARD_H,
     });
-    // Ayunan masuk saat pertama muncul.
-    const last = s.points.length - 1;
-    s.prev[last].x = s.points[last].x - 0.05;
-    s.prev[last].z = s.points[last].z + 0.02;
+    // Intro: kartu mulai di atas-samping lalu jatuh dan berayun di tali.
+    raiseBadge(s, 1.9);
     return s;
   }, []);
 

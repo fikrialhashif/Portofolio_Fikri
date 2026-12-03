@@ -3,15 +3,21 @@ import { Scramble } from "../Scramble";
 import { Period } from "../Period";
 import { Reveal } from "../Reveal";
 import { SectionHeading } from "../SectionHeading";
+import { Timeline } from "../Timeline";
 
 export function Experience() {
   return (
     <section id="pengalaman" aria-labelledby="judul-pengalaman" className="border-y border-line bg-surface/40">
       <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
         <SectionHeading label="// pengalaman" title="Pengalaman" id="judul-pengalaman" />
-        <ol className="space-y-4">
+        <Timeline className="space-y-4 pl-6">
           {profile.experiences.map((e) => (
-            <Reveal as="li" key={e.company}>
+            <Reveal as="li" key={e.company} className="relative">
+              <span
+                aria-hidden
+                data-timeline-dot
+                className="absolute -left-[1.85rem] top-7 h-2.5 w-2.5 rounded-full border-2 border-accent bg-bg"
+              />
               <div className="grid gap-2 rounded-2xl border border-line bg-bg p-6 md:grid-cols-[14rem_1fr] md:gap-8">
                 <p className="font-mono text-sm text-accent">
                   <Period start={e.start} end={e.end} />
@@ -27,7 +33,7 @@ export function Experience() {
               </div>
             </Reveal>
           ))}
-        </ol>
+        </Timeline>
 
         <div className="mt-10 grid gap-8 md:grid-cols-2">
           <div>

@@ -3,12 +3,16 @@
 import Lenis from "lenis";
 import { useEffect } from "react";
 import { prefersReducedMotion } from "@/lib/canUse3D";
+import { getGsap } from "@/lib/gsap";
 
 /** Scroll halus (Lenis). Mati di reduced motion. Tautan anchor tetap memindahkan fokus. */
 export function SmoothScroll() {
   useEffect(() => {
     if (prefersReducedMotion()) return;
     const lenis = new Lenis({ autoRaf: true, lerp: 0.1 });
+    // ScrollTrigger membaca posisi scroll Lenis setiap frame (pin dan scrub tetap mulus).
+    const { ScrollTrigger } = getGsap();
+    lenis.on("scroll", ScrollTrigger.update);
 
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;

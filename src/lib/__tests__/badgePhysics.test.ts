@@ -100,3 +100,16 @@ describe("nudgeBadge", () => {
     expect(s.points[s.points.length - 1].x).toBeGreaterThan(0.01);
   });
 });
+
+describe("raiseBadge", () => {
+  it("starts the card above its resting place and lets it fall back on the rope", async () => {
+    const { raiseBadge } = await import("../badgePhysics");
+    const s = make();
+    const restY = s.points[s.points.length - 1].y;
+    raiseBadge(s, 2.0); // radian: rantai diputar ke atas-samping
+    expect(s.points[s.points.length - 1].y).toBeGreaterThan(restY + 1);
+    expect(s.points[0]).toEqual({ x: 0, y: 4, z: 0 });
+    run(s, 10);
+    expect(s.points[s.points.length - 1].y).toBeCloseTo(restY, 1);
+  });
+});

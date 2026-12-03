@@ -171,3 +171,13 @@ Fikri meminta animasi lebih banyak dan memilih rekomendasi:
 
 Tidak dipakai: kursor kustom, tombol magnetik, latar grid piksel, angka statistik berjalan (mengarang angka).
 Keputusan builder: tanpa GSAP; CSS + JS ringan. Semua efek mati di *reduce motion*; konten terlihat tanpa JS.
+
+## Revisi 3 (2026-12-03): GSAP untuk animasi terikat scroll
+
+Fikri meminta peningkatan dengan GSAP dan memilih rekomendasi (A, B, D, E). Tidak dipakai: galeri horizontal (C) dan kontak membesar (F).
+- **A. Linimasa tergambar**: garis oranye di Pengalaman dan Pendidikan tumbuh mengikuti scroll (scrub); titik tiap entri menyala saat garis mencapainya. Tanpa JS/reduced motion: garis dan titik tampil penuh.
+- **B. Proyek unggulan menempel** (desktop ≥ 1024px): kartu dipin sebentar, fitur muncul satu per satu mengikuti scroll. Di HP: fitur muncul berurutan biasa, tanpa pin.
+- **D. Paragraf "Tentang saya" muncul per baris** dengan topeng (GSAP SplitText, `autoSplit` agar aman saat ukuran layar/font berubah).
+- **E. Intro terkoordinasi**: label → huruf nama → tagline → tombol → navbar dan pita berjalan, lalu badge 3D jatuh dari atas dan memantul di tali.
+  *Keputusan builder:* teks intro tetap dianimasikan dengan CSS (bukan GSAP) karena HTML statis sudah tampil sebelum JS dimuat; animasi GSAP di bagian atas layar akan membuat teks berkedip (tampil → hilang → muncul). GSAP dipakai untuk bagian yang terikat scroll.
+Library: `gsap` (ScrollTrigger + SplitText), semua lewat `gsap.matchMedia` agar mati di reduced motion dan bersih saat pindah halaman.

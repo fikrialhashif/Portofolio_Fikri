@@ -11,6 +11,7 @@ vi.mock("lenis", () => ({
     constructor(opts: unknown) {
       lenisCtor(opts);
     }
+    on() {}
     scrollTo() {}
     destroy() {}
   },

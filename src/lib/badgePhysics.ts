@@ -125,3 +125,19 @@ export function nudgeBadge(s: BadgeState, vx: number) {
   s.prev[last].x -= vx;
   s.prev[last - 1].x -= vx * 0.5;
 }
+
+/**
+ * Putar seluruh rantai mengelilingi titik gantung sebesar `angle` radian (sumbu z),
+ * dalam keadaan diam. Panjang tali tetap; kartu lalu jatuh dan berayun ke posisi diam.
+ */
+export function raiseBadge(s: BadgeState, angle: number) {
+  const { x: ax, y: ay } = s.anchor;
+  const cos = Math.cos(angle);
+  const sin = Math.sin(angle);
+  for (let i = 1; i < s.points.length; i++) {
+    const dx = s.points[i].x - ax;
+    const dy = s.points[i].y - ay;
+    s.points[i] = { x: ax + dx * cos - dy * sin, y: ay + dx * sin + dy * cos, z: s.points[i].z };
+    s.prev[i] = { ...s.points[i] };
+  }
+}
