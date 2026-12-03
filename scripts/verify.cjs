@@ -82,6 +82,7 @@ const ok = (msg) => console.log("  ✓ " + msg);
     const p = await ctx.newPage();
     for (const path of ["/", "/proyek/absensi-karyawan-mobile"]) {
       await p.goto(BASE + path, { waitUntil: "networkidle" });
+      await p.waitForTimeout(1500); // animasi huruf nama selesai < 1,2 detik
       const hidden = await p.$$eval("main *", (els) => els.filter((el) => getComputedStyle(el).opacity === "0").length);
       if (hidden) fail(`${path} ${JSON.stringify(opts)}: ${hidden} elemen tak terlihat`);
     }
@@ -110,6 +111,7 @@ const ok = (msg) => console.log("  ✓ " + msg);
     const ctx = await browser.newContext({ viewport, deviceScaleFactor: 2, reducedMotion: "reduce" });
     const p = await ctx.newPage();
     await p.goto(BASE + path, { waitUntil: "networkidle" });
+    await p.waitForTimeout(1500);
     await p.screenshot({ path: `${SHOTS}/${name}.png`, fullPage: true });
     await ctx.close();
   }

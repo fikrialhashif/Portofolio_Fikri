@@ -68,7 +68,14 @@ describe("home page", () => {
   it("shows education, experience, organisations and certification from the CV", () => {
     render(<Page />);
     const text = document.body.textContent!;
-    for (const s of ["Sarjana Terapan (D4) Teknik Informatika", "Okt 2027", "3.40", "Utama Security", "MikroTik", "ITSA SPORT 2025"]) {
+    for (const s of [
+      "Sarjana Terapan (D4) Teknik Informatika",
+      "Okt 2027",
+      "3.40",
+      "Utama Security",
+      "MikroTik",
+      "ITSA SPORT 2025",
+    ]) {
       expect(text).toContain(s);
     }
     expect(document.querySelector("progress, [role=progressbar]")).toBeNull();
@@ -99,5 +106,14 @@ describe("InternStatus", () => {
       render(<InternStatus />);
     });
     expect(screen.getByText("Software Engineer Intern @ PT Bumi Siak Pusako (Agu–Des 2026)")).toBeInTheDocument();
+  });
+});
+
+describe("hero name reveal", () => {
+  it("animates letter by letter while keeping the readable name", () => {
+    render(<Hero cvAvailable />);
+    const h1 = screen.getByRole("heading", { level: 1 });
+    expect(h1.textContent).toBe("Fikri Al Hashif");
+    expect(h1.querySelectorAll(".letter").length).toBe("FikriAlHashif".length);
   });
 });

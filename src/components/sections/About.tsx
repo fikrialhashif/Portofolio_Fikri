@@ -14,7 +14,10 @@ export function About() {
           <ol className="mt-4 space-y-6 border-l border-line pl-6">
             {profile.education.map((e) => (
               <li key={e.school} className="relative">
-                <span aria-hidden className="absolute -left-[1.85rem] top-2 h-2.5 w-2.5 rounded-full border-2 border-accent bg-bg" />
+                <span
+                  aria-hidden
+                  className="absolute -left-[1.85rem] top-2 h-2.5 w-2.5 rounded-full border-2 border-accent bg-bg"
+                />
                 <p className="font-mono text-xs text-muted">{e.period}</p>
                 <p className="mt-1 font-display text-lg font-bold">{e.school}</p>
                 <p>{e.program}</p>

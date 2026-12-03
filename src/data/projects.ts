@@ -68,12 +68,7 @@ export const projects: Project[] = [
     summary: "Fondasi siap pakai untuk proyek-proyek web berikutnya.",
     role: "Solo, fullstack",
     stack: ["Laravel"],
-    features: [
-      "Role-based access control (RBAC)",
-      "Autentikasi dua faktor (2FA)",
-      "Backup",
-      "Enkripsi file upload",
-    ],
+    features: ["Role-based access control (RBAC)", "Autentikasi dua faktor (2FA)", "Backup", "Enkripsi file upload"],
     result: "Semua fitur yang direncanakan (RBAC, 2FA, backup, dan enkripsi upload) sudah selesai.",
   },
 ];

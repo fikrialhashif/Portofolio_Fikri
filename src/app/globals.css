@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
 @theme {
   --color-bg: #0e0e10;
@@ -14,8 +15,10 @@
   --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-html {
+html:not(.lenis) {
   scroll-behavior: smooth;
+}
+html {
   scroll-padding-top: 5rem;
   background-color: var(--color-bg);
   color-scheme: dark;
@@ -47,6 +50,59 @@ body {
 .reveal-hidden {
   opacity: 0;
   transform: translateY(16px);
+}
+
+/* Nama muncul per huruf saat halaman dibuka (tanpa JS). */
+@keyframes letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em) rotate(6deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.letter {
+  display: inline-block;
+  animation: letter-in 650ms cubic-bezier(0.2, 0.75, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 35ms + 80ms);
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-fade {
+  animation: fade-up 700ms ease-out both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Kartu melayang (lihat Tilt.tsx) */
+.tilt {
+  position: relative;
+  height: 100%;
+  border-radius: 1rem;
+  transition: transform 350ms cubic-bezier(0.2, 0.75, 0.2, 1);
+  will-change: transform;
+}
+.tilt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 122, 26, 0.12), transparent 45%);
+}
+.tilt:hover::after {
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {

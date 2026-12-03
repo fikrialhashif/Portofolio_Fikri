@@ -43,23 +43,66 @@ export const profile: Profile = {
     },
   ],
   skills: [
-    { group: "Bahasa", items: ["PHP", "JavaScript", "Java", "Kotlin", "Python"] },
+    {
+      group: "Bahasa",
+      items: ["PHP", "JavaScript", "Java", "Kotlin", "Python"],
+    },
     { group: "Web", items: ["Laravel", "React", "Node.js", "Tailwind", "CSS"] },
     { group: "Mobile", items: ["Flutter"] },
   ],
   certifications: [{ title: "Sertifikasi dasar jaringan komputer MikroTik", year: 2025 }],
   organizations: [
-    { name: "ITSA SPORT 2025", role: "Koordinator Divisi Perlengkapan & Keamanan", date: "Jan 2025" },
-    { name: "MUBES ITSA", role: "Divisi Perlengkapan & Keamanan", date: "Jun 2024" },
+    {
+      name: "ITSA SPORT 2025",
+      role: "Koordinator Divisi Perlengkapan & Keamanan",
+      date: "Jan 2025",
+    },
+    {
+      name: "MUBES ITSA",
+      role: "Divisi Perlengkapan & Keamanan",
+      date: "Jun 2024",
+    },
   ],
   campusProjects: [
-    { title: "Modul Sistem ISBN Pustaka", year: 2024, description: "Sistem pengajuan ISBN berbasis web untuk perpustakaan PCR (Front-End Developer)." },
-    { title: "Sumpah Palapa", year: 2025, description: "Game RPG 2D tentang perjalanan Gajah Mada, dibuat dengan RPG Maker MV." },
-    { title: "InterCare", year: 2025, description: "Sistem ISP untuk mengelola penjualan paket internet, transaksi, dan data pelanggan." },
-    { title: "Mitigasi Risiko Sick Building Syndrome", year: 2025, description: "Monitoring suhu dan kelembapan ruangan dengan ESP32 dan sensor DHT22." },
-    { title: "Prediksi Energi Listrik", year: 2025, description: "Model machine learning untuk memprediksi konsumsi energi listrik." },
-    { title: "Pemetaan Risiko Genangan Air", year: 2025, description: "Pemetaan risiko genangan di pemukiman Pekanbaru dengan Sistem Informasi Geografis." },
-    { title: "Virus Hunter", year: 2025, description: "Game edukasi 3D berbasis Unity tentang sistem imun tubuh." },
-    { title: "Animasi Future Library", year: 2025, description: "Animasi 3D tentang konsep perpustakaan digital masa depan." },
+    {
+      title: "Modul Sistem ISBN Pustaka",
+      year: 2024,
+      description: "Sistem pengajuan ISBN berbasis web untuk perpustakaan PCR (Front-End Developer).",
+    },
+    {
+      title: "Sumpah Palapa",
+      year: 2025,
+      description: "Game RPG 2D tentang perjalanan Gajah Mada, dibuat dengan RPG Maker MV.",
+    },
+    {
+      title: "InterCare",
+      year: 2025,
+      description: "Sistem ISP untuk mengelola penjualan paket internet, transaksi, dan data pelanggan.",
+    },
+    {
+      title: "Mitigasi Risiko Sick Building Syndrome",
+      year: 2025,
+      description: "Monitoring suhu dan kelembapan ruangan dengan ESP32 dan sensor DHT22.",
+    },
+    {
+      title: "Prediksi Energi Listrik",
+      year: 2025,
+      description: "Model machine learning untuk memprediksi konsumsi energi listrik.",
+    },
+    {
+      title: "Pemetaan Risiko Genangan Air",
+      year: 2025,
+      description: "Pemetaan risiko genangan di pemukiman Pekanbaru dengan Sistem Informasi Geografis.",
+    },
+    {
+      title: "Virus Hunter",
+      year: 2025,
+      description: "Game edukasi 3D berbasis Unity tentang sistem imun tubuh.",
+    },
+    {
+      title: "Animasi Future Library",
+      year: 2025,
+      description: "Animasi 3D tentang konsep perpustakaan digital masa depan.",
+    },
   ],
 };

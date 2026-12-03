@@ -11,5 +11,9 @@ export async function generateStaticParams() {
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const project = getProject((await params).slug)!;
-  return renderOg({ label: "// proyek", title: project.title, tags: project.stack });
+  return renderOg({
+    label: "// proyek",
+    title: project.title,
+    tags: project.stack,
+  });
 }

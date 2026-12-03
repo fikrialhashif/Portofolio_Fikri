@@ -28,7 +28,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 function SectionBody({ section }: { section: Section }) {
   const { key, value } = section;
-  if (value === undefined || (Array.isArray(value) && value.length === 0)) return <PlaceholderBox label={section.label} />;
+  if (value === undefined || (Array.isArray(value) && value.length === 0))
+    return <PlaceholderBox label={section.label} />;
   if (key === "stack" && Array.isArray(value)) {
     return (
       <ul className="flex flex-wrap gap-2">
@@ -79,7 +80,10 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <main id="konten" tabIndex={-1} className="mx-auto max-w-3xl px-5 pb-20 pt-10 outline-none md:px-8 md:pt-16">
-      <Link href="/#proyek" className="inline-flex min-h-11 items-center gap-2 font-mono text-sm text-muted hover:text-accent">
+      <Link
+        href="/#proyek"
+        className="inline-flex min-h-11 items-center gap-2 font-mono text-sm text-muted hover:text-accent"
+      >
         <span aria-hidden>←</span> Kembali ke proyek
       </Link>
 
@@ -100,7 +104,11 @@ export default async function ProjectPage({ params }: Props) {
 
       <div className="divide-y divide-line">
         {sections.map((s) => (
-          <section key={s.key} aria-labelledby={`bagian-${s.key}`} className="grid gap-3 py-8 md:grid-cols-[11rem_1fr] md:gap-8">
+          <section
+            key={s.key}
+            aria-labelledby={`bagian-${s.key}`}
+            className="grid gap-3 py-8 md:grid-cols-[11rem_1fr] md:gap-8"
+          >
             <h2 id={`bagian-${s.key}`} className="font-mono text-sm text-accent">
               {s.label}
             </h2>

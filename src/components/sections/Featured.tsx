@@ -3,10 +3,15 @@ import type { Project } from "@/data/types";
 import { Reveal } from "../Reveal";
 import { SectionHeading } from "../SectionHeading";
 import { Tag } from "../Tag";
+import { Tilt } from "../Tilt";
 
 export function Featured({ project }: { project: Project }) {
   return (
-    <section id="proyek" aria-labelledby="judul-proyek" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16 md:px-8 md:py-24">
+    <section
+      id="proyek"
+      aria-labelledby="judul-proyek"
+      className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24"
+    >
       <SectionHeading label="// proyek unggulan" title="Proyek" id="judul-proyek" />
       <Reveal>
         <article id="proyek-unggulan" className="rounded-3xl border border-line bg-surface p-6 md:p-10">
@@ -41,17 +46,19 @@ export function Featured({ project }: { project: Project }) {
               </Link>
             </div>
             {project.features && (
-              <div className="rounded-2xl border border-line bg-bg/50 p-5 md:p-6">
-                <p className="font-mono text-xs text-muted">fitur</p>
-                <ul className="mt-3 space-y-3">
-                  {project.features.map((f) => (
-                    <li key={f} className="flex gap-3 text-sm md:text-base">
-                      <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <Tilt>
+                <div className="h-full rounded-2xl border border-line bg-bg/50 p-5 md:p-6">
+                  <p className="font-mono text-xs text-muted">fitur</p>
+                  <ul className="mt-3 space-y-3">
+                    {project.features.map((f, i) => (
+                      <Reveal as="li" key={f} delay={i * 90} className="flex gap-3 text-sm md:text-base">
+                        <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                        {f}
+                      </Reveal>
+                    ))}
+                  </ul>
+                </div>
+              </Tilt>
             )}
           </div>
         </article>

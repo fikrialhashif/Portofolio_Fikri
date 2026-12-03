@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { fontDisplay, fontMono, fontSans } from "@/lib/fonts";
 import { getSiteUrl } from "@/lib/site";
 import "./globals.css";
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Lewati ke konten
         </a>
+        <SmoothScroll />
         <Nav />
         {children}
         <Footer />

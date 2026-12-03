@@ -49,7 +49,9 @@ describe("static generation and metadata", () => {
     expect(await generateStaticParams()).toHaveLength(7);
   });
   it("gives each project its own title and description", async () => {
-    const meta = await generateMetadata({ params: params("absensi-karyawan-mobile") });
+    const meta = await generateMetadata({
+      params: params("absensi-karyawan-mobile"),
+    });
     expect(meta.title).toBe("Sistem Absensi Karyawan Mobile — Fikri Al Hashif");
     expect(String(meta.description)).toMatch(/pengenalan wajah/);
   });

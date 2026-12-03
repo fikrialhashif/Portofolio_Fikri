@@ -10,7 +10,10 @@ describe("getSiteUrl", () => {
   });
   it("prefers NEXT_PUBLIC_SITE_URL over everything", () => {
     expect(
-      getSiteUrl({ NEXT_PUBLIC_SITE_URL: "https://fikri.dev", VERCEL_PROJECT_PRODUCTION_URL: "x.vercel.app" }).href,
+      getSiteUrl({
+        NEXT_PUBLIC_SITE_URL: "https://fikri.dev",
+        VERCEL_PROJECT_PRODUCTION_URL: "x.vercel.app",
+      }).href,
     ).toBe("https://fikri.dev/");
   });
 });

@@ -17,7 +17,11 @@ export type Project = {
   result?: string;
 };
 
-export type CampusProject = { title: string; year: number; description: string };
+export type CampusProject = {
+  title: string;
+  year: number;
+  description: string;
+};
 
 export type Experience = {
   company: string;
@@ -30,7 +34,12 @@ export type Experience = {
   description?: string;
 };
 
-export type Education = { school: string; program: string; period: string; note?: string };
+export type Education = {
+  school: string;
+  program: string;
+  period: string;
+  note?: string;
+};
 
 export type Profile = {
   name: string;

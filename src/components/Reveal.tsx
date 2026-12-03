@@ -2,7 +2,12 @@
 
 import { useEffect, useRef, useState, type ElementType, type ReactNode } from "react";
 
-type Props = { children: ReactNode; as?: ElementType; delay?: number; className?: string };
+type Props = {
+  children: ReactNode;
+  as?: ElementType;
+  delay?: number;
+  className?: string;
+};
 
 /**
  * Fade + geser kecil saat masuk layar. Konten terlihat secara default (tanpa JS,
@@ -35,7 +40,11 @@ export function Reveal({ children, as: Tag = "div", delay = 0, className = "" }:
 
   const cls = state === "static" ? "" : `reveal ${state === "hidden" ? "reveal-hidden" : ""}`;
   return (
-    <Tag ref={ref} className={`${cls} ${className}`.trim()} style={delay ? { transitionDelay: `${delay}ms` } : undefined}>
+    <Tag
+      ref={ref}
+      className={`${cls} ${className}`.trim()}
+      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+    >
       {children}
     </Tag>
   );

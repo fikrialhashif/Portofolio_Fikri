@@ -1,7 +1,11 @@
 import type { Project } from "@/data/types";
 
 export type SectionKey = "problem" | "role" | "features" | "stack" | "challenge" | "result";
-export type Section = { key: SectionKey; label: string; value?: string | string[] };
+export type Section = {
+  key: SectionKey;
+  label: string;
+  value?: string | string[];
+};
 export type ContentMode = "development" | "production" | "test";
 
 function present(v: string | string[] | undefined): v is string | string[] {
@@ -15,7 +19,11 @@ export function getProjectSections(p: Project): Section[] {
     { key: "role", label: "Peran saya", value: p.role },
     { key: "features", label: "Fitur", value: p.features },
     { key: "stack", label: "Stack", value: p.stack },
-    { key: "challenge", label: "Tantangan & solusi", value: p.challenge ? challenge : undefined },
+    {
+      key: "challenge",
+      label: "Tantangan & solusi",
+      value: p.challenge ? challenge : undefined,
+    },
     { key: "result", label: "Hasil", value: p.result },
   ];
 }
