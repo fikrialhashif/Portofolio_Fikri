@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { fontDisplay, fontMono, fontSans } from "@/lib/fonts";
+import { getSiteUrl } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: getSiteUrl(),
   title: "Fikri Al Hashif — Fullstack Software Engineer",
   description:
     "Portofolio Fikri Al Hashif, Fullstack Software Engineer dan mahasiswa D4 Teknik Informatika Politeknik Caltex Riau.",
+  openGraph: { type: "website", locale: "id_ID", siteName: "Fikri Al Hashif" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
