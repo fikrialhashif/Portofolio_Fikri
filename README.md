@@ -3,6 +3,7 @@
 Website portofolio pribadi untuk melamar kerja sebagai Fullstack Software Engineer.
 
 **Situs:** https://portofolio-fikrialhashif.vercel.app/
+
 Dibangun dengan Next.js (App Router), TypeScript, dan Tailwind CSS. Semua halaman dibuat statis, jadi cepat dan siap di-deploy ke Vercel.
 
 ## Menjalankan di komputer sendiri
