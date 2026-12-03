@@ -29,7 +29,6 @@ export const profile: Profile = {
       role: "Software Engineer (Magang)",
       start: "2026-08-18",
       end: "2026-12-18",
-      location: "Pekanbaru",
       description:
         "Mengembangkan tujuh sistem internal perusahaan berbasis web dan mobile dengan Laravel, React, dan Flutter, sebagai backend, frontend, maupun mobile developer.",
     },
