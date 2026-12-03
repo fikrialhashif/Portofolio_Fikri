@@ -50,9 +50,13 @@ Dipilih Fikri: **A**, karena preview link per proyek langsung membantu tujuan ut
 ### Data diri
 - Nama: **Fikri Al Hashif** · Peran: **Fullstack Software Engineer**
 - Pendidikan:
-  - D4 Teknik Informatika, **Politeknik Caltex Riau**, Agustus 2023 – perkiraan lulus Agustus 2027 (mahasiswa aktif, semester 7).
+  - Sarjana Terapan (D4) Teknik Informatika, **Politeknik Caltex Riau**, Agustus 2023 – perkiraan lulus Oktober 2027 (mengikuti CV), mahasiswa aktif semester 7, **IPK 3.40/4.00**.
   - **SMKN 5 Pekanbaru**, Teknik Komputer dan Jaringan (TKJ), lulus 2023.
 - Pengalaman: **Software Engineer (Magang), PT Bumi Siak Pusako**, 18 Agustus 2026 – 18 Desember 2026. Ditampilkan sebagai "Agu 2026 – Sekarang" sampai tanggal selesai, lalu "Agu – Des 2026". *(Keputusan builder:)* HTML statis memakai tanggal saat build, dan skrip kecil di browser memperbarui teks setelah 18 Des 2026 tanpa perlu deploy ulang; tanpa JavaScript, teks dari build tetap masuk akal. Setelah magang selesai, baris di Pembuka menjadi "Software Engineer Intern @ PT Bumi Siak Pusako (Agu–Des 2026)".
+- Pengalaman lain (dari CV): **Magang, Utama Security, Pekanbaru**, Sep 2022 – Jan 2023: instalasi, konfigurasi, dan pemeliharaan sistem keamanan elektronik (CCTV) dan jaringan pendukung.
+- Sertifikasi: **Sertifikasi dasar jaringan komputer MikroTik (2025)**.
+- Organisasi: **MUBES ITSA (Jun 2024)**, Divisi Perlengkapan & Keamanan · **ITSA SPORT 2025 (Jan 2025)**, Koordinator Divisi Perlengkapan & Keamanan.
+- Proyek kampus (daftar ringkas, tanpa halaman detail, isi persis dari CV): Modul Sistem ISBN Pustaka (2024, Front-End), Sumpah Palapa (2025, game RPG 2D, RPG Maker MV), InterCare (2025, sistem penjualan paket internet ISP), Mitigasi Risiko SBS (2025, ESP32 + DHT22), Prediksi Energi Listrik (2025, machine learning), Pemetaan Risiko Genangan Air (2025, SIG), Virus Hunter (2025, game edukasi 3D Unity), Animasi Future Library (2025, animasi 3D).
 - Kontak: email fikrialhashif17@gmail.com · GitHub https://github.com/fikrialhashif · LinkedIn https://www.linkedin.com/in/fikri-al-hashif-9a10973a3/
 - Keahlian: Bahasa — PHP, JavaScript, Java, Kotlin, Python · Web — Laravel, React, Node.js, Tailwind, CSS · Mobile — Flutter. **Tanpa bar/persentase tingkat kemampuan** (itu angka karangan).
 
@@ -82,8 +86,8 @@ Dipilih Fikri: **A**, karena preview link per proyek langsung membantu tujuan ut
 ### Halaman utama `/` (satu halaman, berurutan)
 1. **Pembuka** — label `// fullstack software engineer`, nama sangat besar (dua baris), "Mahasiswa D4 Teknik Informatika · Politeknik Caltex Riau", "Magang @ PT Bumi Siak Pusako", kartu foto, tombol **Lihat Proyek** (scroll ke §2) dan **Unduh CV** (PDF).
 2. **Proyek unggulan** — Sistem Absensi: ringkasan, peran, fitur, stack, badge status "Uji coba", tautan ke detail.
-3. **Proyek lain** — grid kartu ringkas (1 kolom HP, 2–3 kolom desktop): nama, fungsi 1 kalimat, peran, tag stack, tautan ke detail.
-4. **Pengalaman** — entri magang.
+3. **Proyek lain** — grid kartu ringkas (1 kolom HP, 2–3 kolom desktop): nama, fungsi 1 kalimat, peran, tag stack, tautan ke detail. Di bawahnya daftar kecil **Proyek kampus** (nama, tahun, satu baris) tanpa halaman detail.
+4. **Pengalaman** — magang PT Bumi Siak Pusako (utama) dan Utama Security; di bawahnya organisasi dan sertifikasi MikroTik dalam bentuk ringkas.
 5. **Keahlian** — tiga kelompok tag.
 6. **Tentang saya & pendidikan** — paragraf singkat yang hanya disusun dari fakta di atas, plus linimasa pendidikan.
 7. **Kontak** — email (mailto), GitHub, LinkedIn, ulang tombol Unduh CV.
@@ -118,12 +122,13 @@ Untuk 6 proyek lain, "masalah", "tantangan & solusi", "hasil", dan fitur rinci b
 
 - **Next.js (App Router) + TypeScript + Tailwind CSS**, semua halaman SSG; deploy Vercel (framework preset Next.js, tanpa konfigurasi khusus).
 - **Data**: `src/data/profile.ts` (diri, pendidikan, pengalaman, keahlian, kontak) dan `src/data/projects.ts` (semua proyek, bertipe TypeScript). Mengubah isi = mengedit dua file ini.
-- **Aset**: `public/cv/CV-Fikri-Al-Hashif.pdf` (sementara PDF placeholder satu halaman bertuliskan "CV segera tersedia" sampai Fikri mengganti file dengan nama yang sama); foto di `public/images/` lewat `next/image`.
+- **Aset**: `public/cv/CV-Fikri-Al-Hashif.pdf` = CV dari Fikri (`CV_FIKRIALHASHIF_Magang_1.pdf`) yang **alamat jalannya dihapus permanen** (redaksi teks, bukan sekadar ditutup kotak; tersisa "Pekanbaru, Riau"). Nomor HP tetap. Fikri diingatkan memperbarui CV agar mencantumkan magang PT Bumi Siak Pusako; cukup ganti file dengan nama yang sama. Tombol Unduh CV disembunyikan otomatis jika file tidak ada; foto di `public/images/` lewat `next/image`.
 - **Font** (`next/font`, self-hosted, tanpa layar loading): satu font display tegas untuk nama/judul, satu sans untuk isi, satu monospace untuk label & tag.
 - **Warna** (token di Tailwind): latar ≈ `#0E0E10`, permukaan ≈ `#17171A`, teks ≈ `#EDEDED`, teks redup cukup kontras (≥ 4.5:1), aksen oranye ≈ `#FF7A1A`; teks di atas tombol oranye berwarna gelap. Nilai akhir boleh disesuaikan builder asal lolos kontras AA.
 - **Animasi**: fade + geser kecil saat elemen masuk layar (IntersectionObserver + CSS), hover halus pada kartu. Konten tetap terlihat tanpa JavaScript. Semua animasi mati jika `prefers-reduced-motion: reduce`. Tanpa library animasi berat.
 - **SEO**: metadata per halaman, `sitemap.xml`, `robots.txt`, `metadataBase` dari variabel lingkungan `NEXT_PUBLIC_SITE_URL` (default ke URL Vercel).
 - **Bahasa situs**: Bahasa Indonesia.
+- **Alamat**: alamat gratis `*.vercel.app` dulu; `metadataBase` memakai `NEXT_PUBLIC_SITE_URL` bila diisi, jika tidak `VERCEL_PROJECT_PRODUCTION_URL`. Domain sendiri bisa ditambahkan nanti.
 
 ## 7. Selesai jika
 - `npm run build` dan lint/typecheck lulus tanpa error.
