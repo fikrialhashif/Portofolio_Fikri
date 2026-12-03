@@ -28,6 +28,14 @@ const fail = (msg) => {
 };
 const ok = (msg) => console.log("  ✓ " + msg);
 
+/** Request lewat browser (fetch di halaman), agar mengikuti jaringan/proxy yang sama dengan pengunjung. */
+async function head(page, url) {
+  return page.evaluate(async (u) => {
+    const r = await fetch(u, { cache: "no-store" });
+    return { status: r.status, type: r.headers.get("content-type") || "" };
+  }, url);
+}
+
 (async () => {
   const browser = await chromium.launch();
 
@@ -64,16 +72,16 @@ const ok = (msg) => console.log("  ✓ " + msg);
   }
   for (const h of internal) {
     const [p, hash] = h.split("#");
-    const res = await page.request.get(BASE + (p || "/"));
-    if (res.status() !== 200) fail(`tautan ${h} status ${res.status()}`);
+    const res = await head(page, BASE + (p || "/"));
+    if (res.status !== 200) fail(`tautan ${h} status ${res.status}`);
     if (hash) {
       await page.goto(BASE + (p || "/"), { waitUntil: "domcontentloaded" });
       if (!(await page.$(`[id="${hash}"]`))) fail(`tautan ${h}: anchor tidak ada`);
     }
   }
   ok(`${internal.size} tautan internal diperiksa`);
-  const cv = await page.request.get(BASE + "/cv/CV-Fikri-Al-Hashif.pdf");
-  if (cv.status() !== 200 || !cv.headers()["content-type"].includes("application/pdf")) fail("CV tidak bisa diunduh sebagai PDF");
+  const cv = await head(page, BASE + "/cv/CV-Fikri-Al-Hashif.pdf");
+  if (cv.status !== 200 || !cv.type.includes("application/pdf")) fail("CV tidak bisa diunduh sebagai PDF");
   else ok("CV terunduh sebagai PDF");
 
   console.log("Konten terlihat tanpa JavaScript dan dengan reduced motion");

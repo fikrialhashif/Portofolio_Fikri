@@ -1,6 +1,8 @@
 # Portofolio Fikri Al Hashif
 
 Website portofolio pribadi untuk melamar kerja sebagai Fullstack Software Engineer.
+
+**Situs:** https://portofolio-fikrialhashif.vercel.app/
 Dibangun dengan Next.js (App Router), TypeScript, dan Tailwind CSS. Semua halaman dibuat statis, jadi cepat dan siap di-deploy ke Vercel.
 
 ## Menjalankan di komputer sendiri
@@ -14,7 +16,7 @@ npm run dev
 
 Buka http://localhost:3000.
 
-Perintah lain:
+Perintah lain (verifikasi situs: `node scripts/verify.cjs [url]`, default http://localhost:3000):
 
 | Perintah | Fungsi |
 |---|---|
