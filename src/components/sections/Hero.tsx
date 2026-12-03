@@ -3,6 +3,7 @@ import { profile } from "@/data/profile";
 import { CV_PUBLIC_PATH } from "@/lib/cv";
 import { ButtonLink } from "../ButtonLink";
 import { BadgeSlot } from "../badge/BadgeSlot";
+import { HeroParallax } from "../HeroParallax";
 import { InternStatus } from "../InternStatus";
 
 /** Pecah kata menjadi huruf beranimasi; teks utuh tetap terbaca (textContent sama). */
@@ -25,24 +26,29 @@ function Letters({ words, start }: { words: string[]; start: number }) {
 export function Hero({ cvAvailable }: { cvAvailable: boolean }) {
   const [first, ...rest] = profile.name.split(" ");
   return (
-    <section aria-labelledby="judul-utama" className="mx-auto overflow-x-clip max-w-6xl px-5 pb-20 pt-12 md:px-8 md:pb-28 md:pt-20">
+    <section
+      aria-labelledby="judul-utama"
+      className="mx-auto overflow-x-clip max-w-6xl px-5 pb-20 pt-12 md:px-8 md:pb-28 md:pt-20"
+    >
       <div className="grid items-center gap-12 md:grid-cols-[1fr_auto] md:gap-16">
         <div className="min-w-0">
           <p className="hero-fade font-mono text-sm text-accent">
             {"// "}
             {profile.role.toLowerCase()}
           </p>
-          <h1
-            id="judul-utama"
-            className="mt-4 font-display text-[clamp(3.25rem,15vw,8.5rem)] font-bold uppercase leading-[0.88] tracking-[-0.03em]"
-          >
-            <span className="block">
-              <Letters words={[first]} start={0} />
-            </span>{" "}
-            <span className="block text-accent">
-              <Letters words={rest} start={first.length} />
-            </span>
-          </h1>
+          <HeroParallax>
+            <h1
+              id="judul-utama"
+              className="mt-4 font-display text-[clamp(3.25rem,15vw,8.5rem)] font-bold uppercase leading-[0.88] tracking-[-0.03em]"
+            >
+              <span className="block">
+                <Letters words={[first]} start={0} />
+              </span>{" "}
+              <span className="block text-accent">
+                <Letters words={rest} start={first.length} />
+              </span>
+            </h1>
+          </HeroParallax>
           <div
             className="hero-fade mt-8 space-y-1.5 text-base text-muted md:text-lg"
             style={{ "--d": "650ms" } as React.CSSProperties}

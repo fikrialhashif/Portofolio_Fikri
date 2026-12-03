@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "next-view-transitions";
 import type { Project } from "@/data/types";
 import { Reveal } from "../Reveal";
 import { SectionHeading } from "../SectionHeading";
@@ -7,11 +7,7 @@ import { Tilt } from "../Tilt";
 
 export function Featured({ project }: { project: Project }) {
   return (
-    <section
-      id="proyek"
-      aria-labelledby="judul-proyek"
-      className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24"
-    >
+    <section id="proyek" aria-labelledby="judul-proyek" className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
       <SectionHeading label="// proyek unggulan" title="Proyek" id="judul-proyek" />
       <Reveal>
         <article id="proyek-unggulan" className="rounded-3xl border border-line bg-surface p-6 md:p-10">

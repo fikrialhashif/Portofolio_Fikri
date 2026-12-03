@@ -1,4 +1,5 @@
 import { profile } from "@/data/profile";
+import { Scramble } from "../Scramble";
 import { Period } from "../Period";
 import { Reveal } from "../Reveal";
 import { SectionHeading } from "../SectionHeading";
@@ -30,7 +31,9 @@ export function Experience() {
 
         <div className="mt-10 grid gap-8 md:grid-cols-2">
           <div>
-            <h3 className="font-mono text-sm text-accent">{"// organisasi"}</h3>
+            <h3 className="font-mono text-sm text-accent">
+              <Scramble text="// organisasi" />
+            </h3>
             <ul className="mt-4 space-y-3">
               {profile.organizations.map((o) => (
                 <li key={o.name}>
@@ -43,7 +46,9 @@ export function Experience() {
             </ul>
           </div>
           <div>
-            <h3 className="font-mono text-sm text-accent">{"// sertifikasi"}</h3>
+            <h3 className="font-mono text-sm text-accent">
+              <Scramble text="// sertifikasi" />
+            </h3>
             <ul className="mt-4 space-y-3">
               {profile.certifications.map((c) => (
                 <li key={c.title}>

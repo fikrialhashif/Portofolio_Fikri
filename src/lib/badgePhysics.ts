@@ -118,3 +118,10 @@ export function stepBadge(s: BadgeState, frameDt: number) {
     remaining -= dt;
   }
 }
+
+/** Dorongan kecil ke samping (mis. dari kecepatan scroll). vx dalam unit per substep. */
+export function nudgeBadge(s: BadgeState, vx: number) {
+  const last = s.points.length - 1;
+  s.prev[last].x -= vx;
+  s.prev[last - 1].x -= vx * 0.5;
+}

@@ -90,3 +90,13 @@ describe("badge physics", () => {
     expect(s.points.every((p) => Number.isFinite(p.x) && Number.isFinite(p.y))).toBe(true);
   });
 });
+
+describe("nudgeBadge", () => {
+  it("pushes the card sideways in the given direction", async () => {
+    const { nudgeBadge } = await import("../badgePhysics");
+    const s = make();
+    nudgeBadge(s, 0.03);
+    run(s, 0.2);
+    expect(s.points[s.points.length - 1].x).toBeGreaterThan(0.01);
+  });
+});

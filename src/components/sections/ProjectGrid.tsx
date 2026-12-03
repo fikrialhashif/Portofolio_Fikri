@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { Link } from "next-view-transitions";
+import { Scramble } from "../Scramble";
 import type { Project } from "@/data/types";
 import { Reveal } from "../Reveal";
 import { Tag } from "../Tag";
@@ -8,7 +9,7 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
   return (
     <section aria-labelledby="judul-proyek-lain" className="mx-auto max-w-6xl px-5 pb-16 md:px-8 md:pb-24">
       <h3 id="judul-proyek-lain" className="mb-6 font-mono text-sm text-accent">
-        {"// proyek lain saat magang"}
+        <Scramble text="// proyek lain saat magang" />
       </h3>
       <ul data-testid="project-grid" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {projects.map((p, i) => (

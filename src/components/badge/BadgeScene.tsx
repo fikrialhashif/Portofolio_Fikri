@@ -6,7 +6,8 @@ import * as THREE from "three";
 import { Line2 } from "three/examples/jsm/lines/Line2.js";
 import { LineGeometry } from "three/examples/jsm/lines/LineGeometry.js";
 import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
-import { createBadge, pinPoint, releasePin, stepBadge, type Vec } from "@/lib/badgePhysics";
+import { createBadge, nudgeBadge, pinPoint, releasePin, stepBadge, type Vec } from "@/lib/badgePhysics";
+import { BADGE_NUDGE_EVENT } from "../HeroParallax";
 import { CARD_H, CARD_W, makeCardTextures } from "./cardTexture";
 
 const ANCHOR: Vec = { x: 0, y: 1.85, z: 0 };
@@ -176,6 +177,15 @@ function Badge({ onReady }: { onReady: () => void }) {
     releasePin(sim);
     gl.domElement.style.cursor = "grab";
   };
+
+  useEffect(() => {
+    const onNudge = (e: Event) => {
+      const v = (e as CustomEvent<number>).detail;
+      if (!grab.current) nudgeBadge(sim, Math.max(-0.02, Math.min(0.02, v * 0.0012)));
+    };
+    window.addEventListener(BADGE_NUDGE_EVENT, onNudge);
+    return () => window.removeEventListener(BADGE_NUDGE_EVENT, onNudge);
+  }, [sim]);
 
   useEffect(() => {
     window.addEventListener("pointerup", onUp);

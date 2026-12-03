@@ -1,10 +1,11 @@
+import { Scramble } from "../Scramble";
 import type { CampusProject } from "@/data/types";
 
 export function CampusProjects({ items }: { items: CampusProject[] }) {
   return (
     <section aria-labelledby="judul-kampus" className="mx-auto max-w-6xl px-5 pb-16 md:px-8 md:pb-24">
       <h3 id="judul-kampus" className="mb-6 font-mono text-sm text-accent">
-        {"// proyek kampus"}
+        <Scramble text="// proyek kampus" />
       </h3>
       <ul data-testid="campus-projects" className="grid gap-x-10 border-t border-line md:grid-cols-2">
         {items.map((c) => (

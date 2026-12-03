@@ -158,3 +158,16 @@ Yang ditambahkan:
 - **Muncul berurutan** (stagger) untuk daftar fitur, keahlian, dan kartu.
 
 Tetap berlaku: tidak menghalangi membaca, konten terlihat tanpa JS, kontras dan keyboard seperti sebelumnya.
+
+## Revisi 2 (2026-12-03): animasi tambahan
+
+Fikri meminta animasi lebih banyak dan memilih rekomendasi:
+1. **Judul bagian muncul per kata** dari balik topeng saat masuk layar.
+2. **Label mono mengacak** (efek "decode") sebelum terbaca; pembaca layar langsung mendapat teks asli.
+3. **Pita berjalan (marquee)** berisi stack dari `profile.skills`; kecepatannya bertambah saat scroll cepat dan arahnya ikut arah scroll. Dekoratif (aria-hidden), daftar keahlian tetap ada di bagian Keahlian.
+4. **Parallax Pembuka**: nama mengecil dan memudar saat di-scroll; badge 3D mendapat dorongan kecil dari kecepatan scroll.
+7. **Garis progres scroll** oranye tipis di navbar.
+8. **Transisi halaman** antara beranda dan detail proyek (View Transitions API lewat `next-view-transitions`; browser tanpa dukungan berpindah biasa).
+
+Tidak dipakai: kursor kustom, tombol magnetik, latar grid piksel, angka statistik berjalan (mengarang angka).
+Keputusan builder: tanpa GSAP; CSS + JS ringan. Semua efek mati di *reduce motion*; konten terlihat tanpa JS.

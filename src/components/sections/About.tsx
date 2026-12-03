@@ -1,4 +1,5 @@
 import { profile } from "@/data/profile";
+import { Scramble } from "../Scramble";
 import { SectionHeading } from "../SectionHeading";
 
 export function About() {
@@ -10,7 +11,9 @@ export function About() {
           <p className="text-base leading-relaxed text-fg/90 md:text-lg">{profile.about}</p>
         </div>
         <div>
-          <h3 className="font-mono text-sm text-accent md:mt-[4.75rem]">{"// pendidikan"}</h3>
+          <h3 className="font-mono text-sm text-accent md:mt-[4.75rem]">
+            <Scramble text="// pendidikan" />
+          </h3>
           <ol className="mt-4 space-y-6 border-l border-line pl-6">
             {profile.education.map((e) => (
               <li key={e.school} className="relative">

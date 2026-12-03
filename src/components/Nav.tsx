@@ -1,7 +1,8 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "next-view-transitions";
 import { useEffect, useState } from "react";
+import { ScrollProgress } from "./ScrollProgress";
 
 const links = [
   { href: "/#proyek", label: "Proyek" },
@@ -22,7 +23,7 @@ export function Nav() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/60 bg-bg/85 backdrop-blur">
+    <header className="site-header sticky top-0 z-40 border-b border-line/60 bg-bg/85 backdrop-blur">
       <nav
         aria-label="Navigasi utama"
         className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:px-8"
@@ -49,6 +50,7 @@ export function Nav() {
           {open ? "Tutup" : "Menu"}
         </button>
       </nav>
+      <ScrollProgress />
       {open && (
         <ul id="menu-hp" className="border-t border-line px-5 pb-4 md:hidden">
           {links.map((l) => (
