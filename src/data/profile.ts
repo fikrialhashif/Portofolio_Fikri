@@ -1,0 +1,66 @@
+import type { Profile } from "./types";
+
+export const profile: Profile = {
+  name: "Fikri Al Hashif",
+  role: "Fullstack Software Engineer",
+  tagline: "Mahasiswa D4 Teknik Informatika · Politeknik Caltex Riau",
+  about:
+    "Saya lulusan SMKN 5 Pekanbaru jurusan Teknik Komputer dan Jaringan, dan sekarang menempuh Sarjana Terapan (D4) Teknik Informatika di Politeknik Caltex Riau. Saat magang di PT Bumi Siak Pusako saya ikut membangun sistem internal perusahaan, dari backend Laravel, frontend React, sampai aplikasi mobile Flutter. Saya punya minat besar pada pengembangan perangkat lunak dan terus belajar untuk mengikuti perkembangan teknologi.",
+  email: "fikrialhashif17@gmail.com",
+  github: "https://github.com/fikrialhashif",
+  linkedin: "https://www.linkedin.com/in/fikri-al-hashif-9a10973a3/",
+  photo: "/images/fikri.jpg",
+  education: [
+    {
+      school: "Politeknik Caltex Riau",
+      program: "Sarjana Terapan (D4) Teknik Informatika",
+      period: "Agu 2023 – Okt 2027 (perkiraan)",
+      note: "IPK 3.40/4.00 · Mahasiswa aktif semester 7",
+    },
+    {
+      school: "SMKN 5 Pekanbaru",
+      program: "Teknik Komputer dan Jaringan (TKJ)",
+      period: "Jul 2020 – Mei 2023",
+    },
+  ],
+  experiences: [
+    {
+      company: "PT Bumi Siak Pusako",
+      role: "Software Engineer (Magang)",
+      start: "2026-08-18",
+      end: "2026-12-18",
+      location: "Pekanbaru",
+      description:
+        "Mengembangkan tujuh sistem internal perusahaan berbasis web dan mobile dengan Laravel, React, dan Flutter, sebagai backend, frontend, maupun mobile developer.",
+    },
+    {
+      company: "Utama Security",
+      role: "Magang",
+      start: "2022-09-01",
+      end: "2023-01-31",
+      location: "Pekanbaru",
+      description:
+        "Ikut dalam instalasi, konfigurasi, dan pemeliharaan sistem keamanan elektronik, termasuk perangkat CCTV dan jaringan pendukungnya.",
+    },
+  ],
+  skills: [
+    { group: "Bahasa", items: ["PHP", "JavaScript", "Java", "Kotlin", "Python"] },
+    { group: "Web", items: ["Laravel", "React", "Node.js", "Tailwind", "CSS"] },
+    { group: "Mobile", items: ["Flutter"] },
+  ],
+  certifications: [{ title: "Sertifikasi dasar jaringan komputer MikroTik", year: 2025 }],
+  organizations: [
+    { name: "ITSA SPORT 2025", role: "Koordinator Divisi Perlengkapan & Keamanan", date: "Jan 2025" },
+    { name: "MUBES ITSA", role: "Divisi Perlengkapan & Keamanan", date: "Jun 2024" },
+  ],
+  campusProjects: [
+    { title: "Modul Sistem ISBN Pustaka", year: 2024, description: "Sistem pengajuan ISBN berbasis web untuk perpustakaan PCR (Front-End Developer)." },
+    { title: "Sumpah Palapa", year: 2025, description: "Game RPG 2D tentang perjalanan Gajah Mada, dibuat dengan RPG Maker MV." },
+    { title: "InterCare", year: 2025, description: "Sistem ISP untuk mengelola penjualan paket internet, transaksi, dan data pelanggan." },
+    { title: "Mitigasi Risiko Sick Building Syndrome", year: 2025, description: "Monitoring suhu dan kelembapan ruangan dengan ESP32 dan sensor DHT22." },
+    { title: "Prediksi Energi Listrik", year: 2025, description: "Model machine learning untuk memprediksi konsumsi energi listrik." },
+    { title: "Pemetaan Risiko Genangan Air", year: 2025, description: "Pemetaan risiko genangan di pemukiman Pekanbaru dengan Sistem Informasi Geografis." },
+    { title: "Virus Hunter", year: 2025, description: "Game edukasi 3D berbasis Unity tentang sistem imun tubuh." },
+    { title: "Animasi Future Library", year: 2025, description: "Animasi 3D tentang konsep perpustakaan digital masa depan." },
+  ],
+};
