@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { prefersReducedMotion } from "@/lib/canUse3D";
+import { afterIntro } from "@/lib/intro";
 import { scrambleText } from "@/lib/motionMath";
 
 const DURATION = 700;
@@ -29,8 +30,9 @@ export function Scramble({ text }: { text: string }) {
       },
       { rootMargin: "0px 0px -8% 0px" },
     );
-    io.observe(el);
+    const cancelIntro = afterIntro(() => io.observe(el));
     return () => {
+      cancelIntro();
       io.disconnect();
       cancelAnimationFrame(raf);
     };

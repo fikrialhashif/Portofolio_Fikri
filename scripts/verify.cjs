@@ -98,6 +98,34 @@ async function head(page, url) {
     ok(JSON.stringify(opts));
   }
 
+  console.log("Layar pembuka");
+  {
+    const ctx = await browser.newContext();
+    const p = await ctx.newPage();
+    await p.goto(BASE + "/", { waitUntil: "domcontentloaded" });
+    const shown = await p.$eval(".preloader", (el) => getComputedStyle(el).display !== "none").catch(() => false);
+    if (!shown) fail("layar pembuka tidak tampil pada kunjungan pertama");
+    const t0 = Date.now();
+    await p
+      .waitForFunction(() => !document.documentElement.classList.contains("preloading"), null, { timeout: 7000 })
+      .catch(() => fail("layar pembuka tidak selesai dalam 7 detik"));
+    await p.waitForTimeout(1200);
+    if (await p.$(".preloader")) fail("layar pembuka masih ada setelah selesai");
+    ok(`tampil lalu hilang (${((Date.now() - t0) / 1000).toFixed(1)} detik)`);
+    await p.reload({ waitUntil: "domcontentloaded" });
+    const again = await p.evaluate(() => document.documentElement.classList.contains("preloading"));
+    if (again) fail("layar pembuka muncul lagi di sesi yang sama");
+    else ok("tidak muncul lagi di sesi yang sama");
+    await ctx.close();
+    const noJs = await browser.newContext({ javaScriptEnabled: false });
+    const q = await noJs.newPage();
+    await q.goto(BASE + "/", { waitUntil: "domcontentloaded" });
+    const blocks = await q.$eval(".preloader", (el) => getComputedStyle(el).display !== "none");
+    if (blocks) fail("layar pembuka menutupi halaman saat JavaScript mati");
+    else ok("tidak menutupi halaman tanpa JavaScript");
+    await noJs.close();
+  }
+
   console.log("Keyboard");
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
   await page.keyboard.press("Tab");

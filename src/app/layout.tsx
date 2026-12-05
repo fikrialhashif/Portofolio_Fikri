@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { ViewTransitions } from "next-view-transitions";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
+import { Preloader } from "@/components/intro/Preloader";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { fontDisplay, fontMono, fontSans } from "@/lib/fonts";
+import { PRELOAD_SCRIPT } from "@/lib/intro";
 import { getSiteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -18,7 +20,15 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <ViewTransitions>
-      <html lang="id" className={`${fontDisplay.variable} ${fontSans.variable} ${fontMono.variable}`}>
+      {/* suppressHydrationWarning: skrip di <head> menambah kelas `preloading` sebelum React berjalan. */}
+      <html
+        lang="id"
+        suppressHydrationWarning
+        className={`${fontDisplay.variable} ${fontSans.variable} ${fontMono.variable}`}
+      >
+        <head>
+          <script dangerouslySetInnerHTML={{ __html: PRELOAD_SCRIPT }} />
+        </head>
         <body className="bg-bg font-sans text-fg">
           <a
             href="#konten"
@@ -26,6 +36,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           >
             Lewati ke konten
           </a>
+          <Preloader />
           <SmoothScroll />
           <Nav />
           {children}

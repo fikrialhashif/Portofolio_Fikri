@@ -50,6 +50,12 @@ export type Profile = {
   github: string;
   linkedin: string;
   photo: string;
+  /**
+   * Foto kedua yang muncul saat foto di "Tentang saya" disorot kursor. Harus berukuran dan
+   * berposisi sama dengan `photo` (800×1274, kepala dan bahu di tempat yang sama) agar pergantiannya mulus.
+   * Kosongkan untuk memakai versi bergaya komik oranye dari foto utama.
+   */
+  photoHover?: string;
   education: Education[];
   experiences: Experience[];
   skills: { group: string; items: string[] }[];

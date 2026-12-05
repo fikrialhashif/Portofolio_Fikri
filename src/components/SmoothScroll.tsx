@@ -4,6 +4,7 @@ import Lenis from "lenis";
 import { useEffect } from "react";
 import { prefersReducedMotion } from "@/lib/canUse3D";
 import { getGsap } from "@/lib/gsap";
+import { afterIntro, isPreloading } from "@/lib/intro";
 
 /** Scroll halus (Lenis). Mati di reduced motion. Tautan anchor tetap memindahkan fokus. */
 export function SmoothScroll() {
@@ -13,6 +14,15 @@ export function SmoothScroll() {
     // ScrollTrigger membaca posisi scroll Lenis setiap frame (pin dan scrub tetap mulus).
     const { ScrollTrigger } = getGsap();
     lenis.on("scroll", ScrollTrigger.update);
+    // Selama layar pembuka tampil, halaman tidak bisa di-scroll.
+    let cancelIntro = () => {};
+    if (isPreloading()) {
+      lenis.stop();
+      cancelIntro = afterIntro(() => {
+        lenis.start();
+        ScrollTrigger.refresh();
+      });
+    }
 
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -30,6 +40,7 @@ export function SmoothScroll() {
     document.addEventListener("click", onClick);
     return () => {
       document.removeEventListener("click", onClick);
+      cancelIntro();
       lenis.destroy();
     };
   }, []);

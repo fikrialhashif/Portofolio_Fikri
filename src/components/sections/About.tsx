@@ -1,19 +1,19 @@
 import { profile } from "@/data/profile";
 import { Scramble } from "../Scramble";
 import { LineReveal } from "../LineReveal";
+import { PhotoReveal } from "../PhotoReveal";
 import { SectionHeading } from "../SectionHeading";
 import { Timeline } from "../Timeline";
 
 export function About() {
   return (
     <section id="tentang" aria-labelledby="judul-tentang" className="border-y border-line bg-surface/40">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-2 md:px-8 md:py-24">
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-[1.2fr_1fr] md:gap-16 md:px-8 md:py-24">
         <div>
           <SectionHeading label="// tentang saya" title="Tentang saya" id="judul-tentang" />
           <LineReveal text={profile.about} className="text-base leading-relaxed text-fg/90 md:text-lg" />
-        </div>
-        <div>
-          <h3 className="font-mono text-sm text-accent md:mt-[4.75rem]">
+
+          <h3 className="mt-12 font-mono text-sm text-accent">
             <Scramble text="// pendidikan" />
           </h3>
           <Timeline className="mt-4 space-y-6 pl-6">
@@ -32,6 +32,20 @@ export function About() {
             ))}
           </Timeline>
         </div>
+
+        <figure className="mx-auto w-full max-w-sm md:sticky md:top-28 md:self-start">
+          <PhotoReveal
+            src={profile.photo}
+            hoverSrc={profile.photoHover}
+            alt={`Foto ${profile.name}`}
+            width={800}
+            height={1274}
+          />
+          <figcaption className="mt-3 font-mono text-xs text-muted">
+            <span className="hint-hover">{"// arahkan kursor ke foto"}</span>
+            <span className="hint-touch">{"// ketuk foto"}</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
   );

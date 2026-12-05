@@ -83,6 +83,37 @@ body {
   animation-delay: var(--d, 0ms);
 }
 
+/* Layar pembuka (Preloader.tsx). Tampil hanya bila <html> punya kelas `preloading`. */
+.preloader {
+  display: none;
+}
+html.preloading .preloader {
+  display: flex;
+}
+html.preloading {
+  overflow: hidden;
+}
+/* Animasi intro hero menunggu sampai tirai pembuka terangkat. */
+html.preloading body > :not(.preloader),
+html.preloading body > :not(.preloader) * {
+  animation-play-state: paused !important;
+}
+@keyframes pre-word-in {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+.pre-word {
+  animation: pre-word-in 900ms cubic-bezier(0.2, 0.75, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 90ms + 100ms);
+}
+.pre-sub {
+  animation: fade-up 700ms ease-out 450ms both;
+}
+
 /* Urutan intro: label → huruf nama → tagline → tombol → navbar & pita berjalan → badge. */
 @keyframes fade-down {
   from {
@@ -119,6 +150,24 @@ body {
 .badge-drop {
   animation: badge-drop 1100ms cubic-bezier(0.3, 0.7, 0.3, 1) 900ms both;
   transform-origin: top center;
+}
+
+/* Foto "Tentang saya" (PhotoReveal.tsx): versi komik dengan titik halftone. */
+.halftone {
+  background-image: radial-gradient(rgba(14, 14, 16, 0.6) 1.1px, transparent 1.7px);
+  background-size: 6px 6px;
+  mix-blend-mode: multiply;
+}
+.hint-touch {
+  display: none;
+}
+@media (hover: none) {
+  .hint-hover {
+    display: none;
+  }
+  .hint-touch {
+    display: inline;
+  }
 }
 
 /* Kartu melayang (lihat Tilt.tsx) */
@@ -219,6 +268,7 @@ body {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }

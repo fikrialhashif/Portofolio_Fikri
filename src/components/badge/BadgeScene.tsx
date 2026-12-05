@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { Line2 } from "three/examples/jsm/lines/Line2.js";
 import { LineGeometry } from "three/examples/jsm/lines/LineGeometry.js";
 import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
+import { afterIntro } from "@/lib/intro";
 import { createBadge, nudgeBadge, pinPoint, raiseBadge, releasePin, stepBadge, type Vec } from "@/lib/badgePhysics";
 import { BADGE_NUDGE_EVENT } from "../HeroParallax";
 import { CARD_H, CARD_W, makeCardTextures } from "./cardTexture";
@@ -124,8 +125,12 @@ function Badge({ onReady }: { onReady: () => void }) {
     [],
   );
 
+  // Kartu baru jatuh setelah layar pembuka terangkat.
+  const dropping = useRef(false);
+  useEffect(() => afterIntro(() => (dropping.current = true)), []);
+
   useFrame((_, dt) => {
-    stepBadge(sim, dt);
+    if (dropping.current) stepBadge(sim, dt);
     const n = sim.points.length;
     const top = sim.points[n - 2];
     const bottom = sim.points[n - 1];

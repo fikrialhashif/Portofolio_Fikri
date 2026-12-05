@@ -65,6 +65,19 @@ Tanggal ditulis dengan format `yyyy-mm-dd` di `experiences`. Teks "Agu 2026 – 
   - Kalau file CV dihapus, tombol "Unduh CV" otomatis hilang.
   - Ada skrip bantu untuk menghapus alamat dari PDF: `python3 scripts/redact-cv.py cv-asli.pdf public/cv/CV-Fikri-Al-Hashif.pdf` (butuh `pip install pymupdf`; sesuaikan teks `ADDRESS` di skrip).
 
+## Foto yang berganti saat disorot ("Tentang saya")
+
+Saat kursor diarahkan ke foto di bagian "Tentang saya", muncul versi kedua yang terbuka melingkar dari posisi kursor. Di HP, foto berganti saat diketuk.
+
+- Bawaan: versi komik oranye dari foto utama (dibuat otomatis, tidak perlu file baru).
+- Untuk memakai foto sendiri, simpan di `public/images/` lalu isi `photoHover` di `src/data/profile.ts`, misalnya `photoHover: "/images/fikri-hover.jpg"`.
+- Agar pergantiannya mulus, foto kedua harus **berukuran sama (800×1274)** dengan **posisi kepala dan bahu yang sama** seperti `fikri.jpg`.
+- Jangan pakai gambar karakter berhak cipta (misalnya Spider-Man) atau foto orang lain.
+
+## Layar pembuka
+
+Layar pembuka (nama + angka 000–100) tampil sekali pada kunjungan pertama di setiap sesi browser, lalu tirainya terangkat dan halaman masuk. Tanpa JavaScript layar ini tidak muncul. Kodenya ada di `src/components/intro/Preloader.tsx`.
+
 ## Menambah screenshot proyek
 
 Proyek magang adalah milik PT Bumi Siak Pusako. Sebelum menampilkan screenshot, potongan kode, atau detail internal:
