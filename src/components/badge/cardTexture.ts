@@ -127,7 +127,61 @@ function back(): THREE.CanvasTexture {
   return toTexture(canvas);
 }
 
+/** Lebar pita tali (satuan 3D) dan panjang satu ulangan tulisan. */
+export const STRAP_W = 0.24;
+const STRAP_PX = 160;
+const STRAP_TILE_PX = 760;
+export const STRAP_TILE = (STRAP_W * STRAP_TILE_PX) / STRAP_PX;
+
+/** Tekstur tali lanyard: pita hitam dengan logo bulat "F" dan nama, ditulis memanjang dan berulang. */
+function strap(): THREE.CanvasTexture {
+  const { display } = fonts();
+  const canvas = document.createElement("canvas");
+  canvas.width = STRAP_PX;
+  canvas.height = STRAP_TILE_PX;
+  const ctx = canvas.getContext("2d")!;
+  ctx.fillStyle = "#0b0b0e";
+  ctx.fillRect(0, 0, STRAP_PX, STRAP_TILE_PX);
+  // Jahitan tipis di kedua tepi pita.
+  ctx.strokeStyle = "rgba(255,255,255,0.14)";
+  ctx.lineWidth = 2;
+  ctx.setLineDash([10, 8]);
+  for (const x of [12, STRAP_PX - 12]) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, STRAP_TILE_PX);
+    ctx.stroke();
+  }
+  ctx.setLineDash([]);
+
+  // Tulisan dibaca dari atas ke bawah (diputar 90° searah jarum jam).
+  ctx.save();
+  ctx.translate(STRAP_PX / 2, 0);
+  ctx.rotate(Math.PI / 2);
+  const cy = 0;
+  const logoX = 90;
+  ctx.strokeStyle = "#f1f5f9";
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.arc(logoX, cy, 30, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.fillStyle = "#f1f5f9";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.font = `700 38px ${display}`;
+  ctx.fillText("F", logoX, cy + 2);
+  ctx.textAlign = "left";
+  ctx.font = `700 50px ${display}`;
+  ctx.fillText(profile.name.toUpperCase(), logoX + 56, cy + 3);
+  ctx.restore();
+
+  const t = toTexture(canvas);
+  t.wrapS = THREE.ClampToEdgeWrapping;
+  t.wrapT = THREE.RepeatWrapping;
+  return t;
+}
+
 export async function makeCardTextures() {
   await document.fonts?.ready;
-  return { front: await front(), back: back() };
+  return { front: await front(), back: back(), strap: strap() };
 }

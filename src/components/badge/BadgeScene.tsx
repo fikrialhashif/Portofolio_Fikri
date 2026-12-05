@@ -3,15 +3,17 @@
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
-import { Line2 } from "three/examples/jsm/lines/Line2.js";
-import { LineGeometry } from "three/examples/jsm/lines/LineGeometry.js";
-import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
 import { afterIntro } from "@/lib/intro";
 import { createBadge, nudgeBadge, pinPoint, raiseBadge, releasePin, stepBadge, type Vec } from "@/lib/badgePhysics";
+import { ribbonIndices, ribbonVertices } from "@/lib/ribbon";
 import { BADGE_NUDGE_EVENT } from "../HeroParallax";
-import { CARD_H, CARD_W, makeCardTextures } from "./cardTexture";
+import { CARD_H, CARD_W, STRAP_TILE, STRAP_W, makeCardTextures } from "./cardTexture";
 
-const ANCHOR: Vec = { x: 0, y: 1.85, z: 0 };
+const ANCHOR: Vec = { x: 0, y: 2.05, z: 0 };
+/** Penjepit + cincin di antara ujung tali dan kartu; dihitung sebagai bagian kaku dari kartu. */
+const HANGER = 0.2;
+/** Jumlah titik halus di sepanjang tali (dari 9 titik fisika). */
+const STRAP_SAMPLES = 40;
 const ROPE_SEGMENTS = 8;
 const SEGMENT = 0.11;
 const DEPTH = 0.035;
@@ -46,11 +48,12 @@ function facePlane(w: number, h: number, r: number) {
 }
 
 function Badge({ onReady }: { onReady: () => void }) {
-  const { size, gl } = useThree();
+  const { gl } = useThree();
   const card = useRef<THREE.Group>(null);
   const [tex, setTex] = useState<{
     front: THREE.Texture;
     back: THREE.Texture;
+    strap: THREE.Texture;
   } | null>(null);
   const grab = useRef<{ offset: THREE.Vector3; pointerId: number } | null>(null);
 
@@ -59,7 +62,7 @@ function Badge({ onReady }: { onReady: () => void }) {
       anchor: ANCHOR,
       ropeSegments: ROPE_SEGMENTS,
       segmentLength: SEGMENT,
-      cardLength: CARD_H,
+      cardLength: CARD_H + HANGER,
     });
     // Intro: kartu mulai di atas-samping lalu jatuh dan berayun di tali.
     raiseBadge(s, 1.9);
@@ -80,20 +83,29 @@ function Badge({ onReady }: { onReady: () => void }) {
   }, []);
   const face = useMemo(() => facePlane(CARD_W, CARD_H, 0.09), []);
 
-  const rope = useMemo(() => {
-    const geo = new LineGeometry();
-    geo.setPositions(new Array((ROPE_SEGMENTS + 1) * 3).fill(0));
-    const mat = new LineMaterial({
-      color: 0x3b82f6,
-      linewidth: 7,
-      worldUnits: false,
-    });
-    return new Line2(geo, mat);
+  // Tali: pita pipih yang mengikuti titik-titik fisika, dihaluskan dengan kurva Catmull-Rom.
+  const strap = useMemo(() => {
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(STRAP_SAMPLES * 6), 3));
+    geo.setAttribute("uv", new THREE.BufferAttribute(new Float32Array(STRAP_SAMPLES * 4), 2));
+    geo.setIndex(ribbonIndices(STRAP_SAMPLES));
+    const mat = new THREE.MeshStandardMaterial({ color: "#0b0b0e", roughness: 0.75, side: THREE.DoubleSide });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.frustumCulled = false;
+    return mesh;
   }, []);
+  const curve = useMemo(
+    () => new THREE.CatmullRomCurve3(Array.from({ length: ROPE_SEGMENTS + 1 }, () => new THREE.Vector3())),
+    [],
+  );
 
   useEffect(() => {
-    rope.material.resolution.set(size.width, size.height);
-  }, [rope, size]);
+    if (!tex) return;
+    const m = strap.material as THREE.MeshStandardMaterial;
+    m.map = tex.strap;
+    m.color.set("#ffffff");
+    m.needsUpdate = true;
+  }, [tex, strap]);
 
   useEffect(() => {
     let alive = true;
@@ -140,12 +152,16 @@ function Badge({ onReady }: { onReady: () => void }) {
     tmp.q.setFromUnitVectors(UP, tmp.axis);
     tmp.twist.setFromAxisAngle(tmp.axis, sim.twist);
     if (card.current) {
-      card.current.position.addVectors(tmp.top, tmp.bottom).multiplyScalar(0.5);
+      // Pusat kartu: setengah tinggi kartu di atas titik bawah (penjepit ada di atasnya).
+      card.current.position.copy(tmp.bottom).addScaledVector(tmp.axis, CARD_H / 2);
       card.current.quaternion.multiplyQuaternions(tmp.twist, tmp.q);
     }
-    const flat: number[] = [];
-    for (let i = 0; i < n - 1; i++) flat.push(sim.points[i].x, sim.points[i].y, sim.points[i].z);
-    rope.geometry.setPositions(flat);
+    for (let i = 0; i < n - 1; i++) curve.points[i].set(sim.points[i].x, sim.points[i].y, sim.points[i].z);
+    const { positions, uvs } = ribbonVertices(curve.getPoints(STRAP_SAMPLES - 1), STRAP_W, STRAP_TILE);
+    const g = strap.geometry;
+    (g.attributes.position as THREE.BufferAttribute).copyArray(positions).needsUpdate = true;
+    (g.attributes.uv as THREE.BufferAttribute).copyArray(uvs).needsUpdate = true;
+    g.computeVertexNormals();
   });
 
   const toPlane = (e: ThreeEvent<PointerEvent>) => e.ray.intersectPlane(PLANE, tmp.hit);
@@ -195,11 +211,11 @@ function Badge({ onReady }: { onReady: () => void }) {
     return () => window.removeEventListener("pointerup", onUp);
   });
 
-  if (!tex) return <primitive object={rope} />;
+  if (!tex) return <primitive object={strap} />;
 
   return (
     <>
-      <primitive object={rope} />
+      <primitive object={strap} />
       <group
         ref={card}
         onPointerDown={onDown}
@@ -216,14 +232,46 @@ function Badge({ onReady }: { onReady: () => void }) {
         <mesh geometry={face} position={[0, 0, -DEPTH / 2 - 0.0075]} rotation={[0, Math.PI, 0]}>
           <meshPhysicalMaterial map={tex.back} roughness={0.35} clearcoat={1} clearcoatRoughness={0.25} />
         </mesh>
-        {/* Klip logam */}
-        <mesh position={[0, CARD_H / 2 + 0.02, 0]}>
-          <boxGeometry args={[0.22, 0.1, 0.06]} />
-          <meshStandardMaterial color="#c9c9cf" metalness={0.9} roughness={0.25} />
+        {/* Cincin pengait yang masuk ke lubang kartu */}
+        <mesh position={[0, CARD_H / 2 - 0.04, 0]}>
+          <torusGeometry args={[0.08, 0.014, 12, 32]} />
+          <meshStandardMaterial color="#d4d4d8" metalness={0.95} roughness={0.2} />
+        </mesh>
+        {/* Penjepit logam di ujung tali */}
+        <mesh position={[0, CARD_H / 2 + HANGER - 0.06, 0]}>
+          <boxGeometry args={[STRAP_W + 0.03, 0.12, 0.05]} />
+          <meshStandardMaterial color="#71717a" metalness={0.8} roughness={0.35} />
+        </mesh>
+        <mesh position={[0, CARD_H / 2 + 0.05, 0]}>
+          <boxGeometry args={[0.045, 0.06, 0.03]} />
+          <meshStandardMaterial color="#a1a1aa" metalness={0.9} roughness={0.25} />
         </mesh>
       </group>
     </>
   );
+}
+
+const CAMERA_Z = 7.7;
+const BASE_FOV = 25;
+/** Tambahan tinggi area 3D di atas slot pada desktop (md:-top-36 dibanding -top-24 sebelumnya). */
+const EXTRA_TOP_MD = 48;
+
+/**
+ * Area 3D di desktop lebih tinggi 48px ke atas. Kamera menyesuaikan sudut pandang dan posisinya
+ * supaya ukuran dan letak kartu di layar sama seperti sebelumnya; hanya talinya yang terlihat lebih panjang.
+ */
+function CameraFit() {
+  const { camera, size } = useThree();
+  useEffect(() => {
+    const extra = window.matchMedia("(min-width: 768px)").matches ? EXTRA_TOP_MD : 0;
+    const cam = camera as THREE.PerspectiveCamera;
+    const half = Math.tan(THREE.MathUtils.degToRad(BASE_FOV / 2));
+    const unitsPerPx = (2 * CAMERA_Z * half) / Math.max(1, size.height - extra);
+    cam.fov = THREE.MathUtils.radToDeg(2 * Math.atan((unitsPerPx * size.height) / (2 * CAMERA_Z)));
+    cam.position.y = (extra / 2) * unitsPerPx;
+    cam.updateProjectionMatrix();
+  }, [camera, size]);
+  return null;
 }
 
 type SceneProps = { active: boolean; onReady: () => void; eventSource: React.RefObject<HTMLDivElement | null> };
@@ -245,12 +293,13 @@ export default function BadgeScene({ active, onReady, eventSource }: SceneProps)
       }
       frameloop={active ? "always" : "never"}
       dpr={[1, 2]}
-      camera={{ position: [0, 0, 7.7], fov: 25 }}
+      camera={{ position: [0, 0, CAMERA_Z], fov: BASE_FOV }}
       gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
     >
       <ambientLight intensity={0.9} />
       <directionalLight position={[-3, 4, 6]} intensity={2.2} />
       <directionalLight position={[4, -2, -5]} intensity={1.4} color="#3b82f6" />
+      <CameraFit />
       <Badge onReady={onReady} />
     </Canvas>
   );

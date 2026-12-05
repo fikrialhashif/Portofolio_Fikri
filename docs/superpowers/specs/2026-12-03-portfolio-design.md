@@ -198,3 +198,4 @@ Atas permintaan pemilik, tampilan diganti mengikuti gaya situs referensi (alfari
 - **Kontak:** kartu Email, GitHub, LinkedIn + tombol Unduh CV. Tanpa form (sesuai keputusan pemilik).
 - **Footer:** nama, navigasi, ikon sosial, tombol kembali ke atas.
 - Tidak ditambahkan: papan komentar pengunjung dan musik latar.
+- **Tali lanyard (revisi 4b):** tali berupa pita hitam pipih (dihaluskan dengan kurva Catmull-Rom) bertuliskan "FIKRI AL HASHIF" dan logo bulat "F" yang berulang, dengan jahitan tipis di tepi. Di ujung bawah ada penjepit logam dan cincin pengait yang masuk ke lubang kartu. Di desktop area 3D naik sampai tepi atas layar supaya tali menjulur dari atas; kamera menyesuaikan sehingga ukuran kartu tidak berubah. Kartu statis (tanpa WebGL) memakai pita hitam bertuliskan nama.

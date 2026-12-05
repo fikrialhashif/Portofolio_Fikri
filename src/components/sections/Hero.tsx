@@ -100,8 +100,14 @@ export function Hero({ cvAvailable }: { cvAvailable: boolean }) {
 
         <BadgeSlot>
           <figure className="badge-drop relative mx-auto w-[17rem] md:w-72">
-            {/* Tali gantungan ala ID card */}
-            <div aria-hidden className="mx-auto h-10 w-px bg-gradient-to-b from-transparent to-accent" />
+            {/* Tali lanyard: pita hitam bertuliskan nama, sama seperti versi 3D */}
+            <div
+              aria-hidden
+              className="mx-auto flex h-16 w-7 items-center justify-center overflow-hidden bg-[#0b0b0e] font-display text-[9px] font-bold uppercase tracking-wider text-fg/90 [writing-mode:vertical-rl]"
+            >
+              {profile.name}
+            </div>
+            <div aria-hidden className="mx-auto h-3 w-9 rounded-sm bg-zinc-700" />
             <div className="rounded-2xl border border-line bg-surface p-3 shadow-[0_30px_80px_-30px_rgba(59,130,246,0.45)] motion-safe:transition-transform motion-safe:duration-500 md:-rotate-2 md:hover:rotate-0">
               <div aria-hidden className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-bg" />
               <div className="overflow-hidden rounded-xl border border-accent/60">

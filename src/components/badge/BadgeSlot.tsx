@@ -50,7 +50,8 @@ export function BadgeSlot({ children }: { children: ReactNode }) {
         <div
           // Area gambar lebih lebar dari slot agar kartu tidak terpotong saat berayun.
           // Pointer diterima dari slot (eventSource), jadi area tambahan tidak menghalangi klik teks.
-          className={`pointer-events-none absolute -inset-x-8 -top-6 -bottom-8 md:-top-24 transition-opacity duration-700 md:-inset-x-40 ${ready ? "opacity-100" : "opacity-0"}`}
+          // Di desktop area ini naik sampai tepi atas layar supaya tali terlihat menjulur dari atas.
+          className={`pointer-events-none absolute -inset-x-8 -top-6 -bottom-8 md:-top-36 transition-opacity duration-700 md:-inset-x-40 ${ready ? "opacity-100" : "opacity-0"}`}
           role="img"
           aria-label="Kartu ID 3D Fikri Al Hashif. Bisa ditarik dan diayunkan."
         >
