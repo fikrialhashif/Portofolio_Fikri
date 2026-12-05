@@ -1,9 +1,10 @@
 import { profile } from "@/data/profile";
-import { spotifyEmbedUrl } from "@/lib/spotify";
+import { spotifyEmbedUrl, spotifyUri } from "@/lib/spotify";
 import { MusicIcon, ArrowUpRightIcon } from "../icons";
 import { PlaceholderBox } from "../PlaceholderBox";
 import { Scramble } from "../Scramble";
 import { SplitReveal } from "../SplitReveal";
+import { SpotifyPlayer } from "../SpotifyPlayer";
 
 /** Playlist Spotify. Tanpa link: placeholder saat `npm run dev`, disembunyikan di situs produksi. */
 export function Music() {
@@ -19,7 +20,10 @@ export function Music() {
           <h2 id="judul-musik" className="mt-2 font-display text-3xl font-bold tracking-tight md:text-5xl">
             <SplitReveal text="Teman ngoding." />
           </h2>
-          <p className="mt-4 max-w-sm text-muted">Playlist yang sering saya putar sambil menulis kode.</p>
+          <p className="mt-4 max-w-sm text-muted">
+            Playlist yang sering saya putar sambil menulis kode. Tombol suara di navbar bisa menjeda dan
+            melanjutkannya.
+          </p>
           {embed && (
             <a
               href={profile.spotifyPlaylist}
@@ -32,13 +36,7 @@ export function Music() {
           )}
         </div>
         {embed ? (
-          <iframe
-            title="Playlist Spotify Fikri"
-            src={embed}
-            loading="lazy"
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            className="h-[352px] w-full rounded-2xl border-0 bg-[#121212]"
-          />
+          <SpotifyPlayer uri={spotifyUri(profile.spotifyPlaylist)} embed={embed} title="Playlist Spotify Fikri" />
         ) : (
           <PlaceholderBox label="link playlist Spotify di profile.spotifyPlaylist" />
         )}

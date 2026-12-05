@@ -31,7 +31,7 @@ export function Tabs({ items, label }: { items: TabItem[]; label: string }) {
     const n = (i + items.length) % items.length;
     setActive(n);
     tabs.current[n]?.focus();
-    tabs.current[n]?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    tabs.current[n]?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
   };
 
   return (

@@ -79,6 +79,8 @@ Saat kursor diarahkan ke foto di bagian "Tentang saya", foto kedua (`public/imag
 
 Bagian "Teman ngoding." menampilkan playlist Spotify. Isi `spotifyPlaylist` di `src/data/profile.ts` dengan link playlist (di aplikasi Spotify: **Bagikan → Salin link playlist**), misalnya `spotifyPlaylist: "https://open.spotify.com/playlist/xxxx"`. Selama kosong, bagian ini disembunyikan di situs yang sudah di-deploy.
 
+Tombol suara bulat di navbar adalah saklar semua suara situs: bunyi klik saat layar diketuk, dan pemutar playlist ini (lagu yang sedang berputar dijeda saat suara dimatikan, lalu dilanjutkan saat dinyalakan lagi). Pilihannya tersimpan di browser.
+
 ## Layar pembuka
 
 Layar pembuka (nama + angka 000–100) tampil sekali pada kunjungan pertama di setiap sesi browser, lalu tirainya terangkat dan halaman masuk. Tanpa JavaScript layar ini tidak muncul. Kodenya ada di `src/components/intro/Preloader.tsx`.

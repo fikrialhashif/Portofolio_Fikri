@@ -13,3 +13,13 @@ describe("spotifyEmbedUrl", () => {
     expect(spotifyEmbedUrl("https://evil.example/playlist/x")).toBeNull();
   });
 });
+
+import { spotifyUri } from "../spotify";
+describe("spotifyUri", () => {
+  it("membuat URI untuk iFrame API", () => {
+    expect(spotifyUri("https://open.spotify.com/playlist/19IyZEhvUNzMsIiMwFttrx?si=x")).toBe(
+      "spotify:playlist:19IyZEhvUNzMsIiMwFttrx",
+    );
+    expect(spotifyUri("https://evil.example/playlist/x")).toBeNull();
+  });
+});

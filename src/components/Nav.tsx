@@ -3,6 +3,7 @@
 import { Link } from "next-view-transitions";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { MOTION_OK, canAnimate, getGsap } from "@/lib/gsap";
 import { activeSection } from "@/lib/scrollspy";
 import { ScrollProgress } from "./ScrollProgress";
 import { SoundToggle } from "./SoundToggle";
@@ -59,18 +60,43 @@ export function Nav() {
     };
   }, [onHome]);
 
-  // Penanda mengikuti posisi dan lebar tautan aktif.
+  // Penanda mengikuti posisi dan lebar tautan aktif, digeser dengan GSAP.
+  const placed = useRef(false);
   useIsoLayoutEffect(() => {
     const p = pill.current;
     const a = active ? list.current?.querySelector<HTMLAnchorElement>(`a[href="${active}"]`) : null;
     if (!p) return;
-    if (!a || a.offsetParent === null) {
-      p.style.opacity = "0";
+    const target = !a || a.offsetParent === null ? { opacity: 0 } : { opacity: 1, width: a.offsetWidth, x: a.offsetLeft };
+    if (!canAnimate()) {
+      p.style.opacity = String(target.opacity);
+      if ("x" in target) {
+        p.style.width = `${target.width}px`;
+        p.style.transform = `translateX(${target.x}px)`;
+      }
       return;
     }
-    p.style.opacity = "1";
-    p.style.width = `${a.offsetWidth}px`;
-    p.style.transform = `translateX(${a.offsetLeft}px)`;
+    const { gsap } = getGsap();
+    const smooth = placed.current && window.matchMedia(MOTION_OK).matches;
+    if ("x" in target) placed.current = true;
+    if (!smooth) {
+      gsap.set(p, target);
+      return;
+    }
+    gsap.to(p, { ...target, duration: 0.6, ease: "elastic.out(1, 0.85)", overwrite: true });
+    // Tautan yang baru aktif sedikit "memantul" saat penanda tiba.
+    if (a) gsap.fromTo(a, { scale: 0.94 }, { scale: 1, duration: 0.45, ease: "back.out(3)", overwrite: "auto" });
+  }, [active]);
+
+  // Saat ukuran layar berubah, penanda diletakkan ulang tanpa animasi.
+  useEffect(() => {
+    const onResize = () => {
+      const p = pill.current;
+      const a = active ? list.current?.querySelector<HTMLAnchorElement>(`a[href="${active}"]`) : null;
+      if (!p || !a || a.offsetParent === null || !canAnimate()) return;
+      getGsap().gsap.set(p, { width: a.offsetWidth, x: a.offsetLeft });
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
   }, [active]);
 
   return (
@@ -84,7 +110,7 @@ export function Nav() {
             <span
               ref={pill}
               aria-hidden
-              className="absolute left-0 top-0 h-full rounded-full border border-white/15 bg-gradient-to-b from-[#1f2a44] to-[#0e1424] opacity-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_4px_14px_rgba(0,0,0,0.5)] transition-[transform,width,opacity] duration-500 ease-[cubic-bezier(0.2,0.75,0.2,1)] motion-reduce:transition-none"
+              className="absolute left-0 top-0 h-full rounded-full border border-white/15 bg-gradient-to-b from-[#1f2a44] to-[#0e1424] opacity-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_4px_14px_rgba(0,0,0,0.5)]"
             />
             {links.map((l) => (
               <li key={l.href} className={l.mobile ? "" : "hidden sm:block"}>
