@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { activeSection } from "@/lib/scrollspy";
 import { ScrollProgress } from "./ScrollProgress";
+import { SoundToggle } from "./SoundToggle";
 
 /** `sections`: id bagian di halaman utama yang membuat tautan ini menyala. */
 const links = [
@@ -18,7 +19,10 @@ const SPY_IDS = links.flatMap((l) => l.sections);
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-/** Navbar kapsul melayang di tengah atas. Penanda biru bergeser ke bagian yang sedang dibaca. */
+/**
+ * Navbar kapsul melayang di tengah atas. Penanda kapsul gelap berbingkai bergeser ke bagian yang
+ * sedang dibaca; di ujung kanan ada pemisah tipis dan tombol suara bulat.
+ */
 export function Nav() {
   const pathname = usePathname();
   const onHome = pathname === "/";
@@ -74,21 +78,21 @@ export function Nav() {
       <header className="site-header intro-nav pointer-events-none fixed inset-x-0 top-3 z-40 flex justify-center px-3">
         <nav
           aria-label="Navigasi utama"
-          className="glass pointer-events-auto rounded-full border border-white/10 p-1 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.8)]"
+          className="pointer-events-auto flex items-center gap-1 rounded-full border border-white/15 bg-[rgba(8,10,20,0.72)] p-1.5 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md"
         >
-          <ul ref={list} className="relative flex items-center text-[13px] font-medium md:text-sm">
+          <ul ref={list} className="relative flex items-center text-[13px] font-semibold md:text-[15px]">
             <span
               ref={pill}
               aria-hidden
-              className="absolute left-0 top-0 h-full rounded-full bg-accent-strong opacity-0 shadow-[0_0_20px_rgba(37,99,235,0.55)] transition-[transform,width,opacity] duration-500 ease-[cubic-bezier(0.2,0.75,0.2,1)] motion-reduce:transition-none"
+              className="absolute left-0 top-0 h-full rounded-full border border-white/15 bg-gradient-to-b from-[#1f2a44] to-[#0e1424] opacity-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_4px_14px_rgba(0,0,0,0.5)] transition-[transform,width,opacity] duration-500 ease-[cubic-bezier(0.2,0.75,0.2,1)] motion-reduce:transition-none"
             />
             {links.map((l) => (
               <li key={l.href} className={l.mobile ? "" : "hidden sm:block"}>
                 <Link
                   href={l.href}
                   aria-current={active === l.href ? "true" : undefined}
-                  className={`relative inline-flex min-h-10 items-center rounded-full px-3 transition-colors md:px-4 ${
-                    active === l.href ? "text-white" : "text-muted hover:text-fg"
+                  className={`relative inline-flex min-h-10 items-center rounded-full px-2.5 transition-colors sm:px-3.5 md:min-h-11 md:px-5 ${
+                    active === l.href ? "text-white" : "text-fg/75 hover:text-white"
                   }`}
                 >
                   {l.label}
@@ -96,6 +100,8 @@ export function Nav() {
               </li>
             ))}
           </ul>
+          <span aria-hidden className="mx-1 h-6 w-px bg-white/20 md:mx-2" />
+          <SoundToggle />
         </nav>
       </header>
       <ScrollProgress />
