@@ -10,5 +10,9 @@ for (const p of projects) {
     console.log(`${p.slug}: ${missing.join(", ")}`);
   }
 }
-console.log(count ? `\n${count} proyek masih punya bagian kosong (disembunyikan di situs produksi).` : "Semua bagian proyek sudah terisi.");
+console.log(
+  count
+    ? `\n${count} proyek masih punya bagian kosong (disembunyikan di situs produksi).`
+    : "Semua bagian proyek sudah terisi.",
+);
 if (!profile.spotifyPlaylist) console.log("profile.spotifyPlaylist kosong: bagian playlist Spotify disembunyikan.");

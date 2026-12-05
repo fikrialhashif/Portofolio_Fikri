@@ -7,7 +7,7 @@ import { afterIntro } from "@/lib/intro";
 import { createBadge, nudgeBadge, pinPoint, raiseBadge, releasePin, stepBadge, type Vec } from "@/lib/badgePhysics";
 import { ribbonIndices, ribbonVertices } from "@/lib/ribbon";
 import { BADGE_NUDGE_EVENT } from "../HeroParallax";
-import { CARD_H, CARD_W, STRAP_TILE, STRAP_W, makeCardTextures } from "./cardTexture";
+import { CARD_H, CARD_W, SLOT, STRAP_TILE, STRAP_W, makeCardTextures } from "./cardTexture";
 
 const ANCHOR: Vec = { x: 0, y: 2.05, z: 0 };
 /** Penjepit + cincin di antara ujung tali dan kartu; dihitung sebagai bagian kaku dari kartu. */
@@ -31,8 +31,23 @@ function cardShape(w: number, h: number, r: number) {
   s.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r);
   s.lineTo(-w / 2, -h / 2 + r);
   s.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2);
+  // Lubang tali: kapsul tembus di bagian atas kartu, tempat cincin pengait masuk.
+  const cy = h / 2 - SLOT.fromTop;
+  const hw = SLOT.w / 2;
+  const hr = SLOT.h / 2;
+  const hole = new THREE.Path();
+  hole.moveTo(-hw + hr, cy - hr);
+  hole.lineTo(hw - hr, cy - hr);
+  hole.absarc(hw - hr, cy, hr, -Math.PI / 2, Math.PI / 2, false);
+  hole.lineTo(-hw + hr, cy + hr);
+  hole.absarc(-hw + hr, cy, hr, Math.PI / 2, (3 * Math.PI) / 2, false);
+  s.holes.push(hole);
   return s;
 }
+
+/** Cincin pengait: miring ke depan, menembus lubang kartu di kiri-kanan dan muncul di atas tepi kartu. */
+const RING_R = 0.15;
+const RING_TILT = 0.55;
 
 /** Plane dengan UV 0..1 yang dipotong sesuai bentuk kartu bersudut tumpul. */
 function facePlane(w: number, h: number, r: number) {
@@ -224,7 +239,7 @@ function Badge({ onReady }: { onReady: () => void }) {
         onPointerOut={() => !grab.current && (gl.domElement.style.cursor = "")}
       >
         <mesh geometry={body}>
-          <meshStandardMaterial color="#1d1d21" roughness={0.6} metalness={0.2} />
+          <meshStandardMaterial color="#0d0f17" roughness={0.6} metalness={0.2} />
         </mesh>
         <mesh geometry={face} position={[0, 0, DEPTH / 2 + 0.0075]}>
           <meshPhysicalMaterial map={tex.front} roughness={0.35} clearcoat={1} clearcoatRoughness={0.25} />
@@ -233,8 +248,8 @@ function Badge({ onReady }: { onReady: () => void }) {
           <meshPhysicalMaterial map={tex.back} roughness={0.35} clearcoat={1} clearcoatRoughness={0.25} />
         </mesh>
         {/* Cincin pengait yang masuk ke lubang kartu */}
-        <mesh position={[0, CARD_H / 2 - 0.04, 0]}>
-          <torusGeometry args={[0.08, 0.014, 12, 32]} />
+        <mesh position={[0, CARD_H / 2 - SLOT.fromTop, 0]} rotation={[RING_TILT, 0, 0]}>
+          <torusGeometry args={[RING_R, 0.016, 12, 40]} />
           <meshStandardMaterial color="#d4d4d8" metalness={0.95} roughness={0.2} />
         </mesh>
         {/* Penjepit logam di ujung tali */}
@@ -242,8 +257,8 @@ function Badge({ onReady }: { onReady: () => void }) {
           <boxGeometry args={[STRAP_W + 0.03, 0.12, 0.05]} />
           <meshStandardMaterial color="#71717a" metalness={0.8} roughness={0.35} />
         </mesh>
-        <mesh position={[0, CARD_H / 2 + 0.05, 0]}>
-          <boxGeometry args={[0.045, 0.06, 0.03]} />
+        <mesh position={[0, CARD_H / 2 + 0.05, Math.sin(RING_TILT) * RING_R * 0.6]}>
+          <boxGeometry args={[0.05, 0.09, 0.03]} />
           <meshStandardMaterial color="#a1a1aa" metalness={0.9} roughness={0.25} />
         </mesh>
       </group>

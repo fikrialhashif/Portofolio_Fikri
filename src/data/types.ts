@@ -56,6 +56,8 @@ export type Profile = {
    * Kosongkan untuk memakai versi bergaya komik oranye dari foto utama.
    */
   photoHover?: string;
+  /** Foto tanpa latar (PNG transparan) untuk kartu ID 3D. Dibuat dengan scripts/make-cutout.py. */
+  photoCutout?: string;
   /** Link playlist Spotify, mis. https://open.spotify.com/playlist/<id>. Kosong = bagian musik disembunyikan. */
   spotifyPlaylist?: string;
   education: Education[];

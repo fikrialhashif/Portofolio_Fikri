@@ -59,6 +59,7 @@ Tanggal ditulis dengan format `yyyy-mm-dd` di `experiences`. Teks "Agu 2026 – 
 ## Mengganti foto dan CV
 
 - **Foto:** timpa `public/images/fikri.jpg`. Kalau rasio fotonya berbeda, sesuaikan juga `width` dan `height` di `src/components/sections/Hero.tsx`.
+- **Foto kartu ID 3D:** kartu memakai `public/images/fikri-cutout.png` (foto tanpa latar). Kalau foto utama diganti, buat ulang dengan `python3 scripts/make-cutout.py public/images/fikri.jpg public/images/fikri-cutout.png pratinjau.png` (butuh `pip install pillow numpy`, foto harus berlatar polos terang), lalu cek `pratinjau.png`.
 - **CV:** timpa `public/cv/CV-Fikri-Al-Hashif.pdf` dengan nama file yang sama persis.
   - **Hapus alamat rumah** sebelum mengunggah, karena siapa pun bisa mengunduh file ini. Kota saja sudah cukup.
   - Pastikan CV sudah mencantumkan **magang di PT Bumi Siak Pusako**.

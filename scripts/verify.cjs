@@ -44,7 +44,9 @@ async function head(page, url) {
     const page = await browser.newPage({ viewport: { width, height: 800 } });
     for (const path of PAGES) {
       await page.goto(BASE + path, { waitUntil: "networkidle" });
-      const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      const over = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
       if (over > 0) fail(`${path} @${width}px meluap ${over}px`);
     }
     await page.close();
