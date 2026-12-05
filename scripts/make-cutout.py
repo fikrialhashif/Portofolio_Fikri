@@ -1,36 +1,70 @@
 # Membuat foto tanpa latar untuk kartu ID 3D dari foto berlatar polos terang.
 # Pemakaian: python3 scripts/make-cutout.py public/images/fikri.jpg public/images/fikri-cutout.png pratinjau.png
-# Area kemeja (kotak "keep") disesuaikan dengan pose di fikri.jpg; ubah bila fotonya diganti.
+#
+# Cara kerja:
+# 1. Warna latar ditaksir dari piksel tepi foto (median).
+# 2. Latar = piksel yang warnanya dekat dengan latar DAN tersambung ke tepi foto (flood fill),
+#    sehingga kemeja putih yang dikelilingi jas tidak ikut terhapus.
+# 3. Di pita tipis sepanjang batas, alpha dibuat lembut menurut jarak warna ke latar,
+#    lalu warna tepi "dibersihkan" dari pantulan latar putih agar tidak ada garis putih.
 import sys
-import numpy as np
 from collections import deque
+import numpy as np
 from PIL import Image, ImageFilter
+
 src, dst, prev_path = sys.argv[1:4]
 im = Image.open(src).convert('RGB')
-a = np.asarray(im).astype(np.int32)
+a = np.asarray(im).astype(np.float64)
 H, W, _ = a.shape
-mx = a.max(axis=2); mn = a.min(axis=2)
-light = (mn > 175) & ((mx - mn) < 40)
-yy, xx = np.mgrid[0:H, 0:W]
-keep = ((yy > 0.515 * H) & (xx > 0.33 * W) & (xx < 0.70 * W)) | ((yy > 0.56 * H) & (xx > 0.27 * W) & (xx < 0.73 * W)) | ((yy > 0.48 * H) & (xx > 0.385 * W) & (xx < 0.625 * W))
-light &= ~keep
+border = np.concatenate([a[0], a[:, 0], a[:, -1]])
+bg = np.median(border, axis=0)
+d = np.sqrt(((a - bg) ** 2).sum(2))
+
+NEAR = 28  # jarak warna maksimum yang masih dianggap latar untuk flood fill
+light = d < NEAR
 seen = np.zeros((H, W), bool)
 q = deque()
 for x in range(W):
-    if light[0, x]: q.append((0, x)); seen[0, x] = True
+    if light[0, x]:
+        seen[0, x] = True; q.append((0, x))
 for y in range(H):
     for x in (0, W - 1):
-        if light[y, x] and not seen[y, x]: q.append((y, x)); seen[y, x] = True
+        if light[y, x] and not seen[y, x]:
+            seen[y, x] = True; q.append((y, x))
 while q:
     y, x = q.popleft()
-    for dy, dx in ((1,0),(-1,0),(0,1),(0,-1)):
+    for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
         ny, nx = y + dy, x + dx
         if 0 <= ny < H and 0 <= nx < W and not seen[ny, nx] and light[ny, nx]:
             seen[ny, nx] = True; q.append((ny, nx))
-alpha = Image.fromarray(np.where(seen, 0, 255).astype(np.uint8))
-alpha = alpha.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.2))
-out = im.convert('RGBA'); out.putalpha(alpha)
+
+# Bercak kecil latar yang terkurung (mis. di sela rambut) ikut dihapus bila sangat dekat warnanya.
+bgmask = Image.fromarray((seen * 255).astype(np.uint8))
+# Pita batas: beberapa piksel di kedua sisi garis latar/orang.
+BAND = 3
+grow = bgmask.filter(ImageFilter.MaxFilter(2 * BAND + 1))
+shrink = bgmask.filter(ImageFilter.MinFilter(2 * BAND + 1))
+band = (np.asarray(grow) > 0) & (np.asarray(shrink) == 0)
+
+# Alpha lembut: 0 bila warnanya sama dengan latar, 1 bila jaraknya >= T1.
+T0, T1 = 12.0, 70.0
+soft = np.clip((d - T0) / (T1 - T0), 0, 1)
+alpha = np.where(seen, 0.0, 1.0)
+alpha[band] = soft[band]
+# Haluskan sedikit hanya di pita supaya tidak bergerigi.
+blur = np.asarray(Image.fromarray((alpha * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8))) / 255.0
+alpha = np.where(band, np.minimum(alpha, blur) * 0.5 + blur * 0.5, alpha)
+# Kikis tepi 1px agar sisa cahaya latar di kontur hilang.
+alpha_img = Image.fromarray((alpha * 255).astype(np.uint8))
+alpha = np.minimum(alpha, np.asarray(alpha_img.filter(ImageFilter.MinFilter(3))) / 255.0 * 0.6 + alpha * 0.4)
+
+# Bersihkan warna tepi: F = (C - (1 - a) * bg) / a, lalu tarik ke warna isi tetangga.
+safe = np.maximum(alpha, 0.15)[..., None]
+fg = np.clip((a - (1 - safe) * bg) / safe, 0, 255)
+rgb = np.where(band[..., None], fg, a)
+
+out = Image.fromarray(np.dstack([rgb, alpha * 255]).astype(np.uint8), 'RGBA')
 out = out.resize((600, 956), Image.LANCZOS)
 out.save(dst, optimize=True)
-p = Image.new('RGBA', out.size, (37, 99, 235, 255)); p.alpha_composite(out)
-p.convert('RGB').crop((100, 350, 500, 650)).save(prev_path)
+p = Image.new('RGBA', out.size, (13, 15, 23, 255)); p.alpha_composite(out)
+p.convert('RGB').crop((150, 330, 450, 600)).resize((600, 540)).save(prev_path)

@@ -45,9 +45,27 @@ function cardShape(w: number, h: number, r: number) {
   return s;
 }
 
-/** Cincin pengait: miring ke depan, menembus lubang kartu di kiri-kanan dan muncul di atas tepi kartu. */
-const RING_R = 0.15;
-const RING_TILT = 0.55;
+/**
+ * Kait kawat berbentuk C: turun dari mata cincin di bawah penjepit, melengkung di depan kartu,
+ * lalu ujung bawahnya masuk ke lubang kartu dan keluar sedikit di belakang. Titik terendah kawat
+ * berada di dalam rentang tinggi lubang, jadi kawat terlihat menyangkut di tepi bawah lubang.
+ */
+const SLOT_Y = CARD_H / 2 - SLOT.fromTop;
+const WIRE_R = 0.012;
+const HOOK_BOTTOM = SLOT_Y - SLOT.h / 2 + WIRE_R + 0.006;
+const EYE_Y = CARD_H / 2 + 0.065;
+function hookGeometry() {
+  const pts = [
+    [0, EYE_Y - 0.03, 0.0],
+    [-0.05, CARD_H / 2 - 0.005, 0.05],
+    [-0.058, SLOT_Y + 0.045, 0.062],
+    [-0.03, HOOK_BOTTOM + 0.012, 0.045],
+    [0, HOOK_BOTTOM, 0],
+    [0.03, HOOK_BOTTOM + 0.014, -0.04],
+    [0.05, SLOT_Y + 0.05, -0.05],
+  ].map(([x, y, z]) => new THREE.Vector3(x, y, z));
+  return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, WIRE_R, 10, false);
+}
 
 /** Plane dengan UV 0..1 yang dipotong sesuai bentuk kartu bersudut tumpul. */
 function facePlane(w: number, h: number, r: number) {
@@ -97,6 +115,7 @@ function Badge({ onReady }: { onReady: () => void }) {
     return g;
   }, []);
   const face = useMemo(() => facePlane(CARD_W, CARD_H, 0.09), []);
+  const hook = useMemo(() => hookGeometry(), []);
 
   // Tali: pita pipih yang mengikuti titik-titik fisika, dihaluskan dengan kurva Catmull-Rom.
   const strap = useMemo(() => {
@@ -247,19 +266,18 @@ function Badge({ onReady }: { onReady: () => void }) {
         <mesh geometry={face} position={[0, 0, -DEPTH / 2 - 0.0075]} rotation={[0, Math.PI, 0]}>
           <meshPhysicalMaterial map={tex.back} roughness={0.35} clearcoat={1} clearcoatRoughness={0.25} />
         </mesh>
-        {/* Cincin pengait yang masuk ke lubang kartu */}
-        <mesh position={[0, CARD_H / 2 - SLOT.fromTop, 0]} rotation={[RING_TILT, 0, 0]}>
-          <torusGeometry args={[RING_R, 0.016, 12, 40]} />
+        {/* Kait kawat yang menyangkut di lubang kartu, dan mata cincin di bawah penjepit */}
+        <mesh geometry={hook}>
+          <meshStandardMaterial color="#d4d4d8" metalness={0.95} roughness={0.2} />
+        </mesh>
+        <mesh position={[0, EYE_Y, 0]} rotation={[0, 0.55, 0]}>
+          <torusGeometry args={[0.032, WIRE_R * 0.85, 10, 28]} />
           <meshStandardMaterial color="#d4d4d8" metalness={0.95} roughness={0.2} />
         </mesh>
         {/* Penjepit logam di ujung tali */}
         <mesh position={[0, CARD_H / 2 + HANGER - 0.06, 0]}>
           <boxGeometry args={[STRAP_W + 0.03, 0.12, 0.05]} />
-          <meshStandardMaterial color="#71717a" metalness={0.8} roughness={0.35} />
-        </mesh>
-        <mesh position={[0, CARD_H / 2 + 0.05, Math.sin(RING_TILT) * RING_R * 0.6]}>
-          <boxGeometry args={[0.05, 0.09, 0.03]} />
-          <meshStandardMaterial color="#a1a1aa" metalness={0.9} roughness={0.25} />
+          <meshStandardMaterial color="#9ca3af" metalness={0.75} roughness={0.3} />
         </mesh>
       </group>
     </>
