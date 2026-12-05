@@ -1,4 +1,7 @@
 import { profile } from "@/data/profile";
+import { projects } from "@/data/projects";
+import { CountUp } from "../CountUp";
+import { AwardIcon, CodeIcon, LayersIcon } from "../icons";
 import { Scramble } from "../Scramble";
 import { LineReveal } from "../LineReveal";
 import { PhotoReveal } from "../PhotoReveal";
@@ -12,6 +15,30 @@ export function About() {
         <div>
           <SectionHeading label="// tentang saya" title="Tentang saya" id="judul-tentang" />
           <LineReveal text={profile.about} className="text-base leading-relaxed text-fg/90 md:text-lg" />
+
+          {/* Angka dihitung langsung dari data, tidak ditulis tangan. */}
+          <ul className="mt-10 grid grid-cols-3 gap-3 md:gap-4">
+            {[
+              { n: projects.length, label: "Proyek magang", Icon: CodeIcon },
+              { n: profile.campusProjects.length, label: "Proyek kampus", Icon: LayersIcon },
+              { n: profile.certifications.length, label: "Sertifikasi", Icon: AwardIcon },
+            ].map(({ n, label, Icon }) => (
+              <li
+                key={label}
+                className="glass group relative overflow-hidden rounded-2xl border border-line p-4 transition-colors hover:border-accent/60 md:p-5"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-accent/10 text-accent-soft">
+                    <Icon />
+                  </span>
+                  <span className="font-display text-3xl font-bold md:text-4xl">
+                    <CountUp value={n} />
+                  </span>
+                </div>
+                <p className="mt-4 font-mono text-[11px] font-semibold uppercase text-muted">{label}</p>
+              </li>
+            ))}
+          </ul>
 
           <h3 className="mt-12 font-mono text-sm text-accent">
             <Scramble text="// pendidikan" />

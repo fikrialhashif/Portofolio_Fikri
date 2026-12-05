@@ -1,0 +1,48 @@
+import { profile } from "@/data/profile";
+import { spotifyEmbedUrl } from "@/lib/spotify";
+import { MusicIcon, ArrowUpRightIcon } from "../icons";
+import { PlaceholderBox } from "../PlaceholderBox";
+import { Scramble } from "../Scramble";
+import { SplitReveal } from "../SplitReveal";
+
+/** Playlist Spotify. Tanpa link: placeholder saat `npm run dev`, disembunyikan di situs produksi. */
+export function Music() {
+  const embed = spotifyEmbedUrl(profile.spotifyPlaylist);
+  if (!embed && process.env.NODE_ENV !== "development") return null;
+  return (
+    <section id="musik" aria-labelledby="judul-musik" className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
+      <div className="glass grid items-center gap-8 rounded-3xl border border-line p-6 md:grid-cols-[1fr_1.2fr] md:p-10">
+        <div>
+          <p className="font-mono text-sm text-accent-soft">
+            <Scramble text="// playlist" />
+          </p>
+          <h2 id="judul-musik" className="mt-2 font-display text-3xl font-bold tracking-tight md:text-5xl">
+            <SplitReveal text="Teman ngoding." />
+          </h2>
+          <p className="mt-4 max-w-sm text-muted">Playlist yang sering saya putar sambil menulis kode.</p>
+          {embed && (
+            <a
+              href={profile.spotifyPlaylist}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 text-sm font-semibold transition-colors hover:border-accent hover:text-accent-soft"
+            >
+              <MusicIcon /> Buka di Spotify <ArrowUpRightIcon className="h-3.5 w-3.5" />
+            </a>
+          )}
+        </div>
+        {embed ? (
+          <iframe
+            title="Playlist Spotify Fikri"
+            src={embed}
+            loading="lazy"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            className="h-[352px] w-full rounded-2xl border-0"
+          />
+        ) : (
+          <PlaceholderBox label="link playlist Spotify di profile.spotifyPlaylist" />
+        )}
+      </div>
+    </section>
+  );
+}

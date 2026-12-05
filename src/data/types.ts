@@ -56,6 +56,8 @@ export type Profile = {
    * Kosongkan untuk memakai versi bergaya komik oranye dari foto utama.
    */
   photoHover?: string;
+  /** Link playlist Spotify, mis. https://open.spotify.com/playlist/<id>. Kosong = bagian musik disembunyikan. */
+  spotifyPlaylist?: string;
   education: Education[];
   experiences: Experience[];
   skills: { group: string; items: string[] }[];

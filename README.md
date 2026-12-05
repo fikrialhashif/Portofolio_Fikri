@@ -74,6 +74,10 @@ Saat kursor diarahkan ke foto di bagian "Tentang saya", foto kedua (`public/imag
 - Agar pergantiannya mulus, foto kedua harus **berukuran sama (800×1274)** dengan **posisi kepala dan bahu yang sama** seperti `fikri.jpg`.
 - Jangan pakai gambar karakter berhak cipta (misalnya Spider-Man) atau foto orang lain.
 
+## Playlist Spotify
+
+Bagian "Teman ngoding." menampilkan playlist Spotify. Isi `spotifyPlaylist` di `src/data/profile.ts` dengan link playlist (di aplikasi Spotify: **Bagikan → Salin link playlist**), misalnya `spotifyPlaylist: "https://open.spotify.com/playlist/xxxx"`. Selama kosong, bagian ini disembunyikan di situs yang sudah di-deploy.
+
 ## Layar pembuka
 
 Layar pembuka (nama + angka 000–100) tampil sekali pada kunjungan pertama di setiap sesi browser, lalu tirainya terangkat dan halaman masuk. Tanpa JavaScript layar ini tidak muncul. Kodenya ada di `src/components/intro/Preloader.tsx`.

@@ -8,11 +8,11 @@ const W = Math.round(CARD_W * PX);
 const H = Math.round(CARD_H * PX);
 
 const C = {
-  bg: "#17171a",
-  line: "#2a2a2f",
-  fg: "#ededed",
-  muted: "#a1a1aa",
-  accent: "#ff7a1a",
+  bg: "#0b1022",
+  line: "#1c2440",
+  fg: "#f1f5f9",
+  muted: "#94a3b8",
+  accent: "#3b82f6",
 };
 
 function loadImage(src: string): Promise<HTMLImageElement> {
@@ -44,7 +44,7 @@ function toTexture(canvas: HTMLCanvasElement): THREE.CanvasTexture {
 }
 
 function slot(ctx: CanvasRenderingContext2D) {
-  ctx.fillStyle = "#0e0e10";
+  ctx.fillStyle = "#050510";
   roundRect(ctx, W / 2 - 70, 46, 140, 26, 13);
   ctx.fill();
 }

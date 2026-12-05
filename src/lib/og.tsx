@@ -12,8 +12,8 @@ export function renderOg({ label, title, tags }: { label: string; title: string;
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        background: "#0E0E10",
-        color: "#EDEDED",
+        background: "#050510",
+        color: "#F1F5F9",
         padding: "72px",
         fontFamily: "sans-serif",
       }}
@@ -21,7 +21,7 @@ export function renderOg({ label, title, tags }: { label: string; title: string;
       <div
         style={{
           display: "flex",
-          color: "#FF7A1A",
+          color: "#3B82F6",
           fontSize: 30,
           fontFamily: "monospace",
         }}
@@ -52,11 +52,11 @@ export function renderOg({ label, title, tags }: { label: string; title: string;
               key={t}
               style={{
                 display: "flex",
-                border: "2px solid #2A2A2F",
+                border: "2px solid #1C2440",
                 borderRadius: 10,
                 padding: "8px 18px",
                 fontSize: 26,
-                color: "#A1A1AA",
+                color: "#94A3B8",
               }}
             >
               {t}
@@ -64,7 +64,7 @@ export function renderOg({ label, title, tags }: { label: string; title: string;
           ))}
         </div>
         <div style={{ display: "flex", fontSize: 30, fontWeight: 700 }}>
-          FIKRI AL HASHIF<span style={{ color: "#FF7A1A" }}>.</span>
+          FIKRI AL HASHIF<span style={{ color: "#3B82F6" }}>.</span>
         </div>
       </div>
     </div>,

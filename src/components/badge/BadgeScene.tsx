@@ -84,7 +84,7 @@ function Badge({ onReady }: { onReady: () => void }) {
     const geo = new LineGeometry();
     geo.setPositions(new Array((ROPE_SEGMENTS + 1) * 3).fill(0));
     const mat = new LineMaterial({
-      color: 0xff7a1a,
+      color: 0x3b82f6,
       linewidth: 7,
       worldUnits: false,
     });
@@ -250,7 +250,7 @@ export default function BadgeScene({ active, onReady, eventSource }: SceneProps)
     >
       <ambientLight intensity={0.9} />
       <directionalLight position={[-3, 4, 6]} intensity={2.2} />
-      <directionalLight position={[4, -2, -5]} intensity={1.4} color="#ff7a1a" />
+      <directionalLight position={[4, -2, -5]} intensity={1.4} color="#3b82f6" />
       <Badge onReady={onReady} />
     </Canvas>
   );

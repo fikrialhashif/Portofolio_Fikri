@@ -5,6 +5,11 @@ import { ButtonLink } from "../ButtonLink";
 import { BadgeSlot } from "../badge/BadgeSlot";
 import { HeroParallax } from "../HeroParallax";
 import { InternStatus } from "../InternStatus";
+import { Typewriter } from "../Typewriter";
+import { GithubIcon, LinkedinIcon, MailIcon } from "../icons";
+
+/** Frasa bergantian di bawah nama. Semuanya sesuai pengalaman nyata (lihat profile.about). */
+const ROLES = ["Fullstack Software Engineer", "Backend · Laravel", "Frontend · React", "Mobile · Flutter"];
 
 /** Pecah kata menjadi huruf beranimasi; teks utuh tetap terbaca (textContent sama). */
 function Letters({ words, start }: { words: string[]; start: number }) {
@@ -27,15 +32,13 @@ export function Hero({ cvAvailable }: { cvAvailable: boolean }) {
   const [first, ...rest] = profile.name.split(" ");
   return (
     <section
+      id="beranda"
       aria-labelledby="judul-utama"
       className="mx-auto overflow-x-clip max-w-6xl px-5 pb-20 pt-12 md:px-8 md:pb-28 md:pt-20"
     >
       <div className="grid items-center gap-12 md:grid-cols-[1fr_auto] md:gap-16">
         <div className="min-w-0">
-          <p className="hero-fade font-mono text-sm text-accent">
-            {"// "}
-            {profile.role.toLowerCase()}
-          </p>
+          <p className="hero-fade font-mono text-sm text-accent-soft">{"// selamat datang di portofolio saya"}</p>
           <HeroParallax>
             <h1
               id="judul-utama"
@@ -44,13 +47,19 @@ export function Hero({ cvAvailable }: { cvAvailable: boolean }) {
               <span className="block">
                 <Letters words={[first]} start={0} />
               </span>{" "}
-              <span className="block text-accent">
+              <span className="text-gradient-letters block">
                 <Letters words={rest} start={first.length} />
               </span>
             </h1>
           </HeroParallax>
+          <p
+            className="hero-fade mt-6 flex min-h-8 items-center font-display text-xl font-semibold text-accent-soft md:text-2xl"
+            style={{ "--d": "550ms" } as React.CSSProperties}
+          >
+            <Typewriter phrases={ROLES} className="inline-flex" />
+          </p>
           <div
-            className="hero-fade mt-8 space-y-1.5 text-base text-muted md:text-lg"
+            className="hero-fade mt-5 space-y-1.5 text-base text-muted md:text-lg"
             style={{ "--d": "650ms" } as React.CSSProperties}
           >
             <p>{profile.tagline}</p>
@@ -67,13 +76,33 @@ export function Hero({ cvAvailable }: { cvAvailable: boolean }) {
               </ButtonLink>
             )}
           </div>
+          <div className="hero-fade mt-8 flex items-center gap-3" style={{ "--d": "950ms" } as React.CSSProperties}>
+            <span className="font-mono text-[11px] font-semibold uppercase text-accent-soft">temukan saya</span>
+            <span aria-hidden className="h-px w-6 bg-line" />
+            {[
+              { href: profile.github, label: "GitHub", Icon: GithubIcon, external: true },
+              { href: profile.linkedin, label: "LinkedIn", Icon: LinkedinIcon, external: true },
+              { href: `mailto:${profile.email}`, label: "Email", Icon: MailIcon, external: false },
+            ].map(({ href, label, Icon, external }) => (
+              <a
+                key={label}
+                href={href}
+                aria-label={label}
+                title={label}
+                className="glass inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line text-muted transition-colors hover:border-accent hover:text-fg"
+                {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              >
+                <Icon />
+              </a>
+            ))}
+          </div>
         </div>
 
         <BadgeSlot>
           <figure className="badge-drop relative mx-auto w-[17rem] md:w-72">
             {/* Tali gantungan ala ID card */}
             <div aria-hidden className="mx-auto h-10 w-px bg-gradient-to-b from-transparent to-accent" />
-            <div className="rounded-2xl border border-line bg-surface p-3 shadow-[0_30px_80px_-30px_rgba(255,122,26,0.35)] motion-safe:transition-transform motion-safe:duration-500 md:-rotate-2 md:hover:rotate-0">
+            <div className="rounded-2xl border border-line bg-surface p-3 shadow-[0_30px_80px_-30px_rgba(59,130,246,0.45)] motion-safe:transition-transform motion-safe:duration-500 md:-rotate-2 md:hover:rotate-0">
               <div aria-hidden className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-bg" />
               <div className="overflow-hidden rounded-xl border border-accent/60">
                 <Image

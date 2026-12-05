@@ -181,3 +181,20 @@ Fikri meminta peningkatan dengan GSAP dan memilih rekomendasi (A, B, D, E). Tida
 - **E. Intro terkoordinasi**: label → huruf nama → tagline → tombol → navbar dan pita berjalan, lalu badge 3D jatuh dari atas dan memantul di tali.
   *Keputusan builder:* teks intro tetap dianimasikan dengan CSS (bukan GSAP) karena HTML statis sudah tampil sebelum JS dimuat; animasi GSAP di bagian atas layar akan membuat teks berkedip (tampil → hilang → muncul). GSAP dipakai untuk bagian yang terikat scroll.
 Library: `gsap` (ScrollTrigger + SplitText), semua lewat `gsap.matchMedia` agar mati di reduced motion dan bersih saat pindah halaman.
+
+
+## Revisi 4 — Tema biru langit malam (5 Des 2026)
+
+Atas permintaan pemilik, tampilan diganti mengikuti gaya situs referensi (alfari.my.id). Yang diambil hanya gaya dan pola; teks, logo, dan aset referensi tidak disalin.
+
+- **Warna:** latar #050510 dengan cahaya nebula biru, aksen #3B82F6 (tombol #2563EB, teks putih). Nama belakang di hero dan layar pembuka bergradasi biru.
+- **Latar bintang** (`Starfield.tsx`): bintang berkelip, bergeser pelan saat scroll, bintang jatuh tiap 2,5–7 detik. Reduced motion: bintang diam.
+- **Navbar kapsul melayang** di tengah atas dengan penanda bagian aktif; garis progres scroll di tepi atas layar. Di HP tautan "Beranda" disembunyikan agar muat.
+- **Hero:** frasa peran diketik bergantian (semua sesuai pengalaman nyata) dan baris ikon "temukan saya" (GitHub, LinkedIn, Email).
+- **Tentang:** kartu statistik dengan angka dihitung dari data (proyek magang, proyek kampus, sertifikasi).
+- **Urutan halaman:** Beranda → pita keahlian → Tentang → Pengalaman → Proyek unggulan → Portofolio bertab → Playlist → Kontak.
+- **Portofolio bertab:** Proyek Magang (7, kepala kartu berupa ilustrasi abstrak, bukan screenshot), Proyek Kampus, Sertifikasi & Organisasi, Keahlian. Tanpa JS semua panel tampil berurutan.
+- **Playlist Spotify:** embed dari `profile.spotifyPlaylist`; kosong = disembunyikan di produksi.
+- **Kontak:** kartu Email, GitHub, LinkedIn + tombol Unduh CV. Tanpa form (sesuai keputusan pemilik).
+- **Footer:** nama, navigasi, ikon sosial, tombol kembali ke atas.
+- Tidak ditambahkan: papan komentar pengunjung dan musik latar.

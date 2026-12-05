@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { scrollProgress } from "@/lib/motionMath";
 
-/** Garis progres scroll tipis di bawah navbar. */
+/** Garis progres scroll tipis di tepi atas layar. */
 export function ScrollProgress() {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -20,8 +20,12 @@ export function ScrollProgress() {
     return () => cancelAnimationFrame(raf);
   }, []);
   return (
-    <div aria-hidden className="absolute inset-x-0 bottom-0 h-0.5">
-      <div ref={ref} className="h-full origin-left bg-accent" style={{ transform: "scaleX(0)" }} />
+    <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5">
+      <div
+        ref={ref}
+        className="h-full origin-left bg-gradient-to-r from-accent-soft via-accent to-accent-strong"
+        style={{ transform: "scaleX(0)" }}
+      />
     </div>
   );
 }

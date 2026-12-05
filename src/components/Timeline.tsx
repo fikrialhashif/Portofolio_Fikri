@@ -26,9 +26,9 @@ export function Timeline({ children, className = "" }: { children: ReactNode; cl
       el.querySelectorAll("[data-timeline-dot]").forEach((dot) => {
         gsap.fromTo(
           dot,
-          { backgroundColor: "#0e0e10", scale: 0.6 },
+          { backgroundColor: "#050510", scale: 0.6 },
           {
-            backgroundColor: "#ff7a1a",
+            backgroundColor: "#3b82f6",
             scale: 1,
             duration: 0.35,
             ease: "back.out(3)",

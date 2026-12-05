@@ -83,7 +83,7 @@ export function Preloader() {
       shown = reduced ? goal : approach(shown, goal, now - last);
       last = now;
       const v = Math.floor(shown);
-      if (count.current) count.current.textContent = String(v).padStart(3, "0");
+      if (count.current) count.current.textContent = String(v);
       if (bar.current) bar.current.style.transform = `scaleX(${shown / 100})`;
       if (shown >= 100) {
         setTimeout(exit, reduced ? 0 : 250);
@@ -113,7 +113,8 @@ export function Preloader() {
             <span key={i} className="mr-[0.25em] inline-block overflow-hidden pb-[0.06em] align-bottom">
               <span
                 data-pre-word
-                className={`pre-word inline-block ${i > 0 ? "text-accent" : ""}`}
+                data-gradient={i > 0 ? "" : undefined}
+                className="pre-word inline-block"
                 style={{ "--i": i } as React.CSSProperties}
               >
                 {w}
@@ -133,7 +134,10 @@ export function Preloader() {
             data-pre-fade
             className="font-display text-[clamp(3.5rem,12vw,9rem)] font-bold leading-none tabular-nums"
           >
-            000
+            0
+          </span>
+          <span data-pre-fade className="mb-2 ml-1 font-display text-[clamp(1.5rem,4vw,3rem)] font-bold text-accent">
+            %
           </span>
         </div>
         <div className="mt-4 h-px w-full bg-line">

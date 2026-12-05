@@ -10,7 +10,7 @@ export function Featured({ project }: { project: Project }) {
     <section id="proyek" aria-labelledby="judul-proyek" className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
       <SectionHeading label="// proyek unggulan" title="Proyek" id="judul-proyek" />
       <PinFeatures>
-        <article id="proyek-unggulan" className="rounded-3xl border border-line bg-surface p-6 md:p-10">
+        <article id="proyek-unggulan" className="glass rounded-3xl border border-line p-6 md:p-10">
           <div className="flex flex-wrap items-center gap-3">
             {project.status && (
               <span className="rounded-full border border-accent/50 bg-accent/10 px-3 py-1 font-mono text-xs text-accent">
@@ -43,7 +43,7 @@ export function Featured({ project }: { project: Project }) {
             </div>
             {project.features && (
               <Tilt>
-                <div className="h-full rounded-2xl border border-line bg-bg/50 p-5 md:p-6">
+                <div className="h-full rounded-2xl border border-line bg-bg/60 p-5 md:p-6">
                   <p className="font-mono text-xs text-muted">fitur</p>
                   <ul className="mt-3 space-y-3">
                     {project.features.map((f) => (

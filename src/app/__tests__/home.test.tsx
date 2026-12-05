@@ -10,7 +10,7 @@ describe("home page", () => {
     render(<Page />);
     expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(/Fikri\s+Al Hashif/);
     expect(screen.getByRole("link", { name: /Lihat Proyek/i })).toHaveAttribute("href", "#proyek");
-    const cv = screen.getAllByRole("link", { name: /Unduh CV/i });
+    const cv = screen.getAllByRole("link", { name: /Unduh CV/i, hidden: true });
     expect(cv.length).toBe(2);
     cv.forEach((a) => {
       expect(a).toHaveAttribute("href", CV_PUBLIC_PATH);
@@ -33,19 +33,19 @@ describe("home page", () => {
     );
   });
 
-  it("lists the six other projects as linked cards", () => {
+  it("lists all seven internship projects as linked cards in the first tab", () => {
     render(<Page />);
     const grid = screen.getByTestId("project-grid");
     const links = within(grid).getAllByRole("link");
-    expect(links).toHaveLength(6);
+    expect(links).toHaveLength(7);
     links.forEach((a) => expect(a.getAttribute("href")).toMatch(/^\/proyek\/[a-z0-9-]+$/));
   });
 
   it("lists eight campus projects without detail links", () => {
     render(<Page />);
     const list = screen.getByTestId("campus-projects");
-    expect(within(list).getAllByRole("listitem")).toHaveLength(8);
-    expect(within(list).queryAllByRole("link")).toHaveLength(0);
+    expect(within(list).getAllByRole("listitem", { hidden: true })).toHaveLength(8);
+    expect(within(list).queryAllByRole("link", { hidden: true })).toHaveLength(0);
   });
 
   it("gives exact contact links, opening external ones safely", () => {
@@ -55,7 +55,7 @@ describe("home page", () => {
       "href",
       "mailto:fikrialhashif17@gmail.com",
     );
-    const gh = within(contact).getByRole("link", { name: /GitHub/ });
+    const gh = within(contact).getByRole("link", { name: /^GitHub/ });
     expect(gh).toHaveAttribute("href", "https://github.com/fikrialhashif");
     expect(gh).toHaveAttribute("target", "_blank");
     expect(gh).toHaveAttribute("rel", "noopener noreferrer");
@@ -84,7 +84,7 @@ describe("home page", () => {
 
   it("has a skip link and section anchors", () => {
     render(<Page />);
-    for (const id of ["konten", "proyek", "pengalaman", "keahlian", "tentang", "kontak"]) {
+    for (const id of ["konten", "beranda", "proyek", "portofolio", "pengalaman", "keahlian", "tentang", "kontak"]) {
       expect(document.getElementById(id)).not.toBeNull();
     }
   });
@@ -115,5 +115,29 @@ describe("hero name reveal", () => {
     const h1 = screen.getByRole("heading", { level: 1 });
     expect(h1.textContent).toBe("Fikri Al Hashif");
     expect(h1.querySelectorAll(".letter").length).toBe("FikriAlHashif".length);
+  });
+});
+
+describe("portfolio tabs", () => {
+  it("switches panels by click and arrow keys, and shows the stats from the data", async () => {
+    const { fireEvent } = await import("@testing-library/react");
+    render(<Page />);
+    const tabs = screen.getAllByRole("tab");
+    expect(tabs.map((t) => t.textContent)).toEqual([
+      "Proyek Magang7",
+      "Proyek Kampus8",
+      "Sertifikasi & Organisasi3",
+      "Keahlian11",
+    ]);
+    expect(tabs[0]).toHaveAttribute("aria-selected", "true");
+    fireEvent.click(tabs[1]);
+    expect(tabs[1]).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByTestId("campus-projects")).toBeVisible();
+    fireEvent.keyDown(tabs[1], { key: "ArrowRight" });
+    expect(tabs[2]).toHaveAttribute("aria-selected", "true");
+    fireEvent.keyDown(tabs[2], { key: "Home" });
+    expect(tabs[0]).toHaveAttribute("aria-selected", "true");
+    const about = document.getElementById("tentang")!;
+    expect(about.textContent).toMatch(/7\s*7Proyek magang/);
   });
 });

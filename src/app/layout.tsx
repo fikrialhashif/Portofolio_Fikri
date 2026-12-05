@@ -4,6 +4,7 @@ import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { Preloader } from "@/components/intro/Preloader";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { Starfield } from "@/components/Starfield";
 import { fontDisplay, fontMono, fontSans } from "@/lib/fonts";
 import { PRELOAD_SCRIPT } from "@/lib/intro";
 import { getSiteUrl } from "@/lib/site";
@@ -29,13 +30,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <head>
           <script dangerouslySetInnerHTML={{ __html: PRELOAD_SCRIPT }} />
         </head>
-        <body className="bg-bg font-sans text-fg">
+        <body className="font-sans text-fg">
           <a
             href="#konten"
-            className="sr-only z-50 rounded-full bg-accent px-4 py-2 font-semibold text-bg focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+            className="sr-only z-50 rounded-full bg-accent-strong px-4 py-2 font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
           >
             Lewati ke konten
           </a>
+          <Starfield />
           <Preloader />
           <SmoothScroll />
           <Nav />

@@ -2,13 +2,14 @@
 @import "lenis/dist/lenis.css";
 
 @theme {
-  --color-bg: #0e0e10;
-  --color-surface: #17171a;
-  --color-line: #2a2a2f;
-  --color-fg: #ededed;
-  --color-muted: #a1a1aa;
-  --color-accent: #ff7a1a;
-  --color-accent-soft: #ff9a4d;
+  --color-bg: #050510;
+  --color-surface: #0b1022;
+  --color-line: #1c2440;
+  --color-fg: #f1f5f9;
+  --color-muted: #94a3b8;
+  --color-accent: #3b82f6;
+  --color-accent-soft: #60a5fa;
+  --color-accent-strong: #2563eb;
 
   --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
@@ -19,13 +20,16 @@ html:not(.lenis) {
   scroll-behavior: smooth;
 }
 html {
-  scroll-padding-top: 5rem;
-  background-color: var(--color-bg);
+  scroll-padding-top: 5.5rem;
+  /* Langit malam: dua cahaya nebula biru di atas warna dasar. Bintang digambar Starfield.tsx. */
+  background:
+    radial-gradient(60rem 40rem at 12% 8%, rgba(37, 99, 235, 0.16), transparent 60%),
+    radial-gradient(50rem 36rem at 88% 62%, rgba(59, 130, 246, 0.1), transparent 60%), var(--color-bg);
+  background-attachment: fixed;
   color-scheme: dark;
 }
 
 body {
-  background-color: var(--color-bg);
   color: var(--color-fg);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -186,7 +190,7 @@ html.preloading body > :not(.preloader) * {
   pointer-events: none;
   opacity: 0;
   transition: opacity 300ms ease;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 122, 26, 0.12), transparent 45%);
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(59, 130, 246, 0.14), transparent 45%);
 }
 .tilt:hover::after {
   opacity: 1;
@@ -276,4 +280,61 @@ html.preloading body > :not(.preloader) * {
     opacity: 1;
     transform: none;
   }
+}
+
+/* Teks bergradasi biru. Untuk huruf beranimasi, gradasi dipasang per huruf dan dikunci ke layar
+   (background-attachment: fixed) supaya tetap terlihat menyambung satu baris. */
+.text-gradient,
+.text-gradient-letters .letter,
+.pre-word[data-gradient] {
+  background-image: linear-gradient(90deg, #93c5fd 0%, #3b82f6 35%, #2563eb 65%, #818cf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.text-gradient-letters .letter,
+.pre-word[data-gradient] {
+  background-attachment: fixed;
+}
+
+/* Kartu kaca: latar tembus pandang dengan blur, seperti panel di langit malam. */
+.glass {
+  background-color: rgba(11, 16, 34, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Kursor ketik yang berkedip (Typewriter.tsx). */
+@keyframes caret-blink {
+  50% {
+    opacity: 0.1;
+  }
+}
+.caret {
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+/* Panel tab muncul halus saat dipilih. */
+@keyframes tab-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.tab-in:not([hidden]) {
+  animation: tab-in 450ms cubic-bezier(0.2, 0.75, 0.2, 1) both;
+}
+
+/* Ilustrasi kepala kartu proyek: titik-titik grid dan cahaya biru. */
+.card-art {
+  background-image:
+    radial-gradient(circle at 80% 0%, rgba(59, 130, 246, 0.35), transparent 55%),
+    radial-gradient(rgba(148, 163, 184, 0.18) 1px, transparent 1.2px);
+  background-size:
+    100% 100%,
+    14px 14px;
 }
