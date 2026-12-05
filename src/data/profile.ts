@@ -12,6 +12,7 @@ export const profile: Profile = {
   photo: "/images/fikri.jpg",
   photoHover: "/images/fikri-hover.jpg",
   photoCutout: "/images/fikri-cutout.png",
+  photoHoverCutout: "/images/fikri-hover-cutout.png",
   spotifyPlaylist: "https://open.spotify.com/playlist/19IyZEhvUNzMsIiMwFttrx",
   education: [
     {

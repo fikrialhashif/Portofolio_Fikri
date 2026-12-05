@@ -137,7 +137,10 @@ describe("portfolio tabs", () => {
     expect(tabs[2]).toHaveAttribute("aria-selected", "true");
     fireEvent.keyDown(tabs[2], { key: "Home" });
     expect(tabs[0]).toHaveAttribute("aria-selected", "true");
-    const about = document.getElementById("tentang")!;
-    expect(about.textContent).toMatch(/7\s*7Proyek magang/);
+    // Folder di "Tentang saya" menampilkan jumlah dari data, dan tombol "ooo" membuka tab yang sesuai.
+    expect(screen.getByRole("button", { name: "Proyek Magang: 7. Buka folder" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Proyek Kampus: 8. Buka folder" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("link", { name: "Buka tab Proyek Kampus di Portofolio" }));
+    expect(tabs[1]).toHaveAttribute("aria-selected", "true");
   });
 });

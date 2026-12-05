@@ -5,6 +5,7 @@ import { registerPlayer, reportPlaying, type Player } from "@/lib/sound";
 
 /** Bagian kecil dari Spotify iFrame API yang dipakai. */
 type EmbedController = {
+  togglePlay: () => void;
   pause: () => void;
   resume: () => void;
   destroy: () => void;
@@ -80,6 +81,7 @@ export function SpotifyPlayer({ uri, embed, title }: { uri: string | null; embed
           const player: Player = {
             pause: () => c.pause(),
             resume: () => c.resume(),
+            toggle: () => c.togglePlay(),
             isPlaying: () => playing,
           };
           unregister = registerPlayer(player);

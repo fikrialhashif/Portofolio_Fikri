@@ -1,5 +1,8 @@
 # Membuat foto tanpa latar untuk kartu ID 3D dari foto berlatar polos terang.
-# Pemakaian: python3 scripts/make-cutout.py public/images/fikri.jpg public/images/fikri-cutout.png pratinjau.png
+# Pemakaian: python3 scripts/make-cutout.py public/images/fikri.jpg public/images/fikri-cutout.png pratinjau.png [x1,y1,x2,y2 ...]
+# Argumen tambahan opsional adalah "segel": garis (koordinat piksel foto asli) yang tidak boleh dilewati
+# latar. Pakai bila latar "bocor" ke kemeja putih lewat celah sempit, mis. di antara leher dan kerah jas.
+# Foto kedua: python3 scripts/make-cutout.py public/images/fikri-hover.jpg public/images/fikri-hover-cutout.png pratinjau.png 512,644,552,640
 #
 # Cara kerja:
 # 1. Warna latar ditaksir dari piksel tepi foto (median).
@@ -13,6 +16,7 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 src, dst, prev_path = sys.argv[1:4]
+seals = [tuple(int(v) for v in arg.split(",")) for arg in sys.argv[4:]]
 im = Image.open(src).convert('RGB')
 a = np.asarray(im).astype(np.float64)
 H, W, _ = a.shape
@@ -22,6 +26,11 @@ d = np.sqrt(((a - bg) ** 2).sum(2))
 
 NEAR = 28  # jarak warna maksimum yang masih dianggap latar untuk flood fill
 light = d < NEAR
+for x1, y1, x2, y2 in seals:
+    n = max(abs(x2 - x1), abs(y2 - y1)) + 1
+    for t in np.linspace(0, 1, n * 2):
+        x = int(round(x1 + (x2 - x1) * t)); y = int(round(y1 + (y2 - y1) * t))
+        light[max(0, y - 1):y + 2, max(0, x - 1):x + 2] = False
 seen = np.zeros((H, W), bool)
 q = deque()
 for x in range(W):

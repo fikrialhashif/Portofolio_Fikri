@@ -79,7 +79,7 @@ Saat kursor diarahkan ke foto di bagian "Tentang saya", foto kedua (`public/imag
 
 Bagian "Teman ngoding." menampilkan playlist Spotify. Isi `spotifyPlaylist` di `src/data/profile.ts` dengan link playlist (di aplikasi Spotify: **Bagikan → Salin link playlist**), misalnya `spotifyPlaylist: "https://open.spotify.com/playlist/xxxx"`. Selama kosong, bagian ini disembunyikan di situs yang sudah di-deploy.
 
-Tombol suara bulat di navbar adalah saklar semua suara situs: bunyi klik saat layar diketuk, dan pemutar playlist ini (lagu yang sedang berputar dijeda saat suara dimatikan, lalu dilanjutkan saat dinyalakan lagi). Pilihannya tersimpan di browser.
+Tombol suara bulat di navbar adalah saklar semua suara situs: bunyi klik saat layar diketuk, dan pemutar playlist ini (lagu yang sedang berputar dijeda saat suara dimatikan, lalu dilanjutkan saat dinyalakan lagi). Pilihannya tersimpan di browser. Tombol bulat "Teman Ngoding" di kiri bawah memutar/menjeda playlist dari mana saja. Catatan: Spotify hanya memutar lagu penuh bila pengunjung sedang login Spotify di browser; tanpa login yang terdengar cuplikan 30 detik.
 
 ## Layar pembuka
 

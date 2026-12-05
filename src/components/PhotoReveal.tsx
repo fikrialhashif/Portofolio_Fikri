@@ -5,7 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import { prefersReducedMotion } from "@/lib/canUse3D";
 import { canAnimate, getGsap } from "@/lib/gsap";
 
-type Props = { src: string; hoverSrc?: string; alt: string; width: number; height: number };
+/** `bare`: untuk foto tanpa latar (PNG transparan): tanpa bingkai, latar, dan potongan rasio 4:5. */
+type Props = { src: string; hoverSrc?: string; alt: string; width: number; height: number; bare?: boolean };
 
 /** Lingkaran sorot sekitar 30% lebar foto. */
 const SPOT = 0.3;
@@ -15,7 +16,7 @@ const HIDDEN_MASK = "radial-gradient(circle at 50% 50%, #000 0px, transparent 0p
  * Foto dengan "senter": saat kursor di atas foto, gambar kedua terlihat di dalam lingkaran bertepi lembut
  * yang mengikuti kursor dengan halus. Klik (atau ketuk di HP, Enter di keyboard) membuka gambar kedua penuh.
  */
-export function PhotoReveal({ src, hoverSrc, alt, width, height }: Props) {
+export function PhotoReveal({ src, hoverSrc, alt, width, height, bare = false }: Props) {
   const box = useRef<HTMLButtonElement>(null);
   const layer = useRef<HTMLDivElement>(null);
   const state = useRef({ r: 0, x: 0, y: 0 });
@@ -105,7 +106,7 @@ export function PhotoReveal({ src, hoverSrc, alt, width, height }: Props) {
       type="button"
       aria-pressed={full}
       aria-label={`${alt}. Tekan untuk mengganti foto.`}
-      className="group relative block w-full cursor-pointer overflow-hidden rounded-2xl border border-line bg-surface"
+      className={`group relative block w-full cursor-pointer overflow-hidden ${bare ? "" : "rounded-2xl border border-line bg-surface"}`}
       onPointerEnter={(e) => {
         lastPointer.current = e.pointerType;
         if (e.pointerType !== "mouse") return;
@@ -144,7 +145,7 @@ export function PhotoReveal({ src, hoverSrc, alt, width, height }: Props) {
         width={width}
         height={height}
         sizes="(min-width: 768px) 384px, 90vw"
-        className="aspect-[4/5] w-full object-cover object-top"
+        className={bare ? "h-auto w-full" : "aspect-[4/5] w-full object-cover object-top"}
       />
       <div
         ref={layer}

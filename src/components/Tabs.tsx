@@ -2,6 +2,12 @@
 
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 
+/** Event untuk membuka tab dari luar (mis. folder di "Tentang saya"): detail { group, key }. */
+export const TAB_SELECT_EVENT = "tabs:select";
+export function requestTab(group: string, key: string) {
+  window.dispatchEvent(new CustomEvent(TAB_SELECT_EVENT, { detail: { group, key } }));
+}
+
 export type TabItem = { key: string; label: string; count?: number; content: React.ReactNode };
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -10,7 +16,7 @@ const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayout
  * Tab yang bisa dipakai dengan mouse, sentuhan, dan keyboard (panah kiri/kanan, Home, End).
  * Sebelum JavaScript berjalan semua panel tampil berurutan, jadi isinya tetap terbaca tanpa JS.
  */
-export function Tabs({ items, label }: { items: TabItem[]; label: string }) {
+export function Tabs({ items, label, group }: { items: TabItem[]; label: string; group?: string }) {
   const base = useId();
   const [ready, setReady] = useState(false);
   const [active, setActive] = useState(0);
@@ -18,6 +24,18 @@ export function Tabs({ items, label }: { items: TabItem[]; label: string }) {
   const pill = useRef<HTMLSpanElement>(null);
 
   useEffect(() => setReady(true), []);
+
+  useEffect(() => {
+    if (!group) return;
+    const on = (e: Event) => {
+      const d = (e as CustomEvent<{ group: string; key: string }>).detail;
+      if (d?.group !== group) return;
+      const i = items.findIndex((t) => t.key === d.key);
+      if (i >= 0) setActive(i);
+    };
+    window.addEventListener(TAB_SELECT_EVENT, on);
+    return () => window.removeEventListener(TAB_SELECT_EVENT, on);
+  }, [group, items]);
 
   useIsoLayoutEffect(() => {
     const t = tabs.current[active];

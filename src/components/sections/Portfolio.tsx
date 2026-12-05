@@ -16,6 +16,7 @@ export function Portfolio({ projects }: { projects: Project[] }) {
       <SectionHeading label="// portofolio" title="Portofolio" id="judul-portofolio" />
       <Tabs
         label="Isi portofolio"
+        group="portofolio"
         items={[
           {
             key: "magang",

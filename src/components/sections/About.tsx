@@ -1,46 +1,129 @@
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
-import { CountUp } from "../CountUp";
-import { AwardIcon, CodeIcon, LayersIcon } from "../icons";
-import { Scramble } from "../Scramble";
+import { CV_PUBLIC_PATH } from "@/lib/cv";
+import { FolderCards, type Folder } from "../FolderCards";
+import { CodeIcon, DownloadIcon } from "../icons";
 import { LineReveal } from "../LineReveal";
 import { PhotoReveal } from "../PhotoReveal";
-import { SectionHeading } from "../SectionHeading";
+import { Scramble } from "../Scramble";
+import { SplitReveal } from "../SplitReveal";
 import { Timeline } from "../Timeline";
 
-export function About() {
+/** Isi folder dihitung langsung dari data; tidak ada angka yang ditulis tangan. */
+const folders: Folder[] = [
+  {
+    key: "magang",
+    label: "Proyek Magang",
+    count: projects.length,
+    tab: "magang",
+    kind: "project",
+    docs: projects.map((p) => ({
+      title: p.title,
+      meta: p.status ?? "Proyek magang",
+      chips: p.stack,
+      href: `/proyek/${p.slug}`,
+    })),
+  },
+  {
+    key: "sertifikat",
+    label: "Sertifikat",
+    count: profile.certifications.length,
+    tab: "sertifikasi",
+    kind: "certificate",
+    docs: profile.certifications.map((c) => ({ title: c.title, meta: String(c.year) })),
+  },
+  {
+    key: "kampus",
+    label: "Proyek Kampus",
+    count: profile.campusProjects.length,
+    tab: "kampus",
+    kind: "campus",
+    docs: profile.campusProjects.map((c) => ({ title: c.title, meta: String(c.year) })),
+  },
+];
+
+const btn =
+  "inline-flex min-h-12 items-center gap-2 rounded-2xl px-5 font-semibold transition-[transform,box-shadow,background-color] hover:-translate-y-0.5";
+
+export function About({ cvAvailable = false }: { cvAvailable?: boolean }) {
+  const [first, ...rest] = profile.name.split(" ");
   return (
-    <section id="tentang" aria-labelledby="judul-tentang" className="border-y border-line bg-surface/40">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-[1.2fr_1fr] md:gap-16 md:px-8 md:py-24">
-        <div>
-          <SectionHeading label="// tentang saya" title="Tentang saya" id="judul-tentang" />
-          <LineReveal text={profile.about} className="text-base leading-relaxed text-fg/90 md:text-lg" />
+    <section
+      id="tentang"
+      aria-labelledby="judul-tentang"
+      className="relative overflow-hidden border-y border-line bg-surface/40"
+    >
+      <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
+        <div className="text-center">
+          <p className="font-mono text-sm text-accent">
+            <Scramble text="// tentang saya" />
+          </p>
+          <h2 id="judul-tentang" className="mt-2 font-display text-4xl font-bold tracking-tight md:text-6xl">
+            <SplitReveal text="Tentang Saya" />
+          </h2>
+        </div>
 
-          {/* Angka dihitung langsung dari data, tidak ditulis tangan. */}
-          <ul className="mt-10 grid grid-cols-3 gap-3 md:gap-4">
-            {[
-              { n: projects.length, label: "Proyek magang", Icon: CodeIcon },
-              { n: profile.campusProjects.length, label: "Proyek kampus", Icon: LayersIcon },
-              { n: profile.certifications.length, label: "Sertifikasi", Icon: AwardIcon },
-            ].map(({ n, label, Icon }) => (
-              <li
-                key={label}
-                className="glass group relative overflow-hidden rounded-2xl border border-line p-4 transition-colors hover:border-accent/60 md:p-5"
+        <div className="mt-6 grid items-center gap-10 md:mt-12 md:grid-cols-[1fr_1.05fr_1fr] md:gap-8">
+          {/* Kiri: sapaan dan nama */}
+          <div className="order-2 text-center md:order-1 md:text-left">
+            <p className="text-gradient font-display text-4xl font-bold md:text-5xl">Halo, saya</p>
+            <p className="mt-2 font-display text-4xl font-bold leading-[1.05] tracking-tight md:text-5xl">
+              {[first, ...rest].map((w) => (
+                <span key={w} className="block">
+                  {w}
+                </span>
+              ))}
+            </p>
+            {cvAvailable && (
+              <a
+                href={CV_PUBLIC_PATH}
+                target="_blank"
+                rel="noopener"
+                className={`${btn} mt-8 bg-accent-strong text-white shadow-[0_10px_30px_-10px_rgba(37,99,235,0.8)] hover:bg-accent`}
               >
-                <div className="flex items-start justify-between gap-2">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-accent/10 text-accent-soft">
-                    <Icon />
-                  </span>
-                  <span className="font-display text-3xl font-bold md:text-4xl">
-                    <CountUp value={n} />
-                  </span>
-                </div>
-                <p className="mt-4 font-mono text-[11px] font-semibold uppercase text-muted">{label}</p>
-              </li>
-            ))}
-          </ul>
+                <DownloadIcon /> Lihat CV
+              </a>
+            )}
+          </div>
 
-          <h3 className="mt-12 font-mono text-sm text-accent">
+          {/* Tengah: foto tanpa latar dengan cahaya di belakangnya; disorot = foto kedua */}
+          <figure className="relative order-1 mx-auto w-full max-w-[15rem] sm:max-w-[18rem] md:order-2 md:max-w-none">
+            <div
+              aria-hidden
+              className="absolute inset-x-[-10%] bottom-[8%] top-[12%] rounded-full bg-[radial-gradient(closest-side,rgba(37,99,235,0.45),rgba(37,99,235,0.12)_60%,transparent)] blur-2xl"
+            />
+            <div className="relative [mask-image:linear-gradient(to_bottom,#000_80%,transparent)]">
+              <PhotoReveal
+                bare
+                src={profile.photoCutout ?? profile.photo}
+                hoverSrc={profile.photoHoverCutout ?? profile.photoHover}
+                alt={`Foto ${profile.name}`}
+                width={600}
+                height={956}
+              />
+            </div>
+            <figcaption className="mt-1 text-center font-mono text-xs text-muted">
+              <span className="hint-hover">{"// arahkan kursor ke foto · klik untuk melihat penuh"}</span>
+              <span className="hint-touch">{"// ketuk foto"}</span>
+            </figcaption>
+          </figure>
+
+          {/* Kanan: cerita singkat */}
+          <div className="order-3 text-center md:text-left">
+            <LineReveal text={profile.about} className="text-base leading-relaxed text-fg/90 md:text-lg" />
+            <a
+              href="#portofolio"
+              className={`${btn} mt-8 border border-accent/50 bg-accent/10 text-white hover:bg-accent/20`}
+            >
+              <CodeIcon /> Jelajahi Portofolio
+            </a>
+          </div>
+        </div>
+
+        <FolderCards folders={folders} />
+
+        <div className="mx-auto mt-20 max-w-2xl">
+          <h3 className="font-mono text-sm text-accent">
             <Scramble text="// pendidikan" />
           </h3>
           <Timeline className="mt-4 space-y-6 pl-6">
@@ -59,20 +142,6 @@ export function About() {
             ))}
           </Timeline>
         </div>
-
-        <figure className="mx-auto w-full max-w-sm md:sticky md:top-28 md:self-start">
-          <PhotoReveal
-            src={profile.photo}
-            hoverSrc={profile.photoHover}
-            alt={`Foto ${profile.name}`}
-            width={800}
-            height={1274}
-          />
-          <figcaption className="mt-3 font-mono text-xs text-muted">
-            <span className="hint-hover">{"// arahkan kursor ke foto · klik untuk melihat penuh"}</span>
-            <span className="hint-touch">{"// ketuk foto"}</span>
-          </figcaption>
-        </figure>
       </div>
     </section>
   );

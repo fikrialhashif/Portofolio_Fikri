@@ -17,7 +17,7 @@ export default function Page() {
     <main id="konten" tabIndex={-1} className="outline-none">
       <Hero cvAvailable={cvAvailable} />
       <Marquee items={profile.skills.flatMap((g) => g.items)} />
-      <About />
+      <About cvAvailable={cvAvailable} />
       <Experience />
       <Featured project={featured} />
       <Portfolio projects={projects} />

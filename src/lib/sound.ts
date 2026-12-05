@@ -10,6 +10,8 @@ export const SOUND_STORAGE_KEY = "sound";
 export type Player = {
   pause: () => void;
   resume: () => void;
+  /** Mulai/jeda; dipakai untuk memulai playlist dari awal bila belum pernah diputar. */
+  toggle: () => void;
   isPlaying: () => boolean;
 };
 
@@ -71,12 +73,53 @@ export function setSoundOn(next: boolean, now = Date.now()) {
   listeners.forEach((fn) => fn(on));
 }
 
+/** Status pemutar untuk tombol musik melayang: ada pemutar siap, dan apakah sedang berputar. */
+export type Playback = { ready: boolean; playing: boolean };
+let playback: Playback = { ready: false, playing: false };
+const playbackListeners = new Set<() => void>();
+function setPlayback(next: Partial<Playback>) {
+  const merged = { ...playback, ...next };
+  if (merged.ready === playback.ready && merged.playing === playback.playing) return;
+  playback = merged;
+  playbackListeners.forEach((fn) => fn());
+}
+export const getPlayback = () => playback;
+export const SERVER_PLAYBACK: Playback = { ready: false, playing: false };
+export function subscribePlayback(fn: () => void) {
+  playbackListeners.add(fn);
+  return () => {
+    playbackListeners.delete(fn);
+  };
+}
+
 export function registerPlayer(p: Player) {
   players.add(p);
+  setPlayback({ ready: true });
   return () => {
     players.delete(p);
     pausedByMute.delete(p);
+    setPlayback({ ready: players.size > 0, playing: [...players].some((x) => x.isPlaying()) });
   };
+}
+
+/**
+ * Tombol putar/jeda playlist. Bila suara sedang dimatikan, menekan putar juga menyalakan suara
+ * (dan melanjutkan lagu yang tadi dijeda oleh saklar, tanpa memulai ulang). Mengembalikan false bila belum ada pemutar.
+ */
+export function togglePlaylist() {
+  const p = players.values().next().value as Player | undefined;
+  if (!p) return false;
+  if (p.isPlaying()) {
+    p.pause();
+    return true;
+  }
+  if (!isSoundOn()) {
+    const wasMuted = pausedByMute.has(p);
+    setSoundOn(true);
+    if (wasMuted) return true;
+  }
+  p.toggle();
+  return true;
 }
 
 /**
@@ -85,6 +128,7 @@ export function registerPlayer(p: Player) {
  */
 export function reportPlaying(p: Player, playing: boolean, now = Date.now()) {
   load();
+  setPlayback({ playing: [...players].some((x) => (x === p ? playing : x.isPlaying())) });
   if (!playing) return;
   pausedByMute.delete(p);
   if (!on && now - mutedAt > STALE_MS) setSoundOn(true, now);
@@ -98,6 +142,8 @@ export function resetSoundForTests(initial = true) {
   listeners.clear();
   players.clear();
   pausedByMute.clear();
+  playback = { ready: false, playing: false };
+  playbackListeners.clear();
 }
 
 let ctx: AudioContext | null = null;
