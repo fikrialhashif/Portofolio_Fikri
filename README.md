@@ -67,10 +67,10 @@ Tanggal ditulis dengan format `yyyy-mm-dd` di `experiences`. Teks "Agu 2026 – 
 
 ## Foto yang berganti saat disorot ("Tentang saya")
 
-Saat kursor diarahkan ke foto di bagian "Tentang saya", muncul versi kedua yang terbuka melingkar dari posisi kursor. Di HP, foto berganti saat diketuk.
+Saat kursor diarahkan ke foto di bagian "Tentang saya", foto kedua (`public/images/fikri-hover.jpg`) terlihat di dalam lingkaran lembut yang mengikuti kursor. Klik untuk membuka foto kedua penuh. Di HP, foto berganti saat diketuk.
 
-- Bawaan: versi komik oranye dari foto utama (dibuat otomatis, tidak perlu file baru).
-- Untuk memakai foto sendiri, simpan di `public/images/` lalu isi `photoHover` di `src/data/profile.ts`, misalnya `photoHover: "/images/fikri-hover.jpg"`.
+- Untuk mengganti foto kedua, timpa `public/images/fikri-hover.jpg`, atau ubah `photoHover` di `src/data/profile.ts`.
+- Kalau `photoHover` dihapus, yang tampil adalah versi komik oranye dari foto utama.
 - Agar pergantiannya mulus, foto kedua harus **berukuran sama (800×1274)** dengan **posisi kepala dan bahu yang sama** seperti `fikri.jpg`.
 - Jangan pakai gambar karakter berhak cipta (misalnya Spider-Man) atau foto orang lain.
 

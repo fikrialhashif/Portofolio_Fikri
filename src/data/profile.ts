@@ -10,6 +10,7 @@ export const profile: Profile = {
   github: "https://github.com/fikrialhashif",
   linkedin: "https://www.linkedin.com/in/fikri-al-hashif-9a10973a3/",
   photo: "/images/fikri.jpg",
+  photoHover: "/images/fikri-hover.jpg",
   education: [
     {
       school: "Politeknik Caltex Riau",

@@ -3,102 +3,139 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { prefersReducedMotion } from "@/lib/canUse3D";
-import { getGsap } from "@/lib/gsap";
+import { canAnimate, getGsap } from "@/lib/gsap";
 
 type Props = { src: string; hoverSrc?: string; alt: string; width: number; height: number };
 
+/** Lingkaran sorot sekitar 30% lebar foto. */
+const SPOT = 0.3;
+const HIDDEN_MASK = "radial-gradient(circle at 50% 50%, #000 0px, transparent 0px)";
+
 /**
- * Foto yang berganti saat disorot: gambar kedua terbuka melingkar dari posisi kursor sampai menutupi
- * seluruh foto, lalu menutup lagi saat kursor keluar. Di layar sentuh dan keyboard: ketuk atau Enter untuk berganti.
+ * Foto dengan "senter": saat kursor di atas foto, gambar kedua terlihat di dalam lingkaran bertepi lembut
+ * yang mengikuti kursor dengan halus. Klik (atau ketuk di HP, Enter di keyboard) membuka gambar kedua penuh.
  */
 export function PhotoReveal({ src, hoverSrc, alt, width, height }: Props) {
   const box = useRef<HTMLButtonElement>(null);
   const layer = useRef<HTMLDivElement>(null);
-  const state = useRef({ r: 0, x: 50, y: 50 });
-  const lastPointer = useRef<string>("");
-  const [on, setOn] = useState(false);
+  const state = useRef({ r: 0, x: 0, y: 0 });
+  const movers = useRef<{ x: (v: number, start?: number) => void; y: (v: number, start?: number) => void } | null>(
+    null,
+  );
+  const lastPointer = useRef("");
+  const [full, setFull] = useState(false);
 
   const apply = () => {
     const el = layer.current;
     if (!el) return;
     const { r, x, y } = state.current;
-    el.style.clipPath = `circle(${r}px at ${x}px ${y}px)`;
+    const m = `radial-gradient(circle at ${x}px ${y}px, #000 ${r * 0.55}px, transparent ${r}px)`;
+    el.style.maskImage = m;
+    el.style.webkitMaskImage = m;
   };
 
-  const fullRadius = () => {
-    const b = box.current?.getBoundingClientRect();
-    return b ? Math.hypot(b.width, b.height) : 800;
+  const size = () => box.current?.getBoundingClientRect() ?? { width: 384, height: 480 };
+  const spot = () => size().width * SPOT;
+  const cover = () => {
+    const b = size();
+    return Math.hypot(b.width, b.height) * 1.2;
   };
 
-  const animate = (open: boolean, x?: number, y?: number) => {
+  const radiusTo = (r: number, duration: number) => {
     const s = state.current;
-    const b = box.current?.getBoundingClientRect();
-    if (b) {
-      s.x = x ?? b.width / 2;
-      s.y = y ?? b.height / 2;
-    }
-    setOn(open);
-    const r = open ? fullRadius() : 0;
-    const { gsap } = getGsap();
-    gsap.killTweensOf(s);
-    if (prefersReducedMotion()) {
+    if (!canAnimate() || prefersReducedMotion()) {
       s.r = r;
       apply();
       return;
     }
-    gsap.to(s, {
-      r,
-      duration: open ? 0.75 : 0.6,
-      ease: open ? "power3.out" : "power3.inOut",
-      onUpdate: apply,
-    });
+    const { gsap } = getGsap();
+    gsap.killTweensOf(s, "r");
+    gsap.to(s, { r, duration, ease: "power3.out", onUpdate: apply });
   };
+
+  const moveTo = (x: number, y: number, instant = false) => {
+    const s = state.current;
+    const m = movers.current;
+    if (!m) {
+      s.x = x;
+      s.y = y;
+      apply();
+      return;
+    }
+    // Nilai awal = nilai akhir berarti lompat langsung, tanpa menghentikan penggerak halusnya.
+    const jump = instant || prefersReducedMotion();
+    m.x(x, jump ? x : undefined);
+    m.y(y, jump ? y : undefined);
+  };
+
+  useEffect(() => {
+    if (!canAnimate()) return;
+    const { gsap } = getGsap();
+    const s = state.current;
+    // Pusat lingkaran mengejar kursor sedikit terlambat, supaya geraknya terasa halus.
+    movers.current = {
+      x: gsap.quickTo(s, "x", { duration: 0.35, ease: "power3.out", onUpdate: apply }),
+      y: gsap.quickTo(s, "y", { duration: 0.35, ease: "power3.out", onUpdate: apply }),
+    };
+    return () => {
+      gsap.killTweensOf(s);
+    };
+  }, []);
+
+  // Ukuran berubah (rotasi layar): mode penuh tetap menutupi seluruh foto.
+  useEffect(() => {
+    if (!full) return;
+    const onResize = () => {
+      const b = box.current?.getBoundingClientRect();
+      if (b) state.current.r = Math.hypot(b.width, b.height) * 1.2;
+      apply();
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [full]);
 
   const local = (e: React.PointerEvent) => {
     const b = e.currentTarget.getBoundingClientRect();
     return [e.clientX - b.left, e.clientY - b.top] as const;
   };
 
-  // Ukuran berubah (rotasi layar): lingkaran yang sedang terbuka tetap menutupi seluruh foto.
-  useEffect(() => {
-    const onResize = () => {
-      if (on) {
-        state.current.r = fullRadius();
-        apply();
-      }
-    };
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, [on]);
-
   return (
     <button
       ref={box}
       type="button"
-      aria-pressed={on}
+      aria-pressed={full}
       aria-label={`${alt}. Tekan untuk mengganti foto.`}
-      className="group relative block w-full cursor-crosshair overflow-hidden rounded-2xl border border-line bg-surface"
+      className="group relative block w-full cursor-pointer overflow-hidden rounded-2xl border border-line bg-surface"
       onPointerEnter={(e) => {
         lastPointer.current = e.pointerType;
-        if (e.pointerType === "mouse") animate(true, ...local(e));
+        if (e.pointerType !== "mouse") return;
+        const [x, y] = local(e);
+        moveTo(x, y, true);
+        if (!full) radiusTo(spot(), 0.5);
       }}
       onPointerMove={(e) => {
         if (e.pointerType !== "mouse") return;
-        // Saat lingkaran masih kecil, pusatnya mengikuti kursor.
-        const s = state.current;
-        if (s.r < fullRadius() * 0.6) {
-          [s.x, s.y] = local(e);
-          apply();
-        }
+        const [x, y] = local(e);
+        moveTo(x, y);
       }}
       onPointerLeave={(e) => {
-        if (e.pointerType === "mouse") animate(false, ...local(e));
+        if (e.pointerType !== "mouse") return;
+        setFull(false);
+        radiusTo(0, 0.45);
       }}
       onPointerDown={(e) => (lastPointer.current = e.pointerType)}
       onClick={(e) => {
-        // Mouse sudah ditangani oleh hover; klik dari sentuhan atau keyboard menukar foto.
-        if (lastPointer.current === "mouse" && e.detail > 0) return;
-        animate(!on);
+        const next = !full;
+        setFull(next);
+        if (lastPointer.current === "mouse" && e.detail > 0) {
+          // Mouse: klik membuka penuh dari posisi kursor, klik lagi kembali ke lingkaran sorot.
+          radiusTo(next ? cover() : spot(), next ? 0.8 : 0.5);
+          return;
+        }
+        // Sentuhan atau keyboard: membuka penuh dari tengah foto.
+        const b = size();
+        moveTo(b.width / 2, b.height * 0.35, true);
+        radiusTo(next ? cover() : 0, next ? 0.8 : 0.5);
       }}
     >
       <Image
@@ -109,7 +146,12 @@ export function PhotoReveal({ src, hoverSrc, alt, width, height }: Props) {
         sizes="(min-width: 768px) 384px, 90vw"
         className="aspect-[4/5] w-full object-cover object-top"
       />
-      <div ref={layer} aria-hidden className="absolute inset-0" style={{ clipPath: "circle(0px at 50% 50%)" }}>
+      <div
+        ref={layer}
+        aria-hidden
+        className="absolute inset-0"
+        style={{ maskImage: HIDDEN_MASK, WebkitMaskImage: HIDDEN_MASK }}
+      >
         {hoverSrc ? (
           <Image
             src={hoverSrc}

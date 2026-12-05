@@ -42,7 +42,7 @@ export function About() {
             height={1274}
           />
           <figcaption className="mt-3 font-mono text-xs text-muted">
-            <span className="hint-hover">{"// arahkan kursor ke foto"}</span>
+            <span className="hint-hover">{"// arahkan kursor ke foto · klik untuk melihat penuh"}</span>
             <span className="hint-touch">{"// ketuk foto"}</span>
           </figcaption>
         </figure>
