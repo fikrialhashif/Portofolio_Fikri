@@ -37,7 +37,7 @@ export function Music() {
             src={embed}
             loading="lazy"
             allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            className="h-[352px] w-full rounded-2xl border-0"
+            className="h-[352px] w-full rounded-2xl border-0 bg-[#121212]"
           />
         ) : (
           <PlaceholderBox label="link playlist Spotify di profile.spotifyPlaylist" />
