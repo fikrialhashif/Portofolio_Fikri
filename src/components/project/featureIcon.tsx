@@ -30,11 +30,17 @@ export function featureIcon(feature: string): Icon {
   if (/2fa|autentikasi|login/.test(f)) return KeyIcon;
   if (/backup/.test(f)) return DatabaseIcon;
   if (/enkripsi|encrypt/.test(f)) return LockIcon;
+  if (/^laporan/.test(f)) return FileIcon;
   if (/pengingat|notifikasi|peringatan/.test(f)) return BellIcon;
   if (/terlambat/.test(f)) return ClockIcon;
   if (/tahapan|timeline/.test(f)) return LayersIcon;
   if (/estimasi|kalender|tanggal/.test(f)) return CalendarIcon;
   if (/captcha/.test(f)) return KeyIcon;
+  if (/izin akses|tujuh peran/.test(f)) return ShieldIcon;
+  if (/bertingkat/.test(f)) return LayersIcon;
+  if (/bobot|progres/.test(f)) return ClockIcon;
+  if (/inbox/.test(f)) return BellIcon;
+  if (/audit trail/.test(f)) return ArchiveIcon;
   if (/check-in tiga lapis/.test(f)) return ScanFaceIcon;
   if (/qr/.test(f)) return QrIcon;
   if (/peta lokasi/.test(f)) return MapPinIcon;

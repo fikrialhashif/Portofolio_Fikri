@@ -30,16 +30,16 @@ describe("project detail page", () => {
 
   it("hides empty sections and never says PLACEHOLDER in production", async () => {
     vi.stubEnv("NODE_ENV", "production");
-    await renderProject("tlht");
+    await renderProject("website-template");
     expect(document.body.textContent).not.toMatch(/PLACEHOLDER/);
     expect(screen.queryByRole("heading", { name: /Challenges & Solutions/ })).toBeNull();
     expect(screen.queryByRole("heading", { name: /How It Works/ })).toBeNull();
-    expect(screen.getByText("Frontend")).toBeInTheDocument();
+    expect(screen.getByText("Solo, fullstack")).toBeInTheDocument();
   });
 
   it("shows a placeholder box for empty sections in development", async () => {
     vi.stubEnv("NODE_ENV", "development");
-    await renderProject("tlht");
+    await renderProject("website-template");
     expect(screen.getByText("[PLACEHOLDER: isi challenges & solutions]")).toBeInTheDocument();
     expect(screen.getByText("[PLACEHOLDER: isi how it works]")).toBeInTheDocument();
   });

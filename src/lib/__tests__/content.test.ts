@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { getProject } from "@/data/projects";
 import { getProjectSections, missingFields, visibleSections } from "../content";
 
-const thin = () => getProject("tlht")!;
+const thin = () => getProject("website-template")!;
 
 describe("visibleSections", () => {
   it("drops empty sections in production", () => {
@@ -20,7 +20,7 @@ describe("visibleSections", () => {
 
 describe("missingFields", () => {
   it("lists the story fields Fikri has not written yet", () => {
-    expect(missingFields(thin())).toEqual(expect.arrayContaining(["problem", "challenge", "result"]));
+    expect(missingFields(thin())).toEqual(expect.arrayContaining(["problem", "challenge", "flow"]));
   });
   it("does not report the featured project's challenge as missing", () => {
     expect(missingFields(getProject("absensi-karyawan-mobile")!)).not.toContain("challenge");
