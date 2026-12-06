@@ -246,7 +246,7 @@ function TravelArt() {
           <path d="M372 58c-7-8-11-13-11-19a11 11 0 0 1 22 0c0 6-4 11-11 19z" fill="#f43f5e" />
           <circle cx="372" cy="39" r="4" fill="#fff" />
         </g>
-        <text x="318" y="62" fill="#fda4af" fontSize="8" style={mono}>
+        <text x="358" y="76" fill="#fda4af" fontSize="8" style={mono}>
           Kota B
         </text>
       </g>

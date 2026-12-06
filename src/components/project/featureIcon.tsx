@@ -9,6 +9,9 @@ import {
   DatabaseIcon,
   FileIcon,
   KeyIcon,
+  PrinterIcon,
+  RefreshIcon,
+  UsersIcon,
   LayersIcon,
   LockIcon,
   ShieldIcon,
@@ -23,11 +26,15 @@ export function featureIcon(feature: string): Icon {
   if (/2fa|autentikasi|login/.test(f)) return KeyIcon;
   if (/backup/.test(f)) return DatabaseIcon;
   if (/enkripsi|encrypt/.test(f)) return LockIcon;
-  if (/pengingat|notifikasi/.test(f)) return BellIcon;
+  if (/pengingat|notifikasi|peringatan/.test(f)) return BellIcon;
   if (/terlambat/.test(f)) return ClockIcon;
   if (/tahapan|timeline/.test(f)) return LayersIcon;
   if (/estimasi|kalender|tanggal/.test(f)) return CalendarIcon;
+  if (/delegasi/.test(f)) return UsersIcon;
   if (/unggah|upload|dokumen/.test(f)) return FileIcon;
+  if (/pdf|cetak/.test(f)) return PrinterIcon;
+  if (/berjenjang|persetujuan/.test(f)) return LayersIcon;
+  if (/revisi/.test(f)) return RefreshIcon;
   if (/arsip/.test(f)) return ArchiveIcon;
   if (/dashboard/.test(f)) return DashboardIcon;
   return SCREEN_ICONS[screenFor(feature)];

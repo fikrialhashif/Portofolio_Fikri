@@ -66,9 +66,34 @@ export const projects: Project[] = [
     slug: "spd-dpd",
     art: "travel",
     title: "Sistem SPD & DPD",
-    summary: "Pengelolaan Surat Perjalanan Dinas (SPD) dan Deklarasi Perjalanan Dinas (DPD).",
-    role: "Frontend",
-    stack: ["React"],
+    summary:
+      "Sistem pengajuan Surat Perjalanan Dinas (SPD) dan pelaporan biayanya (DPD), lengkap dengan persetujuan berjenjang, delegasi wewenang, dan dokumen PDF siap cetak.",
+    role: "Frontend + pembuatan dokumen PDF",
+    stack: ["React", "Laravel"],
+    status: "In Testing",
+    problem:
+      "Sebelumnya pengajuan perjalanan dinas dan laporan biayanya masih memakai formulir kertas. Sistem ini memindahkan seluruh prosesnya, dari pengajuan sampai persetujuan dan pencetakan dokumen, ke aplikasi web.",
+    flow: [
+      "Admin departemen membuat SPD (tujuan, keperluan, tanggal, peserta); sistem otomatis membuat nomor surat dan rantai persetujuannya.",
+      "Atasan menyetujui atau menolak secara berjenjang (Team Manager → Manager → General Manager); perjalanan lintas departemen punya rantai per peserta.",
+      "Setelah SPD disetujui, pemohon membuat DPD berisi laporan kegiatan dan nota biaya; totalnya dihitung otomatis.",
+      "Atasan memeriksa DPD, dengan peringatan bila biaya per hari melebihi batas; DPD yang ditolak bisa direvisi dan diajukan ulang.",
+      "SPD dan DPD diunduh sebagai PDF lengkap dengan kop surat dan kolom tanda tangan.",
+    ],
+    features: [
+      "Persetujuan berjenjang sesuai jabatan, termasuk perjalanan lintas departemen",
+      "Delegasi wewenang persetujuan oleh General Manager untuk periode tertentu",
+      "DPD dengan nota per kategori, unggah banyak file, dan total otomatis",
+      "Peringatan biaya per hari yang melebihi batas yang diatur General Manager",
+      "Revisi DPD setelah ditolak, lalu diajukan ulang",
+      "Ekspor PDF SPD dan DPD dengan kop surat dan tanda tangan sesuai rantai persetujuan",
+      "Dashboard per jabatan dengan grafik status dan aktivitas terbaru",
+    ],
+    challenge:
+      "Dokumen SPD dan DPD harus bisa dicetak dalam format resmi, dan susunan kolom tanda tangannya berbeda-beda tergantung jabatan pemohon serta rantai persetujuannya.",
+    solution:
+      "Saya membuat helper PDF di Laravel (dompdf) yang menyusun dokumen dari HTML: kop surat dan watermark status, lalu kotak tanda tangan dibangun otomatis dari jabatan pemohon dan atasan di departemennya. Tata letaknya saya sesuaikan beberapa kali berdasarkan contoh dokumen kertasnya.",
+    result: "Sistem masih dalam tahap uji coba dan belum dipakai aktif.",
   },
   {
     slug: "pengumpulan-media-kolektif",

@@ -11,7 +11,8 @@ describe("featureIcon", () => {
     expect(featureIcon("Unggah dan unduh dokumen per tahap")).toBe(FileIcon);
     expect(featureIcon("Arsip lelang yang dihapus")).toBe(ArchiveIcon);
   });
-  it("gives every contract-monitoring feature its own non-default icon", () => {
-    for (const f of getProject("monitoring-kontrak-lelang")!.features!) expect(featureIcon(f)).not.toBe(CheckIcon);
+  it("gives every feature of the filled-in projects a non-default icon", () => {
+    for (const slug of ["monitoring-kontrak-lelang", "spd-dpd"])
+      for (const f of getProject(slug)!.features!) expect(featureIcon(f)).not.toBe(CheckIcon);
   });
 });
