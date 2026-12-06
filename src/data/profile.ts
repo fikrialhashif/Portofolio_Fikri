@@ -53,10 +53,11 @@ export const profile: Profile = {
   skills: [
     {
       group: "Languages",
-      items: ["PHP", "JavaScript", "Java", "Kotlin", "Python"],
+      items: ["PHP", "JavaScript", "TypeScript", "Dart", "Java", "Kotlin", "Python"],
     },
-    { group: "Web", items: ["Laravel", "React", "Node.js", "Tailwind", "CSS"] },
-    { group: "Mobile", items: ["Flutter"] },
+    { group: "Web", items: ["Laravel", "React", "Alpine.js", "Tailwind", "Vite", "Node.js", "CSS"] },
+    { group: "Mobile", items: ["Flutter", "Firebase", "SQLite"] },
+    { group: "Data & Tools", items: ["MySQL", "OpenCV", "FastAPI", "Git", "Docker"] },
   ],
   certifications: [
     {

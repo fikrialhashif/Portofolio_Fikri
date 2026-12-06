@@ -353,126 +353,368 @@ html.preloading body > :not(.preloader) * {
     14px 14px;
 }
 
-/* Keycap Tech Stack. Sisi bawah keycap dibuat dari box-shadow; saat ditekan keycap turun dan
-   sisinya memendek. --brand = warna logo, --rx/--ry = miring 3D mengikuti kursor,
-   data-tone = warna set keycap per baris. */
+/* Keycap Tech Stack di atas casing keyboard 3D.
+   - .kb-scene: perspektif + lampu bawah RGB; --dx/--dy (-0.5..0.5) = posisi kursor, diperhalus di JS.
+   - .keycap: --brand = warna logo, --rx/--ry = miring, --px/--py = geser logo (paralaks),
+     --mx/--my = titik kilau, --i = urutan (gelombang lampu), data-tone = warna set per baris.
+   Sisi keycap dibuat dari box-shadow bertumpuk; saat ditekan keycap turun dan lampunya menyala. */
+@property --kb-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.kb-scene {
+  position: relative;
+  perspective: 1800px;
+}
+.kb-underglow {
+  position: absolute;
+  inset: 12% 6% -4%;
+  border-radius: 40px;
+  background: conic-gradient(from var(--kb-angle), #2563eb, #22d3ee, #8b5cf6, #ec4899, #2563eb);
+  filter: blur(48px);
+  opacity: 0.35;
+  animation: kb-spin 14s linear infinite;
+  pointer-events: none;
+}
+@keyframes kb-spin {
+  to {
+    --kb-angle: 360deg;
+  }
+}
+.kb-deck {
+  position: relative;
+  padding: 1.25rem 0.75rem 1.4rem;
+  border-radius: 26px;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(96, 130, 210, 0.16), transparent 60%),
+    linear-gradient(165deg, #1c2538 0%, #10172a 45%, #0a0f1c 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 0 1px rgba(148, 163, 184, 0.1),
+    0 2px 0 #0a0f1c,
+    0 4px 0 #080c17,
+    0 7px 0 #070a14,
+    0 10px 0 #05080f,
+    0 12px 0 #04060c,
+    0 40px 70px -20px rgba(0, 0, 0, 0.85);
+  transform: rotateX(calc(var(--deck-tilt, 0deg) - var(--dy, 0) * 7deg)) rotateY(calc(var(--dx, 0) * 9deg));
+  transform-origin: 50% 60%;
+}
+.kb-screw {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, #94a3b8, #334155 60%, #0f172a);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.5),
+    0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.kb-screw::after {
+  content: "";
+  position: absolute;
+  inset: 4px 1.5px;
+  background: rgba(2, 6, 23, 0.75);
+  transform: rotate(35deg);
+}
+.kb-badge {
+  position: absolute;
+  top: 0.95rem;
+  right: 1.75rem;
+  display: flex;
+  gap: 6px;
+}
+.kb-led {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #22d3ee;
+  box-shadow: 0 0 8px #22d3ee;
+  animation: kb-led 3.2s ease-in-out infinite;
+}
+.kb-led:nth-child(2) {
+  background: #60a5fa;
+  box-shadow: 0 0 8px #60a5fa;
+  animation-delay: 0.4s;
+}
+.kb-led:nth-child(3) {
+  background: #a78bfa;
+  box-shadow: 0 0 8px #a78bfa;
+  animation-delay: 0.8s;
+}
+@keyframes kb-led {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.kb-plate {
+  margin-top: 1rem;
+  padding: 1rem 0.75rem 1.25rem;
+  border-radius: 18px;
+  background:
+    radial-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1.3px) 0 0 / 12px 12px,
+    linear-gradient(180deg, #070b15, #0b1120);
+  box-shadow:
+    inset 0 3px 10px rgba(0, 0, 0, 0.75),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 1px 0 rgba(255, 255, 255, 0.06);
+}
+@media (min-width: 640px) {
+  .kb-deck {
+    padding: 1.75rem 1.5rem 1.9rem;
+    border-radius: 30px;
+  }
+  .kb-plate {
+    padding: 1.4rem 1.5rem 1.6rem;
+    border-radius: 22px;
+  }
+}
+@media (min-width: 1024px) {
+  .kb-deck {
+    --deck-tilt: 8deg;
+  }
+  .keycap-row {
+    padding-left: calc(var(--row, 0) * 2.75rem);
+  }
+}
+
 .keycap {
   --brand: var(--color-accent-soft);
   --side: #070a12;
-  --cap-a: #2a3247;
-  --cap-b: #161c2b;
-  --top-a: #323c55;
-  --top-b: #222a3d;
-  --lift: 8px;
+  --side-b: #04060c;
+  --cap-a: #2c354b;
+  --cap-b: #171d2c;
+  --top-a: #36415c;
+  --top-b: #232b40;
+  --legend: rgba(226, 232, 240, 0.92);
+  --lift: 9px;
   --press: 0px;
   position: relative;
-  display: flex;
-  width: 6.25rem;
-  height: 6.25rem;
-  padding: 5px 7px 11px;
-  border-radius: 16px;
-  background: linear-gradient(180deg, var(--cap-a), var(--cap-b));
-  box-shadow:
-    0 var(--lift) 0 var(--side),
-    0 calc(var(--lift) + 10px) 22px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  transform: perspective(520px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--press));
-  transition:
-    transform 120ms ease-out,
-    box-shadow 90ms ease-out;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  margin-bottom: 9px;
+  padding: 0;
+  border-radius: 18px;
+  background: transparent;
+  transform: perspective(600px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--press));
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
   outline: none;
-  margin-bottom: 8px;
+}
+@media (min-width: 1024px) {
+  .keycap {
+    width: 5.75rem;
+  }
 }
 .keycap[data-tone="navy"] {
-  --cap-a: #22305a;
-  --cap-b: #121a35;
-  --top-a: #2b3c6e;
-  --top-b: #1c284c;
-  --side: #060a18;
+  --cap-a: #24335f;
+  --cap-b: #121b38;
+  --top-a: #2f4277;
+  --top-b: #1d2a52;
+  --side: #070c1d;
+  --side-b: #040714;
 }
 .keycap[data-tone="accent"] {
-  --cap-a: #3b6fe0;
-  --cap-b: #1d43a8;
-  --top-a: #4a82f5;
-  --top-b: #2f5fd0;
-  --side: #0c1d4d;
+  --cap-a: #3d72e6;
+  --cap-b: #1c41a3;
+  --top-a: #5b8ef8;
+  --top-b: #2f60d4;
+  --side: #10265e;
+  --side-b: #0a1940;
+  --legend: #fff;
 }
+.keycap[data-tone="ice"] {
+  --cap-a: #e8edf6;
+  --cap-b: #aeb8cb;
+  --top-a: #fbfcfe;
+  --top-b: #dbe2ee;
+  --side: #7c879d;
+  --side-b: #4b5468;
+  --legend: #1a2338;
+}
+/* Lampu switch di bawah keycap, berwarna logo; berdenyut sebagai gelombang yang menyapu papan. */
+.keycap-light {
+  position: absolute;
+  inset: 14% 10% -8%;
+  border-radius: 18px;
+  background: var(--brand);
+  filter: blur(16px);
+  opacity: 0.16;
+  transition:
+    opacity 220ms ease,
+    filter 220ms ease;
+  animation: kb-wave 7s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 0.16s);
+  pointer-events: none;
+}
+@keyframes kb-wave {
+  0%,
+  70%,
+  100% {
+    opacity: 0.14;
+  }
+  80% {
+    opacity: 0.55;
+  }
+}
+.keycap-body {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.28), transparent 16%, transparent 84%, rgba(0, 0, 0, 0.32)),
+    linear-gradient(180deg, var(--cap-a), var(--cap-b));
+  box-shadow:
+    0 2px 0 var(--side),
+    0 4px 0 var(--side),
+    0 6px 0 var(--side),
+    0 var(--lift) 0 var(--side-b),
+    0 calc(var(--lift) + 12px) 22px -4px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.25);
+  transition: box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Permukaan atas cekung (dished) dengan bibir terang di tepi atas. */
 .keycap-top {
+  position: absolute;
+  inset: 5px 8px 13px;
   display: flex;
-  flex: 1;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  border-radius: 11px;
+  overflow: hidden;
+  border-radius: 13px;
   background:
-    radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, 0.1), transparent 60%),
+    radial-gradient(85% 70% at 50% 62%, rgba(0, 0, 0, 0.16), transparent 72%),
     linear-gradient(180deg, var(--top-a), var(--top-b));
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    inset 0 -3px 5px rgba(0, 0, 0, 0.3);
+    inset 0 2px 1px rgba(255, 255, 255, 0.2),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.28),
+    0 2px 3px rgba(0, 0, 0, 0.35);
+  transition: box-shadow 220ms ease;
+}
+.keycap-sheen {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(90px circle at var(--mx, 30%) var(--my, 0%), rgba(255, 255, 255, 0.26), transparent 65%);
+  opacity: 0.55;
+  transition: opacity 260ms ease;
+  pointer-events: none;
 }
 .keycap-logo {
+  position: relative;
   color: var(--brand);
-  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.35));
+  filter: drop-shadow(0 2px 1.5px rgba(0, 0, 0, 0.45));
+  transform: translate(calc(var(--px, 0) * 7px), calc(var(--py, 0) * 7px));
   transition:
-    filter 160ms ease,
-    transform 160ms ease;
+    filter 220ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .keycap[data-tone="accent"] .keycap-logo {
   color: #fff;
 }
+.keycap[data-tone="ice"] .keycap-logo {
+  color: color-mix(in srgb, var(--brand) 72%, #0b1430);
+  filter: drop-shadow(0 1.5px 1px rgba(15, 23, 42, 0.3));
+}
+.keycap-legend {
+  position: relative;
+  margin-top: 0.5rem;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--legend);
+  white-space: nowrap;
+  transform: translate(calc(var(--px, 0) * 3px), calc(var(--py, 0) * 3px));
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (min-width: 640px) {
+  .keycap-legend {
+    font-size: 12px;
+  }
+}
+.keycap:hover .keycap-sheen {
+  opacity: 1;
+}
 .keycap:hover .keycap-logo,
 .keycap:focus-visible .keycap-logo {
-  filter: drop-shadow(0 0 10px var(--brand));
-  transform: translateY(-2px) scale(1.06);
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--brand) 75%, transparent)) drop-shadow(0 3px 2px rgba(0, 0, 0, 0.4));
+  transform: translate(calc(var(--px, 0) * 7px), calc(var(--py, 0) * 7px - 2px)) scale(1.08);
 }
-.keycap:hover {
-  box-shadow:
-    0 var(--lift) 0 var(--side),
-    0 calc(var(--lift) + 10px) 26px color-mix(in srgb, var(--brand) 40%, transparent),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+.keycap:hover .keycap-light {
+  opacity: 0.5;
 }
-.keycap:focus-visible {
-  box-shadow:
-    0 var(--lift) 0 var(--side),
-    0 0 0 3px var(--color-accent),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
-}
-.keycap[data-down] {
-  --press: 6px;
-  transition-duration: 40ms;
+.keycap:hover .keycap-body {
   box-shadow:
     0 2px 0 var(--side),
-    0 4px 10px rgba(0, 0, 0, 0.5),
-    0 0 26px color-mix(in srgb, var(--brand) 60%, transparent),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    0 4px 0 var(--side),
+    0 6px 0 var(--side),
+    0 var(--lift) 0 var(--side-b),
+    0 calc(var(--lift) + 14px) 28px -4px color-mix(in srgb, var(--brand) 45%, rgba(0, 0, 0, 0.6)),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.25);
+}
+.keycap:focus-visible .keycap-body {
+  box-shadow:
+    0 var(--lift) 0 var(--side-b),
+    0 0 0 3px var(--color-accent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.keycap[data-down] {
+  --press: 7px;
+  transition-duration: 60ms;
+}
+.keycap[data-down] .keycap-body {
+  transition-duration: 60ms;
+  box-shadow:
+    0 1px 0 var(--side),
+    0 2px 0 var(--side-b),
+    0 5px 12px rgba(0, 0, 0, 0.55),
+    0 0 30px color-mix(in srgb, var(--brand) 55%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.25);
+}
+.keycap[data-down] .keycap-top {
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.12),
+    inset 0 0 22px color-mix(in srgb, var(--brand) 45%, transparent),
+    0 1px 2px rgba(0, 0, 0, 0.3);
+}
+.keycap[data-down] .keycap-light {
+  opacity: 1;
+  filter: blur(22px);
+  animation: none;
 }
 .keycap[data-down] .keycap-logo {
-  filter: drop-shadow(0 0 12px var(--brand));
-  transform: scale(0.94);
-}
-/* Baris bertingkat seperti keyboard sungguhan (desktop). */
-@media (min-width: 640px) {
-  .keycap-row {
-    padding-left: calc(var(--row, 0) * 3.25rem);
-  }
-}
-/* Ponsel: keycap mengisi 3 kolom. */
-@media (max-width: 639px) {
-  .keycap {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1;
-  }
+  filter: drop-shadow(0 0 14px var(--brand));
+  transform: translate(calc(var(--px, 0) * 7px), calc(var(--py, 0) * 7px)) scale(0.94);
 }
 @media (prefers-reduced-motion: reduce) {
   .keycap,
-  .keycap-logo {
+  .keycap-body,
+  .keycap-logo,
+  .keycap-legend,
+  .keycap-sheen,
+  .keycap-light {
     transition: none;
+  }
+  .keycap-light,
+  .kb-underglow,
+  .kb-led {
+    animation: none;
+  }
+  .kb-deck {
+    transform: none;
   }
 }
 
