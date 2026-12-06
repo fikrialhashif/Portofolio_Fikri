@@ -299,7 +299,16 @@ function MediaArt() {
         })}
         <rect x="184" y="190" width="178" height="6" rx="3" fill="#1f2d52" />
         <rect className="ca-therm" x="184" y="190" width="160" height="6" rx="3" fill="#3b82f6" />
+        <rect x="190" y="104" width="42" height="11" rx="5.5" fill="#22c55e" fillOpacity="0.85" />
+        <text x="195" y="112" fill="#052e16" fontSize="6.5" style={mono}>
+          disetujui
+        </text>
+        <rect className="ca-pulse" x="314" y="166" width="42" height="11" rx="5.5" fill="#fbbf24" fillOpacity="0.85" />
+        <text x="322" y="174" fill="#422006" fontSize="6.5" style={mono}>
+          pending
+        </text>
       </g>
+      <Check cx={296} cy={64} r={9} />
       <g className="ca-pop">
         <path d="M300 30v-14m-6 6 6-6 6 6" stroke="#93c5fd" strokeWidth="2" fill="none" strokeLinecap="round" />
       </g>

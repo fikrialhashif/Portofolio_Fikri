@@ -99,9 +99,35 @@ export const projects: Project[] = [
     slug: "pengumpulan-media-kolektif",
     art: "media",
     title: "Sistem Pengumpulan Media Kolektif",
-    summary: "Mengumpulkan media berupa gambar dan file dari seluruh departemen perusahaan.",
-    role: "Backend",
-    stack: ["Laravel"],
+    summary:
+      "Sistem untuk mengumpulkan dokumentasi (foto, video, dokumen) dari 13 departemen ke satu tempat, dengan akses per departemen, peninjauan media, dan log aktivitas.",
+    role: "Backend + Frontend",
+    stack: ["Laravel", "React"],
+    status: "In Testing",
+    problem:
+      "Sebelumnya dokumentasi tiap departemen dikumpulkan lewat Google Drive. Sistem ini menyatukannya dalam satu aplikasi dengan hak akses per departemen, peninjauan sebelum media dibagikan, dan riwayat aktivitas.",
+    flow: [
+      "User departemen mengunggah media (satu atau beberapa file) beserta kategori dan keterangannya.",
+      "Media masuk antrean peninjauan dengan status Pending.",
+      "Manager departemen menyetujui media, atau menolaknya dengan catatan review.",
+      "Corporate Secretary (CORSEC) melihat dan mengunduh media yang sudah disetujui dari semua departemen; media dengan banyak file diunduh sebagai ZIP.",
+      "Semua unggahan, perubahan, penghapusan, dan unduhan tercatat di log aktivitas.",
+    ],
+    features: [
+      "Isolasi per departemen: user hanya melihat dan mengelola media departemennya sendiri",
+      "Peninjauan media oleh Manager (setujui/tolak) dengan catatan review",
+      "Akses lintas departemen untuk CORSEC, khusus media yang sudah disetujui",
+      "Unggah banyak file per media, unduh sekaligus sebagai ZIP",
+      "Tempat sampah: media terhapus bisa dipulihkan atau dihapus permanen",
+      "Log aktivitas otomatis untuk unggah, ubah, hapus, unduh, dan manajemen user",
+      "Manajemen user serta master data departemen dan kategori oleh superadmin",
+      "Captcha pada halaman login",
+    ],
+    challenge:
+      "Mengatur hak akses dengan empat peran: user hanya boleh mengelola media departemennya, Manager meninjau media departemennya, CORSEC melihat media yang sudah disetujui dari semua departemen, dan superadmin mengelola semuanya.",
+    solution:
+      "Saya memusatkan aturan akses di backend: setiap daftar, detail, unduhan, dan perubahan media difilter dan dicek berdasarkan peran dan departemen pengguna, lalu status peninjauan (Pending, Approved, Unapproved) menentukan media mana yang boleh dilihat CORSEC. Setiap persetujuan dan penolakan juga dicatat di log aktivitas.",
+    result: "Sistem masih dalam tahap uji coba dan belum dipakai aktif.",
   },
   {
     slug: "peminjaman-ruangan",

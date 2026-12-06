@@ -7,6 +7,7 @@ import {
   ClockIcon,
   DashboardIcon,
   DatabaseIcon,
+  EyeIcon,
   FileIcon,
   KeyIcon,
   PrinterIcon,
@@ -30,7 +31,11 @@ export function featureIcon(feature: string): Icon {
   if (/terlambat/.test(f)) return ClockIcon;
   if (/tahapan|timeline/.test(f)) return LayersIcon;
   if (/estimasi|kalender|tanggal/.test(f)) return CalendarIcon;
-  if (/delegasi/.test(f)) return UsersIcon;
+  if (/captcha/.test(f)) return KeyIcon;
+  if (/log aktivitas/.test(f)) return ClockIcon;
+  if (/delegasi|isolasi|lintas departemen|manajemen user/.test(f)) return UsersIcon;
+  if (/tempat sampah/.test(f)) return ArchiveIcon;
+  if (/peninjauan|review/.test(f)) return EyeIcon;
   if (/unggah|upload|dokumen/.test(f)) return FileIcon;
   if (/pdf|cetak/.test(f)) return PrinterIcon;
   if (/berjenjang|persetujuan/.test(f)) return LayersIcon;

@@ -12,7 +12,7 @@ describe("featureIcon", () => {
     expect(featureIcon("Arsip lelang yang dihapus")).toBe(ArchiveIcon);
   });
   it("gives every feature of the filled-in projects a non-default icon", () => {
-    for (const slug of ["monitoring-kontrak-lelang", "spd-dpd"])
+    for (const slug of ["monitoring-kontrak-lelang", "spd-dpd", "pengumpulan-media-kolektif"])
       for (const f of getProject(slug)!.features!) expect(featureIcon(f)).not.toBe(CheckIcon);
   });
 });

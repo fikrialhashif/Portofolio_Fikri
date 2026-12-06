@@ -215,3 +215,9 @@ export const RefreshIcon = ({ className = "h-4 w-4" }: P) => (
     <path d="M8 16H3v5" />
   </svg>
 );
+export const EyeIcon = ({ className = "h-4 w-4" }: P) => (
+  <svg {...base} className={className}>
+    <path d="M2.06 12.35a1 1 0 0 1 0-.7C3.5 8.1 7.4 5 12 5s8.5 3.1 9.94 6.65a1 1 0 0 1 0 .7C20.5 15.9 16.6 19 12 19s-8.5-3.1-9.94-6.65" />
+    <circle cx="12" cy="12" r="3" />
+  </svg>
+);
