@@ -50,7 +50,7 @@ Dipilih Fikri: **A**, karena preview link per proyek langsung membantu tujuan ut
 ### Data diri
 - Nama: **Fikri Al Hashif** · Peran: **Fullstack Software Engineer**
 - Pendidikan:
-  - Sarjana Terapan (D4) Teknik Informatika, **Politeknik Caltex Riau**, Agustus 2023 – perkiraan lulus Oktober 2027 (mengikuti CV), mahasiswa aktif semester 7, **IPK 3.40/4.00**.
+  - Sarjana Terapan (D4) Teknik Informatika, **Politeknik Caltex Riau**, Agustus 2023 – perkiraan lulus Oktober 2027 (mengikuti CV), mahasiswa aktif semester 7, **IPK 3.68/4.00**.
   - **SMKN 5 Pekanbaru**, Teknik Komputer dan Jaringan (TKJ), lulus 2023.
 - Pengalaman: **Software Engineer (Magang), PT Bumi Siak Pusako**, 18 Agustus 2026 – 18 Desember 2026. Ditampilkan sebagai "Agu 2026 – Sekarang" sampai tanggal selesai, lalu "Agu – Des 2026". *(Keputusan builder:)* HTML statis memakai tanggal saat build, dan skrip kecil di browser memperbarui teks setelah 18 Des 2026 tanpa perlu deploy ulang; tanpa JavaScript, teks dari build tetap masuk akal. Setelah magang selesai, baris di Pembuka menjadi "Software Engineer Intern @ PT Bumi Siak Pusako (Agu–Des 2026)".
 - Pengalaman lain (dari CV): **Magang, Utama Security, Pekanbaru**, Sep 2022 – Jan 2023: instalasi, konfigurasi, dan pemeliharaan sistem keamanan elektronik (CCTV) dan jaringan pendukung.

@@ -19,7 +19,7 @@ export const profile: Profile = {
       school: "Politeknik Caltex Riau",
       program: "Sarjana Terapan (D4) Teknik Informatika",
       period: "Agu 2023 – Okt 2027 (perkiraan)",
-      note: "IPK 3.40/4.00 · Mahasiswa aktif semester 7",
+      note: "IPK 3.68/4.00 · Mahasiswa aktif semester 7",
       logo: { src: "/images/logos/politeknik-caltex-riau-light.png", width: 955, height: 121 },
     },
     {

@@ -71,7 +71,7 @@ describe("home page", () => {
     for (const s of [
       "Sarjana Terapan (D4) Teknik Informatika",
       "Okt 2027",
-      "3.40",
+      "3.68",
       "Utama Security",
       "MikroTik",
       "ITSA SPORT 2025",
