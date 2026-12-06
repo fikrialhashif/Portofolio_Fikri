@@ -15,6 +15,9 @@ import {
   UsersIcon,
   LayersIcon,
   LockIcon,
+  MapPinIcon,
+  QrIcon,
+  ScanFaceIcon,
   ShieldIcon,
 } from "../icons";
 
@@ -32,6 +35,13 @@ export function featureIcon(feature: string): Icon {
   if (/tahapan|timeline/.test(f)) return LayersIcon;
   if (/estimasi|kalender|tanggal/.test(f)) return CalendarIcon;
   if (/captcha/.test(f)) return KeyIcon;
+  if (/check-in tiga lapis/.test(f)) return ScanFaceIcon;
+  if (/qr/.test(f)) return QrIcon;
+  if (/peta lokasi/.test(f)) return MapPinIcon;
+  if (/waitlist|berulang/.test(f)) return RefreshIcon;
+  if (/penalti/.test(f)) return BellIcon;
+  if (/panel admin/.test(f)) return DashboardIcon;
+  if (/bentrok/.test(f)) return CalendarIcon;
   if (/log aktivitas/.test(f)) return ClockIcon;
   if (/delegasi|isolasi|lintas departemen|manajemen user/.test(f)) return UsersIcon;
   if (/tempat sampah/.test(f)) return ArchiveIcon;

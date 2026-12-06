@@ -133,9 +133,35 @@ export const projects: Project[] = [
     slug: "peminjaman-ruangan",
     art: "room",
     title: "Sistem Peminjaman Ruangan",
-    summary: "Peminjaman ruangan perusahaan, seperti aula dan ruang rapat.",
-    role: "Backend (Laravel)",
-    stack: ["Laravel", "Flutter"],
+    summary:
+      "Aplikasi pemesanan ruangan dan peminjaman aset kantor dengan check-in tiga lapis (lokasi GPS, wajah, dan QR code), alur persetujuan, serta panel admin web.",
+    role: "Backend + panel admin web (Laravel)",
+    stack: ["Laravel", "Flutter", "Python"],
+    status: "In Testing",
+    problem:
+      "Sebelumnya peminjaman ruangan dan aset hanya diurus lewat chat WhatsApp, sehingga jadwal dan peminjamnya tidak tercatat rapi. Sistem ini memindahkannya ke aplikasi dengan jadwal, persetujuan, dan check-in yang terverifikasi.",
+    flow: [
+      "Pengguna mencari ruangan atau aset di aplikasi mobile lalu memesannya untuk rentang waktu tertentu; jadwal yang bentrok otomatis ditolak.",
+      "Ruangan tertentu perlu persetujuan Approver sebelum pemesanan aktif.",
+      "Saat tiba, pengguna check-in dengan tiga lapis: berada dalam radius lokasi ruangan, wajahnya cocok, dan QR ruangan dipindai.",
+      "Aset diserahterimakan dan dikembalikan lewat Resource Manager dengan memindai QR aset.",
+      "Admin mengelola ruangan, aset, lokasi di peta, pengguna, hak akses, dan laporan dari panel web.",
+    ],
+    features: [
+      "Pemesanan ruangan dan peminjaman aset tanpa jadwal bentrok, termasuk saat dua orang memesan bersamaan",
+      "Check-in tiga lapis: GPS dalam radius ruangan, verifikasi wajah dengan liveness, dan QR code",
+      "Alur persetujuan oleh Approver",
+      "QR statis per ruangan dan QR per aset yang bisa dicetak sebagai label",
+      "Peta lokasi ruangan untuk menentukan titik dan radius check-in",
+      "Pemesanan berulang dan waitlist saat slot penuh",
+      "Notifikasi dan penalti, misalnya saat tidak hadir",
+      "Panel admin web: dashboard bergrafik, manajemen akses, pengguna, ruangan dan aset, laporan, serta log audit",
+    ],
+    challenge:
+      "QR ruangan dan QR aset dipakai untuk dua hal yang berbeda. QR ruangan membuktikan pengguna berada di ruangan yang benar saat check-in, sedangkan QR aset dipakai Resource Manager saat serah-terima dan pengembalian barang. Keduanya tidak boleh tertukar ataupun dipalsukan.",
+    solution:
+      "Saya membuat QR statis yang bisa dicetak sebagai label. Isinya token bertanda tangan digital (HMAC) yang menyimpan jenis QR (ruangan atau aset) beserta ID ruangan atau kode asetnya. Server memeriksa tanda tangan dan jenisnya, sehingga QR aset tidak bisa dipakai untuk check-in ruangan dan sebaliknya, dan QR yang diubah langsung ditolak.",
+    result: "Sistem masih dalam tahap uji coba dan belum dipakai aktif.",
   },
   {
     slug: "tlht",

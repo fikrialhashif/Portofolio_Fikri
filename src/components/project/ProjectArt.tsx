@@ -372,13 +372,33 @@ function RoomArt() {
           tersedia
         </text>
       </g>
-      <g className="ca-pop">
-        <rect x="282" y="172" width="98" height="40" rx="10" fill="#2563eb" />
-        <text x="302" y="196" fill="#dbeafe" fontSize="9" style={mono}>
-          Pinjam
+      {/* check-in tiga lapis: lokasi, wajah, QR */}
+      <g>
+        <rect x="282" y="170" width="98" height="48" rx="10" fill="#17244a" stroke="#2b3d6b" />
+        <text x="290" y="182" fill="#93c5fd" fontSize="7" style={mono}>
+          check-in
         </text>
+        {[0, 1, 2].map((i) => (
+          <rect key={i} x={288 + i * 30} y="188" width="24" height="24" rx="6" fill="#0b1226" stroke="#22c55e" strokeOpacity="0.6" />
+        ))}
+        <path d="M300 206c-4-4.5-6-7.5-6-10a6 6 0 0 1 12 0c0 2.5-2 5.5-6 10z" fill="#f43f5e" />
+        <circle cx="300" cy="196" r="2" fill="#fff" />
+        <ellipse cx="330" cy="200" rx="6.5" ry="8" fill="none" stroke="#93c5fd" strokeWidth="1.3" strokeDasharray="2.5 2" />
+        <circle cx="327.5" cy="198.5" r="1" fill="#93c5fd" />
+        <circle cx="332.5" cy="198.5" r="1" fill="#93c5fd" />
+        <path d="M327.5 203q2.5 2 5 0" stroke="#93c5fd" strokeWidth="1" fill="none" strokeLinecap="round" />
+        <rect className="ca-wave" x="321" y="200" width="18" height="1.2" fill="#38bdf8" />
+        {[
+          [354, 192],
+          [362, 192],
+          [354, 200],
+          [366, 204],
+          [358, 206],
+        ].map(([x, y], i) => (
+          <rect key={i} x={x} y={y} width="5" height="5" fill="#e2e8f0" />
+        ))}
       </g>
-      <Check cx={372} cy={172} r={10} />
+      <Check cx={374} cy={170} r={9} />
     </Svg>
   );
 }
