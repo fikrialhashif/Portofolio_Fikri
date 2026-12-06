@@ -37,15 +37,17 @@ export const profile: Profile = {
       end: "2026-12-18",
       description:
         "Mengembangkan tujuh sistem internal perusahaan berbasis web dan mobile dengan Laravel, React, dan Flutter, sebagai backend, frontend, maupun mobile developer.",
+      logo: { src: "/images/logos/bumi-siak-pusako.png", width: 520, height: 263 },
     },
     {
       company: "Utama Security",
-      role: "Magang",
+      role: "CCTV & Network Technician (Magang)",
       start: "2022-09-01",
       end: "2023-01-31",
       location: "Pekanbaru",
       description:
         "Ikut dalam instalasi, konfigurasi, dan pemeliharaan sistem keamanan elektronik, termasuk perangkat CCTV dan jaringan pendukungnya.",
+      logo: { src: "/images/logos/utama-security-light.png", width: 900, height: 295 },
     },
   ],
   skills: [

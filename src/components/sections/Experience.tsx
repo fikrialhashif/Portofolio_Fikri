@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { profile } from "@/data/profile";
 import { Period } from "../Period";
 import { Reveal } from "../Reveal";
@@ -18,9 +19,20 @@ export function Experience() {
                 className="absolute -left-[1.85rem] top-7 h-2.5 w-2.5 rounded-full border-2 border-accent bg-bg"
               />
               <div className="grid gap-2 glass rounded-2xl border border-line p-6 md:grid-cols-[14rem_1fr] md:gap-8">
-                <p className="font-mono text-sm text-accent">
-                  <Period start={e.start} end={e.end} />
-                </p>
+                <div>
+                  <p className="font-mono text-sm text-accent">
+                    <Period start={e.start} end={e.end} />
+                  </p>
+                  {e.logo && (
+                    <Image
+                      src={e.logo.src}
+                      width={e.logo.width}
+                      height={e.logo.height}
+                      alt={`Logo ${e.company}`}
+                      className="mt-4 h-14 w-auto max-w-full object-contain md:h-16"
+                    />
+                  )}
+                </div>
                 <div>
                   <h3 className="font-display text-xl font-bold">{e.role}</h3>
                   <p className="text-muted">

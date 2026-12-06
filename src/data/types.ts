@@ -23,6 +23,9 @@ export type CampusProject = {
   description: string;
 };
 
+/** Ukuran asli file logo, dipakai untuk rasio gambar. */
+export type Logo = { src: string; width: number; height: number };
+
 export type Experience = {
   company: string;
   role: string;
@@ -32,6 +35,8 @@ export type Experience = {
   end: string;
   location?: string;
   description?: string;
+  /** Logo perusahaan berlatar transparan di public/images/logos. */
+  logo?: Logo;
 };
 
 export type Education = {
@@ -40,7 +45,7 @@ export type Education = {
   period: string;
   note?: string;
   /** Logo instansi berlatar transparan di public/images/logos (ukuran asli file, untuk rasio). */
-  logo?: { src: string; width: number; height: number };
+  logo?: Logo;
 };
 
 export type Profile = {
