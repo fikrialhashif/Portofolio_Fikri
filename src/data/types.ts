@@ -26,6 +26,17 @@ export type CampusProject = {
 /** Ukuran asli file logo, dipakai untuk rasio gambar. */
 export type Logo = { src: string; width: number; height: number };
 
+/** Sertifikat. `image` = pindaian sertifikat di public/images/certificates (tanda tangan sudah disamarkan). */
+export type Certification = {
+  title: string;
+  issuer: string;
+  /** Tanggal atau periode seperti tertulis di sertifikat / CV, mis. "14 Jul 2025". */
+  date: string;
+  /** Nomor sertifikat bila ada. */
+  credentialId?: string;
+  image?: Logo;
+};
+
 export type Experience = {
   company: string;
   role: string;
@@ -72,7 +83,7 @@ export type Profile = {
   education: Education[];
   experiences: Experience[];
   skills: { group: string; items: string[] }[];
-  certifications: { title: string; year: number }[];
+  certifications: Certification[];
   organizations: { name: string; role: string; date: string }[];
   campusProjects: CampusProject[];
 };

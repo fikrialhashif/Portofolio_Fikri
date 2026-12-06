@@ -82,6 +82,17 @@ describe("home page", () => {
     expect(text).not.toMatch(/PLACEHOLDER/);
   });
 
+  it("shows every certificate with a button that opens its image", async () => {
+    const { fireEvent } = await import("@testing-library/react");
+    render(<Page />);
+    const buttons = screen.getAllByRole("button", { name: /^Lihat sertifikat/, hidden: true });
+    expect(buttons).toHaveLength(4);
+    fireEvent.click(screen.getByRole("button", { name: "Lihat sertifikat CCNA: Introduction to Networks", hidden: true }));
+    expect(
+      screen.getByRole("img", { name: /Sertifikat CCNA: Introduction to Networks/, hidden: true }),
+    ).toBeInTheDocument();
+  });
+
   it("has a skip link and section anchors", () => {
     render(<Page />);
     for (const id of ["konten", "beranda", "proyek", "portofolio", "pengalaman", "keahlian", "tentang", "kontak"]) {
@@ -126,7 +137,7 @@ describe("portfolio tabs", () => {
     expect(tabs.map((t) => t.textContent)).toEqual([
       "Internship Projects7",
       "Campus Projects8",
-      "Certifications & Organizations3",
+      "Certifications & Organizations6",
       "Skills11",
     ]);
     expect(tabs[0]).toHaveAttribute("aria-selected", "true");

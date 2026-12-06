@@ -58,7 +58,34 @@ export const profile: Profile = {
     { group: "Web", items: ["Laravel", "React", "Node.js", "Tailwind", "CSS"] },
     { group: "Mobile", items: ["Flutter"] },
   ],
-  certifications: [{ title: "Sertifikasi dasar jaringan komputer MikroTik", year: 2025 }],
+  certifications: [
+    {
+      title: "MikroTik Certified Network Associate (MTCNA)",
+      issuer: "MikroTik",
+      date: "14 Jul 2025",
+      credentialId: "2507NA0159",
+      image: { src: "/images/certificates/mtcna.webp", width: 654, height: 927 },
+    },
+    {
+      title: "CCNA: Introduction to Networks",
+      issuer: "Cisco Networking Academy · Politeknik Caltex Riau",
+      date: "28 Jan 2025",
+      image: { src: "/images/certificates/ccna-introduction-to-networks.webp", width: 1222, height: 814 },
+    },
+    {
+      title: "CTS Mobile Talk: Mobile Development, Introduction to New World",
+      issuer: "Caltex Techno Scientist · Politeknik Caltex Riau",
+      date: "20 Jul 2024",
+      credentialId: "0097.14/STF/PCR/2024",
+      image: { src: "/images/certificates/cts-mobile-talk-2024.webp", width: 1600, height: 1131 },
+    },
+    {
+      title: "Praktik Kerja Lapangan (PKL), predikat Sangat Baik",
+      issuer: "Utama Security",
+      date: "Sep 2022 – Jan 2023",
+      image: { src: "/images/certificates/pkl-utama-security.webp", width: 1149, height: 796 },
+    },
+  ],
   organizations: [
     {
       name: "ITSA SPORT 2025",

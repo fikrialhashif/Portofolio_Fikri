@@ -7,7 +7,7 @@ import { CountUp } from "./CountUp";
 import { requestTab } from "./Tabs";
 
 /** Satu "dokumen" di dalam folder. `href` = halaman tujuan; tanpa href, tab portofolio yang dibuka. */
-export type FolderDoc = { title: string; meta: string; chips?: string[]; href?: string };
+export type FolderDoc = { title: string; meta: string; chips?: string[]; href?: string; image?: string };
 export type Folder = {
   key: string;
   label: string;
@@ -31,6 +31,13 @@ const FAN: [number, number, number][] = [
 const MAX_DOCS = 4;
 
 function DocFace({ kind, doc }: { kind: Folder["kind"]; doc: FolderDoc }) {
+  if (kind === "certificate" && doc.image)
+    return (
+      <div className="relative h-full bg-[#eef1f7]">
+        {/* eslint-disable-next-line @next/next/no-img-element -- pratinjau kecil di dalam folder */}
+        <img src={doc.image} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
+      </div>
+    );
   if (kind === "certificate")
     return (
       <div className="flex h-full flex-col items-center justify-start bg-[#eef1f7] px-4 pt-[9%] text-center text-[#0b1640]">

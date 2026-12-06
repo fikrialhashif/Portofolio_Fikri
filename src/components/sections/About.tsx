@@ -31,7 +31,7 @@ const folders: Folder[] = [
     count: profile.certifications.length,
     tab: "sertifikasi",
     kind: "certificate",
-    docs: profile.certifications.map((c) => ({ title: c.title, meta: String(c.year) })),
+    docs: profile.certifications.map((c) => ({ title: c.title, meta: c.date, image: c.image?.src })),
   },
   {
     key: "kampus",
