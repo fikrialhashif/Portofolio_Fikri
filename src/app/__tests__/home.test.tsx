@@ -87,6 +87,7 @@ describe("home page", () => {
     render(<Page />);
     const buttons = screen.getAllByRole("button", { name: /^Lihat sertifikat/, hidden: true });
     expect(buttons).toHaveLength(4);
+    expect(screen.getAllByRole("button", { name: /^Lihat dokumentasi/, hidden: true })).toHaveLength(2);
     fireEvent.click(screen.getByRole("button", { name: "Lihat sertifikat CCNA: Introduction to Networks", hidden: true }));
     expect(
       screen.getByRole("img", { name: /Sertifikat CCNA: Introduction to Networks/, hidden: true }),

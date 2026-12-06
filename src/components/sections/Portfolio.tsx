@@ -1,7 +1,7 @@
 import { profile } from "@/data/profile";
 import type { Project } from "@/data/types";
-import { CertificateGallery } from "../CertificateGallery";
-import { UsersIcon } from "../icons";
+import { AwardIcon, UsersIcon } from "../icons";
+import { ImageCardGallery } from "../ImageCardGallery";
 import { ProjectCards } from "../ProjectCards";
 import { SectionHeading } from "../SectionHeading";
 import { Tabs } from "../Tabs";
@@ -49,21 +49,28 @@ export function Portfolio({ projects }: { projects: Project[] }) {
             count: profile.certifications.length + profile.organizations.length,
             content: (
               <div className="space-y-4">
-                <CertificateGallery items={profile.certifications} />
-                <ul className="grid gap-3 md:grid-cols-2">
-                  {profile.organizations.map((o) => (
-                    <li key={o.name} className="glass flex gap-4 rounded-2xl border border-line p-5">
-                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent-soft">
-                        <UsersIcon />
-                      </span>
-                      <span>
-                        <span className="font-mono text-[11px] uppercase text-muted">Organization · {o.date}</span>
-                        <span className="block font-semibold">{o.name}</span>
-                        <span className="block text-sm text-muted">{o.role}</span>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+                <ImageCardGallery
+                  kind="sertifikat"
+                  icon={<AwardIcon />}
+                  items={profile.certifications.map((c) => ({
+                    title: c.title,
+                    label: `Certification · ${c.date}`,
+                    lines: [c.issuer],
+                    mono: c.credentialId && `ID ${c.credentialId}`,
+                    image: c.image,
+                  }))}
+                />
+                <ImageCardGallery
+                  kind="dokumentasi"
+                  fit="cover"
+                  icon={<UsersIcon />}
+                  items={profile.organizations.map((o) => ({
+                    title: o.name,
+                    label: `Organization · ${o.date}`,
+                    lines: [o.role],
+                    image: o.image,
+                  }))}
+                />
               </div>
             ),
           },

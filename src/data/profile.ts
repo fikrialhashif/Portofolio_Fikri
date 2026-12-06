@@ -91,11 +91,13 @@ export const profile: Profile = {
       name: "ITSA SPORT 2025",
       role: "Koordinator Divisi Perlengkapan & Keamanan",
       date: "Jan 2025",
+      image: { src: "/images/organizations/itsa-sport-2025.webp", width: 1600, height: 1066 },
     },
     {
-      name: "MUBES ITSA",
+      name: "MUBES ITSA 2024",
       role: "Divisi Perlengkapan & Keamanan",
       date: "Jun 2024",
+      image: { src: "/images/organizations/mubes-itsa-2024.webp", width: 1000, height: 661 },
     },
   ],
   campusProjects: [

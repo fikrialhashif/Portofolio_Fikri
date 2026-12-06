@@ -37,6 +37,9 @@ export type Certification = {
   image?: Logo;
 };
 
+/** Kepanitiaan/organisasi. `image` = foto atau poster dokumentasi di public/images/organizations. */
+export type Organization = { name: string; role: string; date: string; image?: Logo };
+
 export type Experience = {
   company: string;
   role: string;
@@ -84,6 +87,6 @@ export type Profile = {
   experiences: Experience[];
   skills: { group: string; items: string[] }[];
   certifications: Certification[];
-  organizations: { name: string; role: string; date: string }[];
+  organizations: Organization[];
   campusProjects: CampusProject[];
 };
