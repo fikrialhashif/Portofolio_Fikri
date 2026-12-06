@@ -26,7 +26,7 @@ export type CampusProject = {
 /** Ukuran asli file logo, dipakai untuk rasio gambar. */
 export type Logo = { src: string; width: number; height: number };
 
-/** Sertifikat. `image` = pindaian sertifikat di public/images/certificates (tanda tangan sudah disamarkan). */
+/** Sertifikat. `image` = pindaian sertifikat di public/images/certificates. */
 export type Certification = {
   title: string;
   issuer: string;
