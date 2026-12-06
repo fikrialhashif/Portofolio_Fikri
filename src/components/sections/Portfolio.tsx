@@ -5,7 +5,7 @@ import { ImageCardGallery } from "../ImageCardGallery";
 import { ProjectCards } from "../ProjectCards";
 import { SectionHeading } from "../SectionHeading";
 import { Tabs } from "../Tabs";
-import { TechKeyboard } from "../TechKeyboard";
+import { TechKeycaps } from "../TechKeycaps";
 
 /** Katalog: proyek magang, proyek kampus, sertifikasi & organisasi, dan keahlian dalam satu bagian bertab. */
 export function Portfolio({ projects }: { projects: Project[] }) {
@@ -85,7 +85,7 @@ export function Portfolio({ projects }: { projects: Project[] }) {
             count: profile.skills.reduce((n, g) => n + g.items.length, 0),
             content: (
               <div id="keahlian">
-                <TechKeyboard groups={profile.skills} />
+                <TechKeycaps groups={profile.skills} />
               </div>
             ),
           },

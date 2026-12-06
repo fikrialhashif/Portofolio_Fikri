@@ -282,10 +282,44 @@ export function playClick() {
 
 let lastKey = 0;
 
+/** Semburan noise pendek yang disaring band-pass: bahan dasar bunyi "klik". */
+function clickBurst(c: AudioContext, dest: AudioNode, at: number, freq: number, q: number, dur: number, peak: number) {
+  const len = Math.max(1, Math.floor(c.sampleRate * dur));
+  const buf = c.createBuffer(1, len, c.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+  const src = c.createBufferSource();
+  src.buffer = buf;
+  const bp = c.createBiquadFilter();
+  bp.type = "bandpass";
+  bp.frequency.value = freq;
+  bp.Q.value = q;
+  const g = c.createGain();
+  g.gain.value = peak;
+  src.connect(bp).connect(g).connect(dest);
+  src.start(at);
+}
+
+/** Dentingan logam sangat singkat (pegas/jaket klik switch). */
+function ping(c: AudioContext, dest: AudioNode, at: number, freq: number, peak: number, dur: number) {
+  const o = c.createOscillator();
+  o.type = "square";
+  o.frequency.setValueAtTime(freq, at);
+  o.frequency.exponentialRampToValueAtTime(freq * 0.7, at + dur);
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.0001, at);
+  g.gain.exponentialRampToValueAtTime(peak, at + 0.001);
+  g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+  o.connect(g).connect(dest);
+  o.start(at);
+  o.stop(at + dur + 0.01);
+}
+
 /**
- * Bunyi switch keyboard mechanical, disintesis dengan Web Audio.
- * "down": klik tajam + dentuman "thock" saat keycap ditekan; "up": tik lebih pelan saat dilepas.
- * Nada diacak sedikit agar tiap tekanan terdengar alami. Diam bila suara dimatikan.
+ * Bunyi switch keyboard mechanical bergaya blue switch, disintesis dengan Web Audio.
+ * "down": "klik-klak" tajam (jaket klik lalu keycap menghantam dasar) + sedikit "thock";
+ * "up": klik kedua yang lebih ringan saat dilepas. Nada diacak sedikit agar alami.
+ * Melewati compressor supaya keras tanpa pecah. Diam bila suara dimatikan.
  */
 export function playKey(phase: "down" | "up" = "down") {
   if (!isSoundOn() || !audioAllowed()) return;
@@ -297,53 +331,39 @@ export function playKey(phase: "down" | "up" = "down") {
   const c = audio();
   if (!c) return;
   try {
-    const now = c.currentTime;
-    const jitter = 0.9 + Math.random() * 0.2;
-    const down = phase === "down";
+    const now = c.currentTime + 0.005;
+    const j = 0.92 + Math.random() * 0.16;
+    const comp = c.createDynamicsCompressor();
+    comp.threshold.value = -14;
+    comp.ratio.value = 6;
+    comp.attack.value = 0.001;
+    comp.release.value = 0.05;
     const out = c.createGain();
-    out.gain.value = down ? 0.8 : 0.45;
-    out.connect(c.destination);
+    out.gain.value = 1.6;
+    comp.connect(out).connect(c.destination);
 
-    // Klik: semburan noise sangat pendek lewat filter high-pass (kontak switch dan plastik keycap).
-    const len = Math.floor(c.sampleRate * 0.03);
-    const buf = c.createBuffer(1, len, c.sampleRate);
-    const data = buf.getChannelData(0);
-    for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 4);
-    const noise = c.createBufferSource();
-    noise.buffer = buf;
-    const hp = c.createBiquadFilter();
-    hp.type = "bandpass";
-    hp.frequency.value = (down ? 3200 : 4200) * jitter;
-    hp.Q.value = 0.9;
-    const ng = c.createGain();
-    ng.gain.value = down ? 0.55 : 0.35;
-    noise.connect(hp).connect(ng).connect(out);
-    noise.start(now);
-
-    if (down) {
-      // Thock: nada rendah yang cepat turun (keycap menghantam plate) + resonansi rumah keyboard.
+    if (phase === "down") {
+      // 1. Klik jaket: tajam dan tinggi.
+      clickBurst(c, comp, now, 5200 * j, 1.8, 0.012, 1.4);
+      ping(c, comp, now, 3600 * j, 0.12, 0.012);
+      // 2. Klak: keycap menyentuh dasar ~10 ms kemudian.
+      clickBurst(c, comp, now + 0.011, 2600 * j, 1.2, 0.02, 1.0);
+      // 3. Thock pendek dari rumah keyboard.
       const body = c.createOscillator();
       body.type = "triangle";
-      body.frequency.setValueAtTime(260 * jitter, now);
-      body.frequency.exponentialRampToValueAtTime(95 * jitter, now + 0.05);
+      body.frequency.setValueAtTime(320 * j, now + 0.011);
+      body.frequency.exponentialRampToValueAtTime(110 * j, now + 0.06);
       const bg = c.createGain();
-      bg.gain.setValueAtTime(0.0001, now);
-      bg.gain.exponentialRampToValueAtTime(0.28, now + 0.004);
-      bg.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
-      body.connect(bg).connect(out);
-      body.start(now);
-      body.stop(now + 0.1);
-
-      const ring = c.createOscillator();
-      ring.type = "sine";
-      ring.frequency.value = 1150 * jitter;
-      const rg = c.createGain();
-      rg.gain.setValueAtTime(0.0001, now);
-      rg.gain.exponentialRampToValueAtTime(0.035, now + 0.003);
-      rg.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
-      ring.connect(rg).connect(out);
-      ring.start(now);
-      ring.stop(now + 0.06);
+      bg.gain.setValueAtTime(0.0001, now + 0.011);
+      bg.gain.exponentialRampToValueAtTime(0.35, now + 0.014);
+      bg.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+      body.connect(bg).connect(comp);
+      body.start(now + 0.011);
+      body.stop(now + 0.09);
+    } else {
+      // Klik saat dilepas: jaket kembali ke atas.
+      clickBurst(c, comp, now, 4600 * j, 1.6, 0.01, 0.9);
+      ping(c, comp, now, 3200 * j, 0.06, 0.008);
     }
   } catch {
     /* audio gagal dibuat: keycap tetap beranimasi tanpa suara */
