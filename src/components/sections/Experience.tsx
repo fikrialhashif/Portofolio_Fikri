@@ -29,7 +29,7 @@ export function Experience() {
                       width={e.logo.width}
                       height={e.logo.height}
                       alt={`Logo ${e.company}`}
-                      className="mt-4 h-14 w-auto max-w-full object-contain md:h-16"
+                      className="mb-2 mt-4 h-auto w-44 md:mb-0 md:w-48"
                     />
                   )}
                 </div>
