@@ -32,9 +32,35 @@ export const projects: Project[] = [
     slug: "monitoring-kontrak-lelang",
     art: "contract",
     title: "Sistem Monitoring Kontrak Lelang",
-    summary: "Memantau kontrak lelang dari berbagai vendor.",
-    role: "Backend",
-    stack: ["Laravel"],
+    summary:
+      "Sistem untuk memantau proses lelang dari dokumen masuk sampai kontrak ditandatangani, lengkap dengan timeline tahapan, estimasi tanggal kontrak, dan pengingat saat kontrak hampir habis.",
+    role: "Backend: membangun REST API dengan Laravel",
+    stack: ["Laravel", "React"],
+    status: "In Testing",
+    problem:
+      "Sebelumnya proses lelang dan masa berlaku kontrak dipantau secara manual lewat Excel. Sistem ini memindahkannya ke satu aplikasi dengan tahapan, timeline, dan pengingat otomatis.",
+    flow: [
+      "Admin mencatat lelang baru (kode lelang, nama pekerjaan, tanggal masuk), lalu sistem otomatis membuat 16 tahapannya.",
+      "Setiap tahap yang diselesaikan otomatis membuka tahap berikutnya; dokumen pendukung diunggah per tahap.",
+      "Timeline menampilkan progres, tahap yang terlambat, dan perkiraan tanggal kontrak.",
+      "Setelah pemenang ditetapkan, file kontrak diunggah beserta masa berlakunya.",
+      "Menjelang kontrak habis, sistem mengingatkan lewat popup di dashboard dan lonceng notifikasi.",
+    ],
+    features: [
+      "16 tahapan lelang dibuat otomatis, lengkap dengan timeline progres",
+      "Penanda tahap terlambat beserta jumlah hari keterlambatannya",
+      "Estimasi tanggal kontrak dari rata-rata durasi tahap lelang sebelumnya",
+      "Kalender tanggal merah: akhir pekan dan hari libur tidak dihitung sebagai hari kerja",
+      "Unggah dan unduh dokumen per tahap serta file kontrak (PDF, Office, gambar)",
+      "Pengingat kontrak hampir habis, rentang waktunya bisa diatur",
+      "Arsip lelang yang dihapus, dengan catatan alasan, dan bisa dipulihkan",
+      "Dashboard ringkasan status, pencarian, filter, dan pagination",
+    ],
+    challenge:
+      "Menghitung perkiraan tanggal kontrak yang realistis. Setiap tahap lelang punya durasi berbeda, dan akhir pekan serta tanggal merah tidak boleh dihitung sebagai hari kerja.",
+    solution:
+      "Estimasi tiap tahap saya ambil dari rata-rata durasi tahap yang sama pada lelang sebelumnya (memakai nilai bawaan bila belum ada riwayat), lalu dijumlahkan dari tanggal masuk. Untuk hari kerja, backend menyediakan kalender tanggal merah yang bisa dikelola admin sehingga akhir pekan dan hari libur dikecualikan.",
+    result: "Sistem masih dalam tahap uji coba dan belum dipakai aktif.",
   },
   {
     slug: "spd-dpd",

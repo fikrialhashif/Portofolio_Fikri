@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { getProject } from "@/data/projects";
 import { getProjectSections, missingFields, visibleSections } from "../content";
 
-const thin = () => getProject("monitoring-kontrak-lelang")!;
+const thin = () => getProject("tlht")!;
 
 describe("visibleSections", () => {
   it("drops empty sections in production", () => {

@@ -113,73 +113,91 @@ function AttendanceArt() {
   );
 }
 
-/* Kontrak lelang: tabel kontrak per vendor dengan progres dan status, plus grafik ringkas. */
+/* Kontrak lelang: timeline tahapan lelang dengan progres, estimasi tanggal kontrak, dan pengingat kontrak. */
 function ContractArt() {
-  const rows = [
-    { v: "Vendor A", w: 0.9, c: "#22c55e", s: "Aktif" },
-    { v: "Vendor B", w: 0.55, c: "#fbbf24", s: "Review" },
-    { v: "Vendor C", w: 0.3, c: "#60a5fa", s: "Lelang" },
-    { v: "Vendor D", w: 0.75, c: "#22c55e", s: "Aktif" },
-  ];
+  const steps = [
+    { t: "Dokumentasi", s: "done" },
+    { t: "Prakualifikasi", s: "late" },
+    { t: "Proses tender", s: "active" },
+    { t: "Penetapan pemenang", s: "todo" },
+    { t: "Kontrak", s: "todo" },
+  ] as const;
   return (
     <Svg>
       <g className="ca-float">
-        <Win x={24} y={26} w={236} h={190} title="Monitoring Kontrak" />
-        {rows.map((r, i) => {
-          const y = 64 + i * 36;
+        <Win x={20} y={22} w={238} h={196} title="Timeline Lelang" />
+        <text x="34" y="58" fill="#e2e8f0" fontSize="9" style={mono}>
+          LNG-001 (contoh)
+        </text>
+        <text x="190" y="58" fill="#93c5fd" fontSize="8" style={mono}>
+          tahap 9/16
+        </text>
+        <rect x="34" y="65" width="210" height="5" rx="2.5" fill="#1f2d52" />
+        <rect className="ca-therm" x="34" y="65" width="150" height="5" rx="2.5" fill="#3b82f6" />
+        <path d="M44 90v104" stroke="#1f3463" strokeWidth="2" />
+        {steps.map((st, i) => {
+          const y = 90 + i * 26;
+          const done = st.s === "done" || st.s === "late";
           return (
-            <g key={r.v}>
-              <rect x="36" y={y} width="212" height="28" rx="6" fill="#0b1226" />
-              <text x="44" y={y + 12} fill="#cbd5e1" fontSize="8" style={mono}>
-                {r.v}
+            <g key={st.t}>
+              {st.s === "active" ? (
+                <circle className="ca-pulse" cx="44" cy={y} r="7" fill="#2563eb" stroke="#93c5fd" strokeWidth="2" />
+              ) : (
+                <circle cx="44" cy={y} r="6" fill={done ? "#22c55e" : "#0b1226"} stroke={done ? "#22c55e" : "#33456f"} strokeWidth="2" />
+              )}
+              {done && <path d={`M41 ${y}l2.2 2.2 4-4.4`} stroke="#fff" strokeWidth="1.6" fill="none" strokeLinecap="round" />}
+              <text x="60" y={y + 3} fill={st.s === "todo" ? "#64748b" : "#e2e8f0"} fontSize="8.5" style={mono}>
+                {st.t}
               </text>
-              <rect x="44" y={y + 17} width="120" height="4" rx="2" fill="#1f2d52" />
-              <rect
-                className="ca-therm"
-                style={{ animationDelay: `${i * 0.5}s` }}
-                x="44"
-                y={y + 17}
-                width={120 * r.w}
-                height="4"
-                rx="2"
-                fill={r.c}
-              />
-              <rect x="186" y={y + 7} width="52" height="14" rx="7" fill={r.c} fillOpacity="0.18" />
-              <text x="194" y={y + 17} fill={r.c} fontSize="7.5" style={mono}>
-                {r.s}
-              </text>
+              {st.s === "late" && (
+                <g>
+                  <rect x="170" y={y - 7} width="74" height="13" rx="6.5" fill="#fbbf24" fillOpacity="0.18" />
+                  <text x="177" y={y + 2.5} fill="#fbbf24" fontSize="7" style={mono}>
+                    terlambat 1 hr
+                  </text>
+                </g>
+              )}
+              {st.s === "active" && (
+                <g>
+                  <rect x="170" y={y - 7} width="74" height="13" rx="6.5" fill="#3b82f6" fillOpacity="0.2" />
+                  <text x="181" y={y + 2.5} fill="#93c5fd" fontSize="7" style={mono}>
+                    berjalan
+                  </text>
+                </g>
+              )}
             </g>
           );
         })}
       </g>
       <g className="ca-book">
-        <rect x="278" y="44" width="100" height="112" rx="10" fill="#101a33" stroke="#2b3d6b" />
-        <text x="290" y="62" fill="#93c5fd" fontSize="8" style={mono}>
-          nilai kontrak
+        <rect x="274" y="40" width="108" height="64" rx="12" fill="#17244a" stroke="#2b3d6b" />
+        <text x="286" y="60" fill="#93c5fd" fontSize="8" style={mono}>
+          estimasi kontrak
         </text>
-        {[46, 70, 38, 82, 58].map((h, i) => (
-          <rect
-            key={i}
-            className="ca-bar"
-            style={{ animationDelay: `${i * 0.3}s` }}
-            x={292 + i * 16}
-            y={144 - h}
-            width="10"
-            height={h}
-            rx="2"
-            fill={i === 3 ? "#3b82f6" : "#1e3a8a"}
-          />
-        ))}
+        <text x="286" y="84" fill="#e2e8f0" fontSize="15" fontWeight="bold" style={mono}>
+          25 Sep
+        </text>
+        <text x="286" y="96" fill="#64748b" fontSize="7" style={mono}>
+          dari rata-rata tahap
+        </text>
       </g>
       <g className="ca-pop">
-        <rect x="278" y="170" width="100" height="40" rx="10" fill="#17244a" stroke="#2b3d6b" />
-        <text x="290" y="187" fill="#fbbf24" fontSize="8" style={mono}>
-          jatuh tempo
+        <rect x="274" y="118" width="108" height="60" rx="12" fill="#17244a" stroke="#fbbf24" strokeOpacity="0.5" />
+        <g className="ca-wave">
+          <path d="M290 152v-8a8 8 0 0 1 16 0v8l2 3h-20z" fill="#fbbf24" />
+          <circle cx="298" cy="158" r="2.2" fill="#fbbf24" />
+        </g>
+        <text x="314" y="142" fill="#fde68a" fontSize="7.5" style={mono}>
+          kontrak
         </text>
-        <text x="290" y="200" fill="#e2e8f0" fontSize="9" style={mono}>
-          3 kontrak
+        <text x="314" y="153" fill="#fde68a" fontSize="7.5" style={mono}>
+          habis dalam
+        </text>
+        <text x="314" y="166" fill="#e2e8f0" fontSize="9" fontWeight="bold" style={mono}>
+          2 bulan
         </text>
       </g>
+      <Check cx={372} cy={196} r={10} />
     </Svg>
   );
 }

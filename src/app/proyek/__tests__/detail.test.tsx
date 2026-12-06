@@ -30,18 +30,25 @@ describe("project detail page", () => {
 
   it("hides empty sections and never says PLACEHOLDER in production", async () => {
     vi.stubEnv("NODE_ENV", "production");
-    await renderProject("monitoring-kontrak-lelang");
+    await renderProject("tlht");
     expect(document.body.textContent).not.toMatch(/PLACEHOLDER/);
     expect(screen.queryByRole("heading", { name: /Challenges & Solutions/ })).toBeNull();
     expect(screen.queryByRole("heading", { name: /How It Works/ })).toBeNull();
-    expect(screen.getByText("Backend")).toBeInTheDocument();
+    expect(screen.getByText("Frontend")).toBeInTheDocument();
   });
 
   it("shows a placeholder box for empty sections in development", async () => {
     vi.stubEnv("NODE_ENV", "development");
-    await renderProject("monitoring-kontrak-lelang");
+    await renderProject("tlht");
     expect(screen.getByText("[PLACEHOLDER: isi challenges & solutions]")).toBeInTheDocument();
     expect(screen.getByText("[PLACEHOLDER: isi how it works]")).toBeInTheDocument();
+  });
+
+  it("shows the How It Works flow of the contract monitoring project", async () => {
+    await renderProject("monitoring-kontrak-lelang");
+    const flow = screen.getByRole("heading", { name: /How It Works/ }).closest("section")!;
+    expect(flow.querySelectorAll("ol > li")).toHaveLength(5);
+    expect(flow.textContent).toMatch(/16 tahapannya/);
   });
 
   it("links to the previous and next project", async () => {

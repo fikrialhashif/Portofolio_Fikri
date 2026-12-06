@@ -177,3 +177,26 @@ export const ArrowRightIcon = ({ className = "h-4 w-4" }: P) => (
     <path d="m12 5 7 7-7 7" />
   </svg>
 );
+export const FileIcon = ({ className = "h-4 w-4" }: P) => (
+  <svg {...base} className={className}>
+    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+    <path d="M12 18v-6" />
+    <path d="m9 15 3-3 3 3" />
+  </svg>
+);
+export const ArchiveIcon = ({ className = "h-4 w-4" }: P) => (
+  <svg {...base} className={className}>
+    <rect width="20" height="5" x="2" y="3" rx="1" />
+    <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" />
+    <path d="M10 12h4" />
+  </svg>
+);
+export const DashboardIcon = ({ className = "h-4 w-4" }: P) => (
+  <svg {...base} className={className}>
+    <rect width="7" height="9" x="3" y="3" rx="1" />
+    <rect width="7" height="5" x="14" y="3" rx="1" />
+    <rect width="7" height="9" x="14" y="12" rx="1" />
+    <rect width="7" height="5" x="3" y="16" rx="1" />
+  </svg>
+);

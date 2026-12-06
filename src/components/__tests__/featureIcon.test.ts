@@ -1,0 +1,17 @@
+import { describe, expect, it } from "vitest";
+import { getProject } from "@/data/projects";
+import { featureIcon } from "../project/featureIcon";
+import { ArchiveIcon, BellIcon, CheckIcon, ClockIcon, FileIcon, ScanFaceIcon } from "../icons";
+
+describe("featureIcon", () => {
+  it("picks an icon from the feature's keywords", () => {
+    expect(featureIcon("Absen dengan pengenalan wajah (OpenCV)")).toBe(ScanFaceIcon);
+    expect(featureIcon("Pengingat kontrak hampir habis")).toBe(BellIcon);
+    expect(featureIcon("Penanda tahap terlambat")).toBe(ClockIcon);
+    expect(featureIcon("Unggah dan unduh dokumen per tahap")).toBe(FileIcon);
+    expect(featureIcon("Arsip lelang yang dihapus")).toBe(ArchiveIcon);
+  });
+  it("gives every contract-monitoring feature its own non-default icon", () => {
+    for (const f of getProject("monitoring-kontrak-lelang")!.features!) expect(featureIcon(f)).not.toBe(CheckIcon);
+  });
+});
