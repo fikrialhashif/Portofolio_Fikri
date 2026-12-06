@@ -23,6 +23,7 @@ const folders: Folder[] = [
       meta: p.status ?? "Internship project",
       chips: p.stack,
       href: `/proyek/${p.slug}`,
+      projectArt: p.art,
     })),
   },
   {

@@ -3,8 +3,9 @@
 import { Link } from "next-view-transitions";
 import { useEffect, useId, useRef, useState } from "react";
 import { MOTION_OK, canAnimate, getGsap } from "@/lib/gsap";
-import type { CampusArt as ArtKey } from "@/data/types";
+import type { CampusArt as ArtKey, ProjectArt as ProjectArtKey } from "@/data/types";
 import { CampusArt } from "./campus/CampusArt";
+import { ProjectArt } from "./project/ProjectArt";
 import { CountUp } from "./CountUp";
 import { requestTab } from "./Tabs";
 
@@ -17,6 +18,8 @@ export type FolderDoc = {
   image?: string;
   /** Ilustrasi Proyek Kampus (SVG buatan sendiri, bukan tangkapan layar). */
   art?: ArtKey;
+  /** Ilustrasi proyek magang (SVG data contoh, bukan tangkapan layar). */
+  projectArt?: ProjectArtKey;
 };
 export type Folder = {
   key: string;
@@ -71,6 +74,23 @@ function DocFace({ kind, doc }: { kind: Folder["kind"]; doc: FolderDoc }) {
       </div>
     );
   if (kind === "campus" && doc.art) return <CampusDocArt art={doc.art} />;
+  if (kind === "project" && doc.projectArt)
+    return (
+      <div className="relative flex h-full flex-col bg-[#0b1226]">
+        <div className="px-3 pt-3 md:px-4 md:pt-4">
+          <span className="font-mono text-[9px] uppercase tracking-widest text-accent-soft md:text-[10px]">{doc.meta}</span>
+          <span className="mt-1 line-clamp-1 block font-display text-sm font-bold leading-tight text-white md:text-base">
+            {doc.title}
+          </span>
+        </div>
+        <div className="pointer-events-none relative mt-1 min-h-0 flex-1">
+          <ProjectArt art={doc.projectArt} className="mx-auto aspect-[5/3] h-full" />
+        </div>
+        <span className="absolute bottom-2 right-2 rounded-full border border-white/15 bg-bg/70 px-2 py-0.5 font-mono text-[9px] text-muted backdrop-blur">
+          ilustrasi
+        </span>
+      </div>
+    );
   if (kind === "certificate")
     return (
       <div className="flex h-full flex-col items-center justify-start bg-[#eef1f7] px-4 pt-[9%] text-center text-[#0b1640]">

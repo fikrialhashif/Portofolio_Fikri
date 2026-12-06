@@ -1,13 +1,14 @@
 import { Link } from "next-view-transitions";
 import type { Project } from "@/data/types";
 import { ArrowUpRightIcon } from "./icons";
+import { ProjectArt } from "./project/ProjectArt";
 import { Reveal } from "./Reveal";
 import { Tag } from "./Tag";
 import { Tilt } from "./Tilt";
 
 /**
- * Kartu proyek. Bagian atas kartu adalah ilustrasi abstrak (bukan screenshot): screenshot proyek
- * magang baru boleh dipasang setelah ada izin perusahaan.
+ * Kartu proyek. Bagian atas kartu adalah ilustrasi animasi proyek (SVG, data contoh), bukan
+ * screenshot: screenshot proyek magang baru boleh dipasang setelah ada izin perusahaan.
  */
 export function ProjectCards({ projects }: { projects: Project[] }) {
   return (
@@ -19,13 +20,24 @@ export function ProjectCards({ projects }: { projects: Project[] }) {
               href={`/proyek/${p.slug}`}
               className="glass group flex h-full flex-col overflow-hidden rounded-2xl border border-line transition-colors hover:border-accent/70"
             >
-              <span aria-hidden className="card-art relative block h-32 border-b border-line">
-                <span className="absolute bottom-3 left-4 font-display text-4xl font-bold text-white/10 transition-colors group-hover:text-accent/30">
+              <span aria-hidden className="card-art relative block aspect-[5/3] overflow-hidden border-b border-line">
+                {p.art && (
+                  <ProjectArt
+                    art={p.art}
+                    className="h-full w-full transition-transform duration-500 group-hover:scale-[1.04]"
+                  />
+                )}
+                <span className="absolute left-3 top-3 rounded-full border border-white/15 bg-bg/70 px-2 py-0.5 font-mono text-[11px] text-muted backdrop-blur transition-colors group-hover:text-accent-soft">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 {p.featured && (
                   <span className="absolute right-3 top-3 rounded-full bg-accent-strong px-2.5 py-0.5 text-[11px] font-semibold text-white">
                     Featured
+                  </span>
+                )}
+                {p.art && (
+                  <span className="absolute bottom-2 right-3 rounded-full border border-white/15 bg-bg/70 px-2 py-0.5 font-mono text-[10px] text-muted backdrop-blur">
+                    ilustrasi
                   </span>
                 )}
               </span>
