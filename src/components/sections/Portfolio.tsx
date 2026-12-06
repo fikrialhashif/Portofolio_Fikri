@@ -1,6 +1,7 @@
 import { profile } from "@/data/profile";
 import type { Project } from "@/data/types";
 import { AwardIcon, BriefcaseIcon, KeyboardIcon, SchoolIcon, UsersIcon } from "../icons";
+import { CampusCards } from "../campus/CampusCards";
 import { ImageCardGallery } from "../ImageCardGallery";
 import { ProjectCards } from "../ProjectCards";
 import { SectionHeading } from "../SectionHeading";
@@ -33,17 +34,7 @@ export function Portfolio({ projects }: { projects: Project[] }) {
             icon: <SchoolIcon />,
             count: profile.campusProjects.length,
             content: (
-              <ul data-testid="campus-projects" className="grid gap-3 md:grid-cols-2">
-                {profile.campusProjects.map((c) => (
-                  <li key={c.title} className="glass flex gap-4 rounded-2xl border border-line p-5">
-                    <span className="w-10 shrink-0 font-mono text-xs leading-6 text-accent-soft">{c.year}</span>
-                    <span>
-                      <span className="font-semibold">{c.title}</span>
-                      <span className="block text-sm text-muted">{c.description}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
+              <CampusCards items={profile.campusProjects} />
             ),
           },
           {

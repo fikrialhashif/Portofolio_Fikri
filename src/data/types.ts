@@ -17,10 +17,16 @@ export type Project = {
   result?: string;
 };
 
+export type CampusArt = "isbn" | "rpg" | "isp" | "iot" | "energy" | "gis" | "virus" | "library";
+
 export type CampusProject = {
   title: string;
   year: number;
   description: string;
+  /** Jenis proyek, ditampilkan sebagai label (mis. "Web", "Game 2D"). */
+  category: string;
+  /** Ilustrasi animasi yang dipakai (belum ada dokumentasi asli). */
+  art: CampusArt;
 };
 
 /** Ukuran asli file logo, dipakai untuk rasio gambar. */
