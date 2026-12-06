@@ -1,6 +1,6 @@
 const clamp = (v: number, min: number, max: number) => Math.min(Math.max(v, min), max);
 
-const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>_#*+=";
+export const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>_#*+=";
 const KEEP = new Set([" ", "/", "·", ".", "&"]);
 
 /**

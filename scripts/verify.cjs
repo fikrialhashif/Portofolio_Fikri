@@ -109,7 +109,7 @@ async function head(page, url) {
     if (!shown) fail("layar pembuka tidak tampil pada kunjungan pertama");
     const t0 = Date.now();
     await p
-      .waitForFunction(() => !document.documentElement.classList.contains("preloading"), null, { timeout: 7000 })
+      .waitForFunction(() => !document.documentElement.classList.contains("preloading"), null, { timeout: 12000 })
       .catch(() => fail("layar pembuka tidak selesai dalam 7 detik"));
     await p.waitForTimeout(1200);
     if (await p.$(".preloader")) fail("layar pembuka masih ada setelah selesai");

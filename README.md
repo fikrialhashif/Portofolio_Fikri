@@ -83,7 +83,7 @@ Tombol suara bulat di navbar adalah saklar semua suara situs: bunyi klik saat la
 
 ## Layar pembuka
 
-Layar pembuka (nama + angka 000–100) tampil sekali pada kunjungan pertama di setiap sesi browser, lalu tirainya terangkat dan halaman masuk. Tanpa JavaScript layar ini tidak muncul. Kodenya ada di `src/components/intro/Preloader.tsx`.
+Layar pembuka tampil sekali pada kunjungan pertama di setiap sesi browser. Isinya: langit bintang 3D yang bergeser mengikuti kursor, nama yang "ter-decode" dan menjauh saat didekati kursor, log proses yang benar-benar dimuat (font, foto, halaman, jumlah data), penghitung odometer, dan tombol **Masuk** (klik atau Enter; otomatis setelah 3 detik). Saat masuk, bintang melesat (warp) lalu lingkaran membesar dari titik klik membuka halaman. Klik ini juga mengaktifkan suara situs. Pengunjung yang mengaktifkan pengurangan animasi mendapat versi singkat tanpa efek. Tanpa JavaScript layar ini tidak muncul. Kodenya ada di `src/components/intro/`.
 
 ## Menambah screenshot proyek
 
