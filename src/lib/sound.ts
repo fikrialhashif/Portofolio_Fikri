@@ -282,33 +282,46 @@ export function playClick() {
 
 let lastKey = 0;
 
-/** Semburan noise pendek yang disaring band-pass: bahan dasar bunyi "klik". */
-function clickBurst(c: AudioContext, dest: AudioNode, at: number, freq: number, q: number, dur: number, peak: number) {
-  const len = Math.max(1, Math.floor(c.sampleRate * dur));
+/**
+ * Hentakan klik: noise sangat pendek dengan peluruhan eksponensial cepat, dibuang frekuensi
+ * rendahnya (high-pass) dan desis tingginya (low-pass), lalu ditonjolkan di `peak` Hz. Inilah yang membuat bunyi terdengar "clicky".
+ */
+function clickBurst(c: AudioContext, dest: AudioNode, at: number, cut: number, peak: number, decay: number, gain: number) {
+  const len = Math.max(1, Math.floor(c.sampleRate * decay * 6));
   const buf = c.createBuffer(1, len, c.sampleRate);
   const data = buf.getChannelData(0);
-  for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+  const k = 1 / (c.sampleRate * decay);
+  for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i * k);
   const src = c.createBufferSource();
   src.buffer = buf;
-  const bp = c.createBiquadFilter();
-  bp.type = "bandpass";
-  bp.frequency.value = freq;
-  bp.Q.value = q;
+  const hp = c.createBiquadFilter();
+  hp.type = "highpass";
+  hp.frequency.value = cut;
+  hp.Q.value = 0.7;
+  const pk = c.createBiquadFilter();
+  pk.type = "peaking";
+  pk.frequency.value = peak;
+  pk.Q.value = 1.4;
+  pk.gain.value = 12;
+  // Buang desis di atas ~8 kHz supaya terdengar "klik", bukan "tss".
+  const lp = c.createBiquadFilter();
+  lp.type = "lowpass";
+  lp.frequency.value = 7500;
+  lp.Q.value = 0.7;
   const g = c.createGain();
-  g.gain.value = peak;
-  src.connect(bp).connect(g).connect(dest);
+  g.gain.value = gain;
+  src.connect(hp).connect(pk).connect(lp).connect(g).connect(dest);
   src.start(at);
 }
 
-/** Dentingan logam sangat singkat (pegas/jaket klik switch). */
-function ping(c: AudioContext, dest: AudioNode, at: number, freq: number, peak: number, dur: number) {
+/** Dentingan logam sangat singkat (jaket klik switch), memberi warna nada pada klik. */
+function ping(c: AudioContext, dest: AudioNode, at: number, freq: number, gain: number, dur: number) {
   const o = c.createOscillator();
-  o.type = "square";
+  o.type = "sine";
   o.frequency.setValueAtTime(freq, at);
-  o.frequency.exponentialRampToValueAtTime(freq * 0.7, at + dur);
+  o.frequency.exponentialRampToValueAtTime(freq * 0.85, at + dur);
   const g = c.createGain();
-  g.gain.setValueAtTime(0.0001, at);
-  g.gain.exponentialRampToValueAtTime(peak, at + 0.001);
+  g.gain.setValueAtTime(gain, at);
   g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
   o.connect(g).connect(dest);
   o.start(at);
@@ -317,9 +330,9 @@ function ping(c: AudioContext, dest: AudioNode, at: number, freq: number, peak: 
 
 /**
  * Bunyi switch keyboard mechanical bergaya blue switch, disintesis dengan Web Audio.
- * "down": "klik-klak" tajam (jaket klik lalu keycap menghantam dasar) + sedikit "thock";
- * "up": klik kedua yang lebih ringan saat dilepas. Nada diacak sedikit agar alami.
- * Melewati compressor supaya keras tanpa pecah. Diam bila suara dimatikan.
+ * "down": klik tajam bernada tinggi (jaket klik) lalu "klak" kecil saat keycap menyentuh dasar;
+ * "up": klik kedua yang lebih ringan saat dilepas. Tanpa compressor dan tanpa nada rendah besar,
+ * supaya hentakannya tetap tajam (tidak teredam). Nada diacak sedikit agar alami.
  */
 export function playKey(phase: "down" | "up" = "down") {
   if (!isSoundOn() || !audioAllowed()) return;
@@ -332,38 +345,32 @@ export function playKey(phase: "down" | "up" = "down") {
   if (!c) return;
   try {
     const now = c.currentTime + 0.005;
-    const j = 0.92 + Math.random() * 0.16;
-    const comp = c.createDynamicsCompressor();
-    comp.threshold.value = -14;
-    comp.ratio.value = 6;
-    comp.attack.value = 0.001;
-    comp.release.value = 0.05;
+    const j = 0.94 + Math.random() * 0.12;
     const out = c.createGain();
-    out.gain.value = 1.6;
-    comp.connect(out).connect(c.destination);
+    out.gain.value = 0.9;
+    out.connect(c.destination);
 
     if (phase === "down") {
-      // 1. Klik jaket: tajam dan tinggi.
-      clickBurst(c, comp, now, 5200 * j, 1.8, 0.012, 1.4);
-      ping(c, comp, now, 3600 * j, 0.12, 0.012);
-      // 2. Klak: keycap menyentuh dasar ~10 ms kemudian.
-      clickBurst(c, comp, now + 0.011, 2600 * j, 1.2, 0.02, 1.0);
-      // 3. Thock pendek dari rumah keyboard.
+      // 1. Klik jaket: hentakan tajam di ~4,5 kHz + denting 4,2 kHz.
+      clickBurst(c, out, now, 2200, 4500 * j, 0.0012, 0.9);
+      ping(c, out, now, 4200 * j, 0.22, 0.018);
+      // 2. Klak: keycap menyentuh dasar ~9 ms kemudian, sedikit lebih rendah.
+      clickBurst(c, out, now + 0.009, 1300, 2800 * j, 0.0018, 0.55);
+      // 3. Sedikit badan agar tidak terdengar tipis.
       const body = c.createOscillator();
-      body.type = "triangle";
-      body.frequency.setValueAtTime(320 * j, now + 0.011);
-      body.frequency.exponentialRampToValueAtTime(110 * j, now + 0.06);
+      body.type = "sine";
+      body.frequency.setValueAtTime(220 * j, now + 0.009);
+      body.frequency.exponentialRampToValueAtTime(120, now + 0.04);
       const bg = c.createGain();
-      bg.gain.setValueAtTime(0.0001, now + 0.011);
-      bg.gain.exponentialRampToValueAtTime(0.35, now + 0.014);
-      bg.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
-      body.connect(bg).connect(comp);
-      body.start(now + 0.011);
-      body.stop(now + 0.09);
+      bg.gain.setValueAtTime(0.12, now + 0.009);
+      bg.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+      body.connect(bg).connect(out);
+      body.start(now + 0.009);
+      body.stop(now + 0.06);
     } else {
       // Klik saat dilepas: jaket kembali ke atas.
-      clickBurst(c, comp, now, 4600 * j, 1.6, 0.01, 0.9);
-      ping(c, comp, now, 3200 * j, 0.06, 0.008);
+      clickBurst(c, out, now, 2600, 5000 * j, 0.001, 0.6);
+      ping(c, out, now, 3800 * j, 0.12, 0.012);
     }
   } catch {
     /* audio gagal dibuat: keycap tetap beranimasi tanpa suara */
