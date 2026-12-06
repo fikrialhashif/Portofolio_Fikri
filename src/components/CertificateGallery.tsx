@@ -39,7 +39,7 @@ export function CertificateGallery({ items }: { items: Certification[] }) {
                   sizes="(min-width: 640px) 34rem, 100vw"
                   className="h-full w-full object-contain p-3 transition-transform duration-500 group-hover:scale-[1.04]"
                 />
-                <span className="absolute bottom-3 right-3 rounded-full border border-white/15 bg-bg/80 px-3 py-1 font-mono text-[11px] text-fg opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
+                <span className="absolute bottom-3 right-3 rounded-full border border-white/15 bg-bg/80 px-3 py-1 font-mono text-[11px] text-fg opacity-75 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
                   view ↗
                 </span>
               </button>
