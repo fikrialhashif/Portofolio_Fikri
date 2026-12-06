@@ -101,3 +101,48 @@ export const KeyboardIcon = ({ className = "h-4 w-4" }: P) => (
     <path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M18 13h.01M10 13h4M7 16h10" />
   </svg>
 );
+export const ScanFaceIcon = ({ className = "h-4 w-4" }: P) => (
+  <svg {...base} className={className}>
+    <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2" />
+    <path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01" />
+  </svg>
+);
+export const MapPinIcon = ({ className = "h-4 w-4" }: P) => (
+  <svg {...base} className={className}>
+    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+    <circle cx="12" cy="10" r="3" />
+  </svg>
+);
+export const BellIcon = ({ className = "h-4 w-4" }: P) => (
+  <svg {...base} className={className}>
+    <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+    <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+  </svg>
+);
+export const WifiOffIcon = ({ className = "h-4 w-4" }: P) => (
+  <svg {...base} className={className}>
+    <path d="M12 20h.01M8.5 16.43a5 5 0 0 1 7 0M5 12.86a10 10 0 0 1 5.17-2.69M19 12.86a10 10 0 0 0-2-1.43M2 8.82a15 15 0 0 1 4.18-2.65M22 8.82A15 15 0 0 0 10.66 5.1M2 2l20 20" />
+  </svg>
+);
+export const WifiIcon = ({ className = "h-4 w-4" }: P) => (
+  <svg {...base} className={className}>
+    <path d="M12 20h.01M8.5 16.43a5 5 0 0 1 7 0M5 12.86a10 10 0 0 1 14 0M2 8.82a15 15 0 0 1 20 0" />
+  </svg>
+);
+export const CalendarIcon = ({ className = "h-4 w-4" }: P) => (
+  <svg {...base} className={className}>
+    <rect x="3" y="4" width="18" height="18" rx="2" />
+    <path d="M16 2v4M8 2v4M3 10h18" />
+  </svg>
+);
+export const CheckIcon = ({ className = "h-4 w-4" }: P) => (
+  <svg {...base} className={className}>
+    <path d="M20 6 9 17l-5-5" />
+  </svg>
+);
+export const ClockIcon = ({ className = "h-4 w-4" }: P) => (
+  <svg {...base} className={className}>
+    <circle cx="12" cy="12" r="10" />
+    <path d="M12 6v6l4 2" />
+  </svg>
+);

@@ -6,11 +6,20 @@ import { prefersReducedMotion } from "@/lib/canUse3D";
 import { getGsap } from "@/lib/gsap";
 import { afterIntro, isPreloading } from "@/lib/intro";
 
+let active: Lenis | null = null;
+
+/** Gulir ke posisi y (px): halus lewat Lenis bila aktif, selain itu scroll biasa. */
+export function smoothScrollTo(y: number) {
+  if (active) active.scrollTo(y);
+  else window.scrollTo({ top: y });
+}
+
 /** Scroll halus (Lenis). Mati di reduced motion. Tautan anchor tetap memindahkan fokus. */
 export function SmoothScroll() {
   useEffect(() => {
     if (prefersReducedMotion()) return;
     const lenis = new Lenis({ autoRaf: true, lerp: 0.1 });
+    active = lenis;
     // ScrollTrigger membaca posisi scroll Lenis setiap frame (pin dan scrub tetap mulus).
     const { ScrollTrigger } = getGsap();
     lenis.on("scroll", ScrollTrigger.update);
@@ -42,6 +51,7 @@ export function SmoothScroll() {
       document.removeEventListener("click", onClick);
       cancelIntro();
       lenis.destroy();
+      if (active === lenis) active = null;
     };
   }, []);
   return null;
