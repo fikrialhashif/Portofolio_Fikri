@@ -108,12 +108,20 @@ async function head(page, url) {
     const shown = await p.$eval(".preloader", (el) => getComputedStyle(el).display !== "none").catch(() => false);
     if (!shown) fail("layar pembuka tidak tampil pada kunjungan pertama");
     const t0 = Date.now();
+    // Setelah 100% layar menunggu klik pengunjung (klik itu juga mengizinkan efek suara).
     await p
-      .waitForFunction(() => !document.documentElement.classList.contains("preloading"), null, { timeout: 12000 })
-      .catch(() => fail("layar pembuka tidak selesai dalam 7 detik"));
+      .waitForSelector("[data-pre-hint]", { timeout: 10000 })
+      .catch(() => fail("petunjuk \"klik untuk masuk\" tidak muncul dalam 10 detik"));
+    await p.waitForTimeout(800);
+    if (!(await p.evaluate(() => document.documentElement.classList.contains("preloading"))))
+      fail("layar pembuka masuk sendiri tanpa menunggu klik");
+    await p.mouse.click(400, 400);
+    await p
+      .waitForFunction(() => !document.documentElement.classList.contains("preloading"), null, { timeout: 4000 })
+      .catch(() => fail("layar pembuka tidak terbuka setelah diklik"));
     await p.waitForTimeout(1200);
     if (await p.$(".preloader")) fail("layar pembuka masih ada setelah selesai");
-    ok(`tampil lalu hilang (${((Date.now() - t0) / 1000).toFixed(1)} detik)`);
+    ok(`tampil, menunggu klik, lalu hilang (${((Date.now() - t0) / 1000).toFixed(1)} detik)`);
     await p.reload({ waitUntil: "domcontentloaded" });
     const again = await p.evaluate(() => document.documentElement.classList.contains("preloading"));
     if (again) fail("layar pembuka muncul lagi di sesi yang sama");

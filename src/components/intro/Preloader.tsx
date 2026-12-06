@@ -14,8 +14,6 @@ import { WarpField, type WarpSpeed } from "./WarpField";
 const MIN_MS = 1300;
 const MIN_MS_REDUCED = 300;
 const MAX_MS = 5000;
-/** Jeda setelah 100% sebelum masuk otomatis. Klik di mana saja atau Enter langsung masuk. */
-const AUTO_ENTER_MS = 1000;
 
 type Task = { label: string; promise: Promise<unknown> };
 
@@ -45,8 +43,10 @@ type LogLine = { label: string; ok: boolean };
 /**
  * Layar pembuka sebelum portofolio tampil, hanya pada kunjungan pertama di sesi ini (lihat PRELOAD_SCRIPT).
  * Isi: langit bintang 3D yang mengikuti kursor, nama yang "ter-decode" dan menjauh dari kursor,
- * log proses yang sungguh dimuat, dan penghitung odometer. Sedetik setelah 100% halaman terbuka sendiri
- * (klik di mana saja atau Enter untuk langsung masuk), dengan efek suara warp bila suara boleh diputar.
+ * log proses yang sungguh dimuat, dan penghitung odometer. Setelah 100% layar menunggu pengunjung
+ * mengklik/mengetuk di mana saja (atau Enter/Spasi). Klik itu sekaligus izin browser untuk suara,
+ * jadi efek suara warp pasti bisa diputar (kecuali suara situs dimatikan).
+ * Pengunjung dengan pengurangan animasi langsung masuk tanpa menunggu.
  * Keluar: bintang melesat (warp) dan lingkaran membesar dari titik klik membuka halaman.
  * Tanpa JavaScript kelas `preloading` tidak pernah dipasang, jadi layar ini tidak tampil.
  */
@@ -165,7 +165,6 @@ export function Preloader() {
           return;
         }
         setReady(true);
-        timers.push(setTimeout(() => exit(), AUTO_ENTER_MS));
         return;
       }
       raf = requestAnimationFrame(tick);
@@ -174,18 +173,22 @@ export function Preloader() {
 
     // Setelah siap, klik/ketuk di mana saja atau Enter langsung masuk (lingkaran terbuka dari titik klik).
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Enter" && shown >= 100) exit();
+      if ((e.key === "Enter" || e.key === " ") && shown >= 100) {
+        e.preventDefault();
+        exit();
+      }
     };
-    const onDown = (e: PointerEvent) => {
+    // "click" (bukan pointerdown): di HP izin suara dari browser baru berlaku saat jari diangkat.
+    const onDown = (e: MouseEvent) => {
       if (shown >= 100) exit(e.clientX, e.clientY);
     };
     window.addEventListener("keydown", onKey);
-    window.addEventListener("pointerdown", onDown);
+    window.addEventListener("click", onDown);
     return () => {
       cancelAnimationFrame(raf);
       timers.forEach(clearTimeout);
       window.removeEventListener("keydown", onKey);
-      window.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("click", onDown);
     };
   }, []);
 
@@ -294,7 +297,7 @@ export function Preloader() {
 
         <div className="px-5 md:px-10">
           <p className="sr-only" aria-live="polite">
-            {ready ? `Portofolio ${profile.name} siap.` : `Memuat portofolio ${profile.name}`}
+            {ready ? `Portofolio ${profile.name} siap. Tekan Enter untuk masuk.` : `Memuat portofolio ${profile.name}`}
           </p>
           <p
             aria-hidden
@@ -342,6 +345,20 @@ export function Preloader() {
             </ul>
 
             <div className="flex items-end justify-between gap-6 md:justify-end">
+              {ready && (
+                <p
+                  aria-hidden
+                  data-pre-hint
+                  className="pre-hint flex items-center gap-3 rounded-full border border-accent/40 bg-accent-strong/15 px-4 py-2 font-mono text-xs text-fg backdrop-blur md:text-sm"
+                >
+                  <span className="relative flex h-2.5 w-2.5">
+                    <span className="absolute inset-0 animate-ping rounded-full bg-accent" />
+                    <span className="relative h-2.5 w-2.5 rounded-full bg-accent-soft" />
+                  </span>
+                  <span className="hint-hover">klik di mana saja untuk masuk · Enter</span>
+                  <span className="hint-touch">ketuk layar untuk masuk</span>
+                </p>
+              )}
               <div aria-hidden className="ml-auto flex items-end">
                 <span className="flex font-display text-[clamp(3.5rem,12vw,9rem)] font-bold leading-none tabular-nums">
                   {[0, 1, 2].map((col) => (
