@@ -8,7 +8,7 @@ const project = projects.find((p) => p.featured)!;
 
 describe("FeaturedShowcase", () => {
   it("maps every feature of the featured project to its own phone screen", () => {
-    expect(project.features!.map(screenFor)).toEqual(["face", "gps", "notif", "offline", "leave"]);
+    expect(project.highlights!.map(screenFor)).toEqual(["face", "gps", "notif", "offline", "leave"]);
   });
 
   it("shows the screen of the feature the visitor picks", () => {

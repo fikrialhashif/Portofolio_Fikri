@@ -26,11 +26,11 @@ describe("project detail page", () => {
     }
     // Peran dan stack ada di kartu ringkasan, bukan sebagai bagian terpisah.
     expect(screen.getByText("my role")).toBeInTheDocument();
-    expect(screen.getByText("Mobile developer: mengembangkan aplikasi Flutter")).toBeInTheDocument();
+    expect(screen.getByText("Fullstack: seluruh aplikasi Flutter, backend Laravel, dan tampilan web admin")).toBeInTheDocument();
     expect(screen.getByRole("list", { name: "Tech stack" })).toHaveTextContent("OpenCV");
     expect(screen.getByText("ilustrasi")).toBeInTheDocument();
     expect(document.body.textContent).toContain(
-      "Saya mempelajari Flutter dari nol selama magang, memakai AI sebagai alat bantu belajar",
+      "Waktu absen tidak diambil dari jam HP. Aplikasi menyimpan patokan waktu dari server",
     );
     expect(screen.getByText("In Testing")).toBeInTheDocument();
   });

@@ -22,7 +22,7 @@ const AUTO_MS = 4200; // ganti layar otomatis (tanpa pin)
  * - Reduced motion / tanpa JS: tanpa pin dan tanpa ganti otomatis; fitur tetap bisa diklik.
  */
 export function FeaturedShowcase({ project }: { project: Project }) {
-  const features = project.features ?? [];
+  const features = project.highlights ?? project.features ?? [];
   const n = features.length;
   const [active, setActive] = useState(0);
   const [auto, setAuto] = useState(false);

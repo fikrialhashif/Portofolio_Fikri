@@ -11,21 +11,43 @@ export const projects: Project[] = [
     title: "Sistem Absensi Karyawan Mobile",
     summary:
       "Aplikasi absensi karyawan berbasis mobile dengan pengenalan wajah, validasi lokasi GPS, dan dukungan absen offline.",
-    role: "Mobile developer: mengembangkan aplikasi Flutter",
-    stack: ["Flutter", "Laravel", "OpenCV", "Push Notification"],
+    role: "Fullstack: seluruh aplikasi Flutter, backend Laravel, dan tampilan web admin",
+    stack: ["Flutter", "Laravel", "Python", "OpenCV", "Push Notification"],
     featured: true,
     status: "In Testing",
-    features: [
+    problem:
+      "Sebelumnya absensi memakai mesin fingerprint yang hanya bisa dipakai di kantor. Aplikasi ini memindahkannya ke HP karyawan, dengan pengenalan wajah dan validasi lokasi, sehingga absen tetap bisa dilakukan saat dinas atau di area tanpa sinyal.",
+    flow: [
+      "Karyawan login dan mendaftarkan wajah sekali; akun terikat ke satu HP utama.",
+      "Saat absen masuk atau pulang, aplikasi memeriksa GPS (lokasi palsu diblokir), memastikan wajah asli dan bukan foto, lalu mencocokkan wajah.",
+      "Jika tidak ada sinyal, absen disimpan di HP dan dikirim otomatis begitu jaringan kembali.",
+      "Server memeriksa ulang wajah dan lokasi, lalu menentukan status: tepat waktu, terlambat, atau pulang awal.",
+      "Cuti, sakit, izin, dan dinas diajukan dari aplikasi dan disetujui manager departemennya.",
+    ],
+    highlights: [
       "Absen dengan pengenalan wajah (OpenCV)",
       "Validasi lokasi GPS",
       "Notifikasi realtime lewat push notification",
       "Absen offline",
       "Pengajuan cuti",
     ],
+    features: [
+      "Absen dengan pencocokan wajah di HP plus verifikasi ulang di server",
+      "Validasi lokasi dengan tiga mode (titik + radius, area poligon, atau tanpa lokasi) dan blokir lokasi palsu",
+      "Absen offline dengan sinkron otomatis tanpa data ganda",
+      "Pengajuan cuti, sakit, izin, dan dinas dengan cek sisa cuti dan lampiran foto",
+      "Persetujuan oleh manager langsung dari HP",
+      "Koreksi absen saat lupa masuk atau pulang",
+      "Satu akun untuk satu HP utama; absen dari HP cadangan butuh persetujuan manager",
+      "Push notification untuk pengingat absen, hasil persetujuan, dan hasil sinkron",
+      "Beranda berisi jam kerja live, jarak ke lokasi, status libur atau cuti, dan grafik mingguan",
+      "Kunci aplikasi dengan sidik jari, dark mode, dan dukungan tablet",
+      "Web admin untuk karyawan, lokasi, jadwal, tanggal merah, laporan, dan audit log",
+    ],
     challenge:
-      "Ini proyek Flutter pertama saya, jadi saya harus mempelajari framework-nya sambil membangun aplikasi nyata untuk perusahaan.",
+      "Absen offline harus tetap jujur soal waktunya, padahal jam HP bisa diubah sendiri oleh pengguna.",
     solution:
-      "Saya mempelajari Flutter dari nol selama magang, memakai AI sebagai alat bantu belajar dan mempercepat pengembangan, lalu memahami dan menguji setiap bagian sebelum diintegrasikan dengan backend Laravel.",
+      "Waktu absen tidak diambil dari jam HP. Aplikasi menyimpan patokan waktu dari server saat online, lalu menghitung waktu absen dari selisih waktu sejak HP menyala; waktu finalnya dihitung server. Jika HP sempat restart, absen ditandai \"perlu review\" dengan bahasa netral. Setiap absen punya ID unik, jadi pengiriman ulang tidak membuat data ganda.",
     result: "Aplikasi sedang dalam tahap uji coba dan belum dipakai aktif oleh karyawan.",
   },
   {

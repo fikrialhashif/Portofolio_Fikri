@@ -37,6 +37,11 @@ export function featureIcon(feature: string): Icon {
   if (/sesi aktif/.test(f)) return UsersIcon;
   if (/urutan menu/.test(f)) return DashboardIcon;
   if (/go-live|checklist/.test(f)) return RocketIcon;
+  if (/^web admin/.test(f)) return DashboardIcon;
+  if (/^beranda/.test(f)) return DashboardIcon;
+  if (/hp utama/.test(f)) return ShieldIcon;
+  if (/sidik jari/.test(f)) return KeyIcon;
+  if (/^koreksi/.test(f)) return RefreshIcon;
   if (/2fa|autentikasi|login/.test(f)) return KeyIcon;
   if (/backup/.test(f)) return DatabaseIcon;
   if (/enkripsi|encrypt/.test(f)) return LockIcon;

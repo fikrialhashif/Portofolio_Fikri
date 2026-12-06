@@ -14,7 +14,7 @@ describe("projects data", () => {
   });
   it("keeps the featured solution sentence exactly as approved", () => {
     expect(getProject("absensi-karyawan-mobile")!.solution).toBe(
-      "Saya mempelajari Flutter dari nol selama magang, memakai AI sebagai alat bantu belajar dan mempercepat pengembangan, lalu memahami dan menguji setiap bagian sebelum diintegrasikan dengan backend Laravel.",
+      "Waktu absen tidak diambil dari jam HP. Aplikasi menyimpan patokan waktu dari server saat online, lalu menghitung waktu absen dari selisih waktu sejak HP menyala; waktu finalnya dihitung server. Jika HP sempat restart, absen ditandai \"perlu review\" dengan bahasa netral. Setiap absen punya ID unik, jadi pengiriman ulang tidak membuat data ganda.",
     );
   });
   it("wraps from the last project to the first", () => {

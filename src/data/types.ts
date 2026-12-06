@@ -15,6 +15,8 @@ export type Project = {
   problem?: string;
   /** Alur pakai dari sudut pandang pengguna, 3–5 langkah singkat. */
   flow?: string[];
+  /** Fitur sorotan untuk showcase beranda (satu layar HP per fitur); default: features. */
+  highlights?: string[];
   features?: string[];
   challenge?: string;
   solution?: string;
