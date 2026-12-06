@@ -5,6 +5,13 @@ import { getAdjacentProject, getPrevProject } from "@/data/projects";
 
 const params = (slug: string) => Promise.resolve({ slug });
 
+// Semua proyek asli sudah terisi; "contoh-tipis" dipakai untuk menguji bagian yang kosong.
+vi.mock("@/data/projects", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/data/projects")>();
+  const thin = { slug: "contoh-tipis", title: "Contoh Tipis", summary: "Contoh.", role: "Backend", stack: ["Laravel"] };
+  return { ...actual, getProject: (s: string) => (s === thin.slug ? thin : actual.getProject(s)) };
+});
+
 async function renderProject(slug: string) {
   render(await ProjectPage({ params: params(slug) }));
 }
@@ -30,16 +37,16 @@ describe("project detail page", () => {
 
   it("hides empty sections and never says PLACEHOLDER in production", async () => {
     vi.stubEnv("NODE_ENV", "production");
-    await renderProject("website-template");
+    await renderProject("contoh-tipis");
     expect(document.body.textContent).not.toMatch(/PLACEHOLDER/);
     expect(screen.queryByRole("heading", { name: /Challenges & Solutions/ })).toBeNull();
     expect(screen.queryByRole("heading", { name: /How It Works/ })).toBeNull();
-    expect(screen.getByText("Solo, fullstack")).toBeInTheDocument();
+    expect(screen.getByText("Backend")).toBeInTheDocument();
   });
 
   it("shows a placeholder box for empty sections in development", async () => {
     vi.stubEnv("NODE_ENV", "development");
-    await renderProject("website-template");
+    await renderProject("contoh-tipis");
     expect(screen.getByText("[PLACEHOLDER: isi challenges & solutions]")).toBeInTheDocument();
     expect(screen.getByText("[PLACEHOLDER: isi how it works]")).toBeInTheDocument();
   });

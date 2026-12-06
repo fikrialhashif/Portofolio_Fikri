@@ -201,11 +201,38 @@ export const projects: Project[] = [
     slug: "website-template",
     art: "template",
     title: "Website Template for Future Project",
-    summary: "Fondasi siap pakai untuk proyek-proyek web berikutnya.",
+    summary:
+      "Template web siap pakai untuk proyek-proyek perusahaan berikutnya: keamanan, pengaturan sistem, dan design system sudah tersedia sejak awal, sehingga proyek baru tinggal fokus pada fiturnya sendiri.",
     role: "Solo, fullstack",
-    stack: ["Laravel"],
-    features: ["Role-based access control (RBAC)", "Autentikasi dua faktor (2FA)", "Backup", "Enkripsi file upload"],
-    result: "Semua fitur yang direncanakan (RBAC, 2FA, backup, dan enkripsi upload) sudah selesai.",
+    stack: ["Laravel", "Tailwind", "Alpine.js"],
+    problem:
+      "Sebelumnya setiap proyek web baru membangun fitur dasarnya dari nol: login, role, log aktivitas, backup, dan pengaturan. Template ini menyediakan semua fondasi itu sekali, sesuai brief 20 poin dari perusahaan.",
+    flow: [
+      "Developer menyalin template, mengisi .env, lalu menjalankan migrasi dan seeder; role, menu, pengaturan, dan akun superadmin langsung tersedia.",
+      "Superadmin mengatur sistem dari panel: nama dan logo, tema, keamanan login, notifikasi email, dan urutan menu.",
+      "Fitur proyek baru dibangun di atas fondasi ini memakai komponen design system dan izin RBAC yang sudah ada.",
+      "Sebelum rilis, go-live checklist memeriksa kesiapan staging atau production dan menghasilkan PDF sign-off.",
+    ],
+    features: [
+      "Role-based access control (RBAC) dengan izin per role yang dikelompokkan per menu",
+      "Design system dan komponen reusable, tema warna, serta mode terang, gelap, atau ikuti sistem",
+      "Login aman: captcha yang bisa dimatikan, kunci akun setelah gagal login berulang, dan autentikasi dua faktor (2FA)",
+      "Enkripsi file upload, baik isi file maupun namanya di database",
+      "Backup database terenkripsi, manual atau terjadwal",
+      "Activity log: siapa, apa, kapan, IP, serta data sebelum dan sesudah perubahan",
+      "Editor .env dari dalam aplikasi dengan rollback otomatis",
+      "Mode maintenance; hanya superadmin yang tetap bisa masuk",
+      "Daftar sesi aktif dan riwayat login, plus email peringatan login dari perangkat baru",
+      "Notifikasi email yang bisa dimatikan untuk seluruh sistem atau per modul",
+      "Urutan menu drag-and-drop serta pengaturan logo dan nama sistem",
+      "Go-live checklist untuk staging dan production",
+    ],
+    challenge:
+      "Setiap file yang diunggah harus terenkripsi, baik isi file maupun data di database, dan kuncinya tidak boleh ikut ter-push ke staging atau production.",
+    solution:
+      "Saya mengenkripsi file per potongan dengan AES-256-GCM, ditambah HMAC untuk memeriksa keutuhan file, sehingga file yang diubah, diacak urutannya, atau dipotong langsung ditolak dan tidak pernah disajikan. Nama file di database ikut dienkripsi. Kunci dibuat sendiri oleh setiap environment dan disimpan di luar repo, lengkap dengan perintah rotasi kunci.",
+    result:
+      "Template baru selesai dibuat dengan semua 20 poin brief terpenuhi (termasuk RBAC, 2FA, backup, dan enkripsi upload) dan siap dipakai untuk proyek berikutnya.",
   },
 ];
 

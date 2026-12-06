@@ -12,7 +12,9 @@ import {
   KeyIcon,
   PrinterIcon,
   RefreshIcon,
+  RocketIcon,
   UsersIcon,
+  WrenchIcon,
   LayersIcon,
   LockIcon,
   MapPinIcon,
@@ -27,6 +29,14 @@ type Icon = (p: { className?: string }) => ReactNode;
 export function featureIcon(feature: string): Icon {
   const f = feature.toLowerCase();
   if (/rbac|role|hak akses/.test(f)) return ShieldIcon;
+  if (/design system|\btema\b/.test(f)) return LayersIcon;
+  if (/login aman/.test(f)) return KeyIcon;
+  if (/editor \.env/.test(f)) return RefreshIcon;
+  if (/maintenance/.test(f)) return WrenchIcon;
+  if (/activity log/.test(f)) return ClockIcon;
+  if (/sesi aktif/.test(f)) return UsersIcon;
+  if (/urutan menu/.test(f)) return DashboardIcon;
+  if (/go-live|checklist/.test(f)) return RocketIcon;
   if (/2fa|autentikasi|login/.test(f)) return KeyIcon;
   if (/backup/.test(f)) return DatabaseIcon;
   if (/enkripsi|encrypt/.test(f)) return LockIcon;

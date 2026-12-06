@@ -2,7 +2,10 @@ import { describe, expect, it } from "vitest";
 import { getProject } from "@/data/projects";
 import { getProjectSections, missingFields, visibleSections } from "../content";
 
-const thin = () => getProject("website-template")!;
+import type { Project } from "@/data/types";
+
+/** Proyek contoh yang baru berisi data wajib (semua proyek asli sudah terisi). */
+const thin = (): Project => ({ slug: "contoh-tipis", title: "Contoh", summary: "Contoh.", role: "Backend", stack: ["Laravel"] });
 
 describe("visibleSections", () => {
   it("drops empty sections in production", () => {
@@ -20,7 +23,7 @@ describe("visibleSections", () => {
 
 describe("missingFields", () => {
   it("lists the story fields Fikri has not written yet", () => {
-    expect(missingFields(thin())).toEqual(expect.arrayContaining(["problem", "challenge", "flow"]));
+    expect(missingFields(thin())).toEqual(expect.arrayContaining(["problem", "flow", "features", "challenge", "result"]));
   });
   it("does not report the featured project's challenge as missing", () => {
     expect(missingFields(getProject("absensi-karyawan-mobile")!)).not.toContain("challenge");
