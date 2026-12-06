@@ -105,9 +105,7 @@ html.preloading .preloader,
 .pre-dots {
   animation: caret-blink 0.9s steps(2) infinite;
 }
-.pre-enter {
-  animation: fade-up 500ms cubic-bezier(0.2, 0.75, 0.2, 1) both;
-}
+
 html.preloading {
   overflow: hidden;
 }

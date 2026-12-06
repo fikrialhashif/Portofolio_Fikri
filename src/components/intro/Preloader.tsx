@@ -7,14 +7,15 @@ import { prefersReducedMotion } from "@/lib/canUse3D";
 import { getGsap } from "@/lib/gsap";
 import { approach, finishIntro, isPreloading, loadProgress } from "@/lib/intro";
 import { GLYPHS } from "@/lib/motionMath";
+import { playWarp } from "@/lib/sound";
 import { odometerDigits } from "@/lib/warp";
 import { WarpField, type WarpSpeed } from "./WarpField";
 
 const MIN_MS = 1300;
 const MIN_MS_REDUCED = 300;
 const MAX_MS = 5000;
-/** Detik sebelum masuk otomatis bila tombol "Masuk" tidak ditekan. */
-const AUTO_ENTER_S = 3;
+/** Jeda setelah 100% sebelum masuk otomatis. Klik di mana saja atau Enter langsung masuk. */
+const AUTO_ENTER_MS = 1000;
 
 type Task = { label: string; promise: Promise<unknown> };
 
@@ -44,7 +45,8 @@ type LogLine = { label: string; ok: boolean };
 /**
  * Layar pembuka sebelum portofolio tampil, hanya pada kunjungan pertama di sesi ini (lihat PRELOAD_SCRIPT).
  * Isi: langit bintang 3D yang mengikuti kursor, nama yang "ter-decode" dan menjauh dari kursor,
- * log proses yang sungguh dimuat, penghitung odometer, lalu tombol "Masuk" (atau otomatis setelah 3 detik).
+ * log proses yang sungguh dimuat, dan penghitung odometer. Sedetik setelah 100% halaman terbuka sendiri
+ * (klik di mana saja atau Enter untuk langsung masuk), dengan efek suara warp bila suara boleh diputar.
  * Keluar: bintang melesat (warp) dan lingkaran membesar dari titik klik membuka halaman.
  * Tanpa JavaScript kelas `preloading` tidak pernah dipasang, jadi layar ini tidak tampil.
  */
@@ -52,7 +54,6 @@ export function Preloader() {
   const [gone, setGone] = useState(false);
   const [log, setLog] = useState<LogLine[]>([]);
   const [ready, setReady] = useState(false);
-  const [countdown, setCountdown] = useState(AUTO_ENTER_S);
   const [reduced, setReduced] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
@@ -61,9 +62,7 @@ export function Preloader() {
   const hundreds = useRef<HTMLSpanElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   const head = useRef<HTMLSpanElement>(null);
-  const enterBtn = useRef<HTMLButtonElement>(null);
   const speed = useRef<WarpSpeed>({ v: 1 });
-  const exitRef = useRef<(x?: number, y?: number) => void>(() => {});
 
   // Muat, hitung progres, dan siapkan cara keluar.
   useEffect(() => {
@@ -108,6 +107,7 @@ export function Preloader() {
         return;
       }
       el.classList.add("pre-exiting");
+      playWarp();
       const { gsap } = getGsap();
       const cover = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)) + 40;
       gsap.set(el, { "--wx": `${x}px`, "--wy": `${y}px` });
@@ -125,7 +125,6 @@ export function Preloader() {
         // Animasi Beranda mulai saat lingkaran baru setengah terbuka, supaya terasa menyambung.
         .call(finishIntro, [], 0.8);
     };
-    exitRef.current = exit;
 
     // Baris log muncul satu per satu; "ok" hanya setelah prosesnya benar-benar selesai.
     let revealed = 0;
@@ -166,34 +165,29 @@ export function Preloader() {
           return;
         }
         setReady(true);
-        let left = AUTO_ENTER_S;
-        const count = () => {
-          left -= 1;
-          setCountdown(left);
-          if (left <= 0) exit();
-          else timers.push(setTimeout(count, 1000));
-        };
-        timers.push(setTimeout(count, 1000));
+        timers.push(setTimeout(() => exit(), AUTO_ENTER_MS));
         return;
       }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
 
+    // Setelah siap, klik/ketuk di mana saja atau Enter langsung masuk (lingkaran terbuka dari titik klik).
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Enter" && shown >= 100) exit();
     };
+    const onDown = (e: PointerEvent) => {
+      if (shown >= 100) exit(e.clientX, e.clientY);
+    };
     window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onDown);
     return () => {
       cancelAnimationFrame(raf);
       timers.forEach(clearTimeout);
       window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onDown);
     };
   }, []);
-
-  useEffect(() => {
-    if (ready) enterBtn.current?.focus({ preventScroll: true });
-  }, [ready]);
 
   // Nama "ter-decode" huruf demi huruf, lalu huruf menjauh saat didekati kursor (efek magnet).
   useEffect(() => {
@@ -300,7 +294,7 @@ export function Preloader() {
 
         <div className="px-5 md:px-10">
           <p className="sr-only" aria-live="polite">
-            {ready ? `Portofolio ${profile.name} siap. Tekan tombol Masuk.` : `Memuat portofolio ${profile.name}`}
+            {ready ? `Portofolio ${profile.name} siap.` : `Memuat portofolio ${profile.name}`}
           </p>
           <p
             aria-hidden
@@ -348,31 +342,6 @@ export function Preloader() {
             </ul>
 
             <div className="flex items-end justify-between gap-6 md:justify-end">
-              {ready && (
-                <div className="pre-enter flex flex-col items-start gap-2 md:items-end">
-                  <button
-                    ref={enterBtn}
-                    type="button"
-                    onClick={(e) => (e.detail > 0 ? exitRef.current(e.clientX, e.clientY) : exitRef.current())}
-                    className="group inline-flex min-h-12 items-center gap-3 rounded-full border border-accent/60 bg-accent-strong/20 px-6 font-display text-lg font-bold text-white shadow-[0_0_30px_rgba(59,130,246,0.45)] backdrop-blur transition-colors hover:bg-accent-strong/40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-                  >
-                    Masuk
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.2"
-                      aria-hidden
-                      className="h-5 w-5 transition-transform group-hover:translate-x-1"
-                    >
-                      <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
-                  </button>
-                  <span className="font-mono text-[11px] text-muted">
-                    klik atau tekan Enter · otomatis dalam {countdown}
-                  </span>
-                </div>
-              )}
               <div aria-hidden className="ml-auto flex items-end">
                 <span className="flex font-display text-[clamp(3.5rem,12vw,9rem)] font-bold leading-none tabular-nums">
                   {[0, 1, 2].map((col) => (

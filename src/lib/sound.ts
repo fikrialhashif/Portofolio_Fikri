@@ -149,18 +149,120 @@ export function resetSoundForTests(initial = true) {
 let ctx: AudioContext | null = null;
 let lastClick = 0;
 
-/** Bunyi "tik" pendek dan lembut. Tidak berbunyi bila suara dimatikan atau browser tak mendukung. */
-export function playClick() {
-  if (!isSoundOn() || typeof window === "undefined") return;
+/** AudioContext bersama. Null bila browser tak mendukung atau suara belum boleh diputar. */
+function audio(): AudioContext | null {
+  if (typeof window === "undefined") return null;
   const C =
     window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-  if (!C) return;
-  const t = performance.now();
-  if (t - lastClick < 40) return;
-  lastClick = t;
+  if (!C) return null;
   try {
     ctx ??= new C();
     if (ctx.state === "suspended") void ctx.resume();
+    return ctx;
+  } catch {
+    return null;
+  }
+}
+
+/** Browser baru mengizinkan suara setelah pengunjung berinteraksi (klik, ketuk, atau tombol keyboard). */
+export function audioAllowed() {
+  if (typeof navigator === "undefined") return false;
+  const ua = (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation;
+  return ua ? ua.hasBeenActive : true;
+}
+
+/**
+ * Efek suara transisi masuk dari layar pembuka (~1,6 detik), mengikuti animasinya:
+ * desis yang naik saat bintang melesat, lalu dentuman lembut dan denting saat lingkaran membuka halaman.
+ * Disintesis dengan Web Audio (tanpa berkas). Diam bila suara dimatikan atau browser belum mengizinkan.
+ */
+export function playWarp() {
+  if (!isSoundOn() || !audioAllowed()) return;
+  const c = audio();
+  if (!c) return;
+  try {
+    const now = c.currentTime + 0.02;
+    const out = c.createGain();
+    out.gain.value = 0.9;
+    out.connect(c.destination);
+
+    // 1. Desis angin yang makin tinggi (noise lewat filter band-pass yang menyapu ke atas).
+    const len = Math.floor(c.sampleRate * 1.6);
+    const buf = c.createBuffer(1, len, c.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    const noise = c.createBufferSource();
+    noise.buffer = buf;
+    const band = c.createBiquadFilter();
+    band.type = "bandpass";
+    band.Q.value = 1.2;
+    band.frequency.setValueAtTime(260, now);
+    band.frequency.exponentialRampToValueAtTime(4200, now + 0.9);
+    band.frequency.exponentialRampToValueAtTime(900, now + 1.5);
+    const ng = c.createGain();
+    ng.gain.setValueAtTime(0.0001, now);
+    ng.gain.exponentialRampToValueAtTime(0.22, now + 0.8);
+    ng.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
+    noise.connect(band).connect(ng).connect(out);
+    noise.start(now);
+    noise.stop(now + 1.6);
+
+    // 2. Nada naik pelan yang menemani percepatan bintang.
+    const rise = c.createOscillator();
+    rise.type = "sine";
+    rise.frequency.setValueAtTime(110, now);
+    rise.frequency.exponentialRampToValueAtTime(880, now + 0.9);
+    const rg = c.createGain();
+    rg.gain.setValueAtTime(0.0001, now);
+    rg.gain.exponentialRampToValueAtTime(0.05, now + 0.7);
+    rg.gain.exponentialRampToValueAtTime(0.0001, now + 1.0);
+    rise.connect(rg).connect(out);
+    rise.start(now);
+    rise.stop(now + 1.05);
+
+    // 3. Dentuman lembut saat lingkaran mulai membuka halaman.
+    const hit = now + 0.9;
+    const boom = c.createOscillator();
+    boom.type = "sine";
+    boom.frequency.setValueAtTime(120, hit);
+    boom.frequency.exponentialRampToValueAtTime(42, hit + 0.6);
+    const bg = c.createGain();
+    bg.gain.setValueAtTime(0.0001, hit);
+    bg.gain.exponentialRampToValueAtTime(0.32, hit + 0.02);
+    bg.gain.exponentialRampToValueAtTime(0.0001, hit + 0.8);
+    boom.connect(bg).connect(out);
+    boom.start(hit);
+    boom.stop(hit + 0.85);
+
+    // 4. Denting tinggi yang memudar, seperti cahaya cincin yang melebar.
+    [1318.5, 1975.5].forEach((f, i) => {
+      const o = c.createOscillator();
+      o.type = "triangle";
+      o.frequency.value = f;
+      const g = c.createGain();
+      const t = hit + 0.04 + i * 0.07;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.045, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.7);
+      o.connect(g).connect(out);
+      o.start(t);
+      o.stop(t + 0.75);
+    });
+  } catch {
+    /* audio gagal dibuat: transisi tetap berjalan tanpa suara */
+  }
+}
+
+/** Bunyi "tik" pendek dan lembut. Tidak berbunyi bila suara dimatikan atau browser tak mendukung. */
+export function playClick() {
+  if (!isSoundOn()) return;
+  const t = performance.now();
+  if (t - lastClick < 40) return;
+  lastClick = t;
+  const c = audio();
+  if (!c) return;
+  try {
+    ctx = c;
     const now = ctx.currentTime;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();

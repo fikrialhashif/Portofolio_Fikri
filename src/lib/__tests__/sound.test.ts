@@ -86,3 +86,73 @@ describe("saklar suara", () => {
     expect(p.toggle).not.toHaveBeenCalled();
   });
 });
+
+describe("efek suara warp", () => {
+  function fakeAudio() {
+    const made = { osc: 0, noise: 0 };
+    const param = () => ({
+      value: 0,
+      setValueAtTime() {},
+      exponentialRampToValueAtTime() {},
+      cancelScheduledValues() {},
+      setTargetAtTime() {},
+    });
+    const node = () => ({ connect: (n: unknown) => n, gain: param(), frequency: param(), Q: param(), type: "" });
+    class FakeCtx {
+      state = "running";
+      currentTime = 0;
+      sampleRate = 8000;
+      destination = {};
+      resume() {
+        return Promise.resolve();
+      }
+      createGain() {
+        return node();
+      }
+      createBiquadFilter() {
+        return node();
+      }
+      createOscillator() {
+        made.osc++;
+        return { ...node(), start() {}, stop() {} };
+      }
+      createBuffer(_c: number, len: number) {
+        return { getChannelData: () => new Float32Array(len) };
+      }
+      createBufferSource() {
+        made.noise++;
+        return { ...node(), buffer: null, start() {}, stop() {} };
+      }
+    }
+    vi.stubGlobal("AudioContext", FakeCtx);
+    return made;
+  }
+  const activation = (active: boolean) =>
+    Object.defineProperty(navigator, "userActivation", { value: { hasBeenActive: active }, configurable: true });
+
+  it("tidak berbunyi sebelum pengunjung berinteraksi atau saat suara dimatikan", async () => {
+    vi.resetModules();
+    const made = fakeAudio();
+    const s = await import("../sound");
+    s.resetSoundForTests(true);
+    activation(false);
+    s.playWarp();
+    expect(made.osc + made.noise).toBe(0);
+    activation(true);
+    s.setSoundOn(false);
+    s.playWarp();
+    expect(made.osc + made.noise).toBe(0);
+  });
+
+  it("berbunyi (desis, nada naik, dentuman, denting) saat suara menyala dan sudah diizinkan", async () => {
+    vi.resetModules();
+    const made = fakeAudio();
+    const s = await import("../sound");
+    s.resetSoundForTests(true);
+    activation(true);
+    s.playWarp();
+    expect(made.noise).toBe(1);
+    expect(made.osc).toBe(4);
+    vi.unstubAllGlobals();
+  });
+});
