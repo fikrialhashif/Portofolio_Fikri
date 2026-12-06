@@ -191,6 +191,10 @@ export const projects: Project[] = [
       "Dashboard per peran",
       "Audit trail yang mencatat nilai lama dan nilai baru",
     ],
+    challenge:
+      "Hak akses tiap menu (lihat, tambah, ubah, hapus) harus bisa diatur per peran, tetapi kadang satu karyawan perlu pengecualian dari aturan perannya.",
+    solution:
+      "Saya membuat izin dua lapis: izin dasar per peran, lalu override per karyawan yang menimpa izin perannya. Izin tambah, ubah, dan hapus otomatis nonaktif bila izin lihat tidak ada. Hasil gabungannya disimpan di cache dan diperbarui saat izin diubah. Di frontend, menu dan tombol hanya tampil sesuai izin itu, sementara backend tetap memeriksanya lewat middleware.",
     result: "Sistem masih dalam tahap uji coba dan belum dipakai aktif.",
   },
   {
