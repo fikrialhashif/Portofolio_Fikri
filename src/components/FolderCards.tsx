@@ -3,11 +3,21 @@
 import { Link } from "next-view-transitions";
 import { useEffect, useId, useRef, useState } from "react";
 import { MOTION_OK, canAnimate, getGsap } from "@/lib/gsap";
+import type { CampusArt as ArtKey } from "@/data/types";
+import { CampusArt } from "./campus/CampusArt";
 import { CountUp } from "./CountUp";
 import { requestTab } from "./Tabs";
 
 /** Satu "dokumen" di dalam folder. `href` = halaman tujuan; tanpa href, tab portofolio yang dibuka. */
-export type FolderDoc = { title: string; meta: string; chips?: string[]; href?: string; image?: string };
+export type FolderDoc = {
+  title: string;
+  meta: string;
+  chips?: string[];
+  href?: string;
+  image?: string;
+  /** Ilustrasi Proyek Kampus (SVG buatan sendiri, bukan tangkapan layar). */
+  art?: ArtKey;
+};
 export type Folder = {
   key: string;
   label: string;
@@ -30,6 +40,28 @@ const FAN: [number, number, number][] = [
 ]
 const MAX_DOCS = 4;
 
+/** Ilustrasi proyek kampus di dalam folder; animasinya berhenti saat folder di luar layar. */
+function CampusDocArt({ art }: { art: ArtKey }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) => el.toggleAttribute("data-paused", !e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className="campus-art pointer-events-none relative h-full bg-[#0b1226]">
+      <div className="aspect-[5/3] w-full">
+        <CampusArt art={art} />
+      </div>
+      <span className="absolute right-2 top-2 rounded-full border border-white/15 bg-bg/70 px-2 py-0.5 font-mono text-[9px] text-muted backdrop-blur">
+        ilustrasi
+      </span>
+    </div>
+  );
+}
+
 function DocFace({ kind, doc }: { kind: Folder["kind"]; doc: FolderDoc }) {
   if (kind === "certificate" && doc.image)
     return (
@@ -38,6 +70,7 @@ function DocFace({ kind, doc }: { kind: Folder["kind"]; doc: FolderDoc }) {
         <img src={doc.image} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
       </div>
     );
+  if (kind === "campus" && doc.art) return <CampusDocArt art={doc.art} />;
   if (kind === "certificate")
     return (
       <div className="flex h-full flex-col items-center justify-start bg-[#eef1f7] px-4 pt-[9%] text-center text-[#0b1640]">

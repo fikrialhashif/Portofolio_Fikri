@@ -39,7 +39,7 @@ const folders: Folder[] = [
     count: profile.campusProjects.length,
     tab: "kampus",
     kind: "campus",
-    docs: profile.campusProjects.map((c) => ({ title: c.title, meta: String(c.year) })),
+    docs: profile.campusProjects.map((c) => ({ title: c.title, meta: String(c.year), art: c.art })),
   },
 ];
 
