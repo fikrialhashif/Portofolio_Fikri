@@ -8,7 +8,7 @@ export function requestTab(group: string, key: string) {
   window.dispatchEvent(new CustomEvent(TAB_SELECT_EVENT, { detail: { group, key } }));
 }
 
-export type TabItem = { key: string; label: string; count?: number; content: React.ReactNode };
+export type TabItem = { key: string; label: string; icon?: React.ReactNode; count?: number; content: React.ReactNode };
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
@@ -94,6 +94,11 @@ export function Tabs({ items, label, group }: { items: TabItem[]; label: string;
                 active === i ? "text-white" : "text-muted hover:text-fg"
               }`}
             >
+              {t.icon && (
+                <span aria-hidden className={active === i ? "text-white" : "text-accent-soft"}>
+                  {t.icon}
+                </span>
+              )}
               {t.label}
               {t.count !== undefined && (
                 <span

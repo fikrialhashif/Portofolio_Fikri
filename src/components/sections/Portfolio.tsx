@@ -1,10 +1,11 @@
 import { profile } from "@/data/profile";
 import type { Project } from "@/data/types";
-import { AwardIcon, UsersIcon } from "../icons";
+import { AwardIcon, BriefcaseIcon, KeyboardIcon, SchoolIcon, UsersIcon } from "../icons";
 import { ImageCardGallery } from "../ImageCardGallery";
 import { ProjectCards } from "../ProjectCards";
 import { SectionHeading } from "../SectionHeading";
 import { Tabs } from "../Tabs";
+import { TechKeyboard } from "../TechKeyboard";
 
 /** Katalog: proyek magang, proyek kampus, sertifikasi & organisasi, dan keahlian dalam satu bagian bertab. */
 export function Portfolio({ projects }: { projects: Project[] }) {
@@ -22,12 +23,14 @@ export function Portfolio({ projects }: { projects: Project[] }) {
           {
             key: "magang",
             label: "Internship Projects",
+            icon: <BriefcaseIcon />,
             count: projects.length,
             content: <ProjectCards projects={projects} />,
           },
           {
             key: "kampus",
             label: "Campus Projects",
+            icon: <SchoolIcon />,
             count: profile.campusProjects.length,
             content: (
               <ul data-testid="campus-projects" className="grid gap-3 md:grid-cols-2">
@@ -46,6 +49,7 @@ export function Portfolio({ projects }: { projects: Project[] }) {
           {
             key: "sertifikasi",
             label: "Certifications & Organizations",
+            icon: <AwardIcon />,
             count: profile.certifications.length + profile.organizations.length,
             content: (
               <div className="space-y-4">
@@ -76,26 +80,13 @@ export function Portfolio({ projects }: { projects: Project[] }) {
           },
           {
             key: "keahlian",
-            label: "Skills",
+            label: "Tech Stack",
+            icon: <KeyboardIcon />,
             count: profile.skills.reduce((n, g) => n + g.items.length, 0),
             content: (
-              <dl id="keahlian" className="grid gap-4 md:grid-cols-3">
-                {profile.skills.map((g) => (
-                  <div key={g.group} className="glass rounded-2xl border border-line p-6">
-                    <dt className="font-mono text-xs uppercase tracking-wide text-accent-soft">{g.group}</dt>
-                    <dd className="mt-4 flex flex-wrap gap-2">
-                      {g.items.map((s) => (
-                        <span
-                          key={s}
-                          className="rounded-lg border border-line bg-bg/40 px-3 py-1.5 text-sm transition-colors hover:border-accent hover:text-accent-soft"
-                        >
-                          {s}
-                        </span>
-                      ))}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+              <div id="keahlian">
+                <TechKeyboard groups={profile.skills} />
+              </div>
             ),
           },
         ]}

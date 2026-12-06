@@ -279,3 +279,73 @@ export function playClick() {
     /* audio gagal dibuat: abaikan, klik tetap berfungsi */
   }
 }
+
+let lastKey = 0;
+
+/**
+ * Bunyi switch keyboard mechanical, disintesis dengan Web Audio.
+ * "down": klik tajam + dentuman "thock" saat keycap ditekan; "up": tik lebih pelan saat dilepas.
+ * Nada diacak sedikit agar tiap tekanan terdengar alami. Diam bila suara dimatikan.
+ */
+export function playKey(phase: "down" | "up" = "down") {
+  if (!isSoundOn() || !audioAllowed()) return;
+  const t = performance.now();
+  if (phase === "down") {
+    if (t - lastKey < 25) return;
+    lastKey = t;
+  }
+  const c = audio();
+  if (!c) return;
+  try {
+    const now = c.currentTime;
+    const jitter = 0.9 + Math.random() * 0.2;
+    const down = phase === "down";
+    const out = c.createGain();
+    out.gain.value = down ? 0.8 : 0.45;
+    out.connect(c.destination);
+
+    // Klik: semburan noise sangat pendek lewat filter high-pass (kontak switch dan plastik keycap).
+    const len = Math.floor(c.sampleRate * 0.03);
+    const buf = c.createBuffer(1, len, c.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 4);
+    const noise = c.createBufferSource();
+    noise.buffer = buf;
+    const hp = c.createBiquadFilter();
+    hp.type = "bandpass";
+    hp.frequency.value = (down ? 3200 : 4200) * jitter;
+    hp.Q.value = 0.9;
+    const ng = c.createGain();
+    ng.gain.value = down ? 0.55 : 0.35;
+    noise.connect(hp).connect(ng).connect(out);
+    noise.start(now);
+
+    if (down) {
+      // Thock: nada rendah yang cepat turun (keycap menghantam plate) + resonansi rumah keyboard.
+      const body = c.createOscillator();
+      body.type = "triangle";
+      body.frequency.setValueAtTime(260 * jitter, now);
+      body.frequency.exponentialRampToValueAtTime(95 * jitter, now + 0.05);
+      const bg = c.createGain();
+      bg.gain.setValueAtTime(0.0001, now);
+      bg.gain.exponentialRampToValueAtTime(0.28, now + 0.004);
+      bg.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+      body.connect(bg).connect(out);
+      body.start(now);
+      body.stop(now + 0.1);
+
+      const ring = c.createOscillator();
+      ring.type = "sine";
+      ring.frequency.value = 1150 * jitter;
+      const rg = c.createGain();
+      rg.gain.setValueAtTime(0.0001, now);
+      rg.gain.exponentialRampToValueAtTime(0.035, now + 0.003);
+      rg.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+      ring.connect(rg).connect(out);
+      ring.start(now);
+      ring.stop(now + 0.06);
+    }
+  } catch {
+    /* audio gagal dibuat: keycap tetap beranimasi tanpa suara */
+  }
+}

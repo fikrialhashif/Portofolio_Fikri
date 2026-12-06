@@ -20,9 +20,11 @@ export function SoundToggle() {
   // Bunyi klik untuk setiap ketukan/klik di halaman (tombol utama saja).
   useEffect(() => {
     const onDown = (e: PointerEvent) => {
-      if (e.button === 0) playClick();
+      // Keycap di Tech Stack punya bunyi sendiri.
+      if (e.button === 0 && !(e.target as Element | null)?.closest?.("[data-keycap]")) playClick();
     };
     const onKey = (e: KeyboardEvent) => {
+      if ((e.target as Element | null)?.closest?.("[data-keycap]")) return;
       if ((e.key === "Enter" || e.key === " ") && !e.repeat) playClick();
     };
     document.addEventListener("pointerdown", onDown, { capture: true, passive: true });

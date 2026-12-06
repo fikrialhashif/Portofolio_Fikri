@@ -352,3 +352,121 @@ html.preloading body > :not(.preloader) * {
     100% 100%,
     14px 14px;
 }
+
+/* Keycap keyboard mechanical (Tech Stack). Sisi bawah keycap dibuat dari box-shadow; saat ditekan
+   keycap turun dan sisinya memendek. --brand = warna logo teknologi. */
+.keycap {
+  --brand: var(--color-accent-soft);
+  --lift: 7px;
+  position: relative;
+  display: inline-flex;
+  width: 5.25rem;
+  height: 5.25rem;
+  padding: 5px 6px 9px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #2a3247, #161c2b);
+  box-shadow:
+    0 var(--lift) 0 #070a12,
+    0 calc(var(--lift) + 6px) 14px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transform: translateY(0);
+  transition:
+    transform 70ms ease-out,
+    box-shadow 70ms ease-out;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  outline: none;
+  margin-bottom: 7px;
+}
+@media (min-width: 640px) {
+  .keycap {
+    width: 6rem;
+    height: 6rem;
+  }
+}
+.keycap-top {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, 0.09), transparent 60%),
+    linear-gradient(180deg, #303a52, #222a3d);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.35);
+}
+.keycap-logo {
+  color: var(--brand);
+  transition: filter 160ms ease, transform 160ms ease;
+}
+.keycap:hover .keycap-logo,
+.keycap:focus-visible .keycap-logo {
+  filter: drop-shadow(0 0 8px var(--brand));
+  transform: translateY(-1px);
+}
+.keycap:hover {
+  box-shadow:
+    0 var(--lift) 0 #070a12,
+    0 calc(var(--lift) + 6px) 18px color-mix(in srgb, var(--brand) 35%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.keycap:focus-visible {
+  box-shadow:
+    0 var(--lift) 0 #070a12,
+    0 0 0 2px var(--color-accent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.keycap[data-down] {
+  transform: translateY(5px);
+  box-shadow:
+    0 2px 0 #070a12,
+    0 4px 8px rgba(0, 0, 0, 0.5),
+    0 0 18px color-mix(in srgb, var(--brand) 45%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.keycap[data-down] .keycap-logo {
+  filter: drop-shadow(0 0 10px var(--brand));
+}
+/* Ponsel: keycap mengisi 3 kolom; keycap grup selebar baris dan pendek, seperti spasi. */
+@media (max-width: 639px) {
+  .keycap {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .keycap.keycap-mod {
+    grid-column: 1 / -1;
+    aspect-ratio: auto;
+    height: 2.75rem;
+  }
+}
+.keycap-mod {
+  width: 7rem;
+  cursor: default;
+  background: linear-gradient(180deg, #1e2a4a, #121a31);
+}
+.keycap-mod .keycap-top {
+  align-items: flex-start;
+  background: linear-gradient(180deg, #26345a, #1a2442);
+}
+@media (min-width: 640px) {
+  .keycap-mod {
+    width: 8.5rem;
+  }
+}
+@media (max-width: 639px) {
+  .keycap-mod {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .keycap,
+  .keycap-logo {
+    transition: none;
+  }
+}

@@ -88,3 +88,16 @@ export const MusicIcon = ({ className = "h-4 w-4" }: P) => (
     <circle cx="18" cy="16" r="3" />
   </svg>
 );
+export const BriefcaseIcon = ({ className = "h-4 w-4" }: P) => (
+  <svg {...base} className={className}>
+    <rect x="2" y="7" width="20" height="14" rx="2" />
+    <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+    <path d="M2 13h20" />
+  </svg>
+);
+export const KeyboardIcon = ({ className = "h-4 w-4" }: P) => (
+  <svg {...base} className={className}>
+    <rect x="2" y="5" width="20" height="14" rx="2" />
+    <path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M18 13h.01M10 13h4M7 16h10" />
+  </svg>
+);

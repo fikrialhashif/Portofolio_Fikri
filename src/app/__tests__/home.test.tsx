@@ -139,7 +139,7 @@ describe("portfolio tabs", () => {
       "Internship Projects7",
       "Campus Projects8",
       "Certifications & Organizations6",
-      "Skills11",
+      "Tech Stack11",
     ]);
     expect(tabs[0]).toHaveAttribute("aria-selected", "true");
     fireEvent.click(tabs[1]);

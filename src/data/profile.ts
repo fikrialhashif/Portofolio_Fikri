@@ -52,7 +52,7 @@ export const profile: Profile = {
   ],
   skills: [
     {
-      group: "Bahasa",
+      group: "Languages",
       items: ["PHP", "JavaScript", "Java", "Kotlin", "Python"],
     },
     { group: "Web", items: ["Laravel", "React", "Node.js", "Tailwind", "CSS"] },
