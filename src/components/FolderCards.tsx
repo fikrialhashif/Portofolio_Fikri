@@ -34,7 +34,7 @@ function DocFace({ kind, doc }: { kind: Folder["kind"]; doc: FolderDoc }) {
   if (kind === "certificate")
     return (
       <div className="flex h-full flex-col items-center justify-start bg-[#eef1f7] px-4 pt-[9%] text-center text-[#0b1640]">
-        <span className="font-display text-[10px] font-bold tracking-[0.35em]">SERTIFIKASI</span>
+        <span className="font-display text-[10px] font-bold tracking-[0.35em]">CERTIFICATION</span>
         <span className="mt-2 h-px w-16 bg-[#0b1640]/30" />
         <span className="mt-2 line-clamp-2 text-xs font-semibold leading-snug md:text-sm">{doc.title}</span>
         <span className="mt-1 font-mono text-[10px] text-[#0b1640]/60">{doc.meta}</span>
@@ -168,7 +168,7 @@ function FolderCard({ folder, index }: { folder: Folder; index: number }) {
       <button
         type="button"
         aria-expanded={open}
-        aria-label={`${folder.label}: ${folder.count}. ${open ? "Tutup" : "Buka"} folder`}
+        aria-label={`${folder.label}: ${folder.count}. ${open ? "Close" : "Open"} folder`}
         onClick={() => setOpen((o) => !o)}
         className="absolute inset-0 z-0 cursor-pointer rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-bg"
       />
@@ -245,7 +245,7 @@ function FolderCard({ folder, index }: { folder: Folder; index: number }) {
             e.preventDefault();
             goToTab();
           }}
-          aria-label={`Buka tab ${folder.label} di Portofolio`}
+          aria-label={`Open ${folder.label} in Portfolio`}
           className="pointer-events-auto grid h-12 w-14 place-items-center rounded-2xl border border-white/15 bg-white/[0.06] text-fg transition-colors hover:border-accent hover:bg-accent/15 hover:text-white"
         >
           <svg viewBox="0 0 40 16" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden className="w-7">

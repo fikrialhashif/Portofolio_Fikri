@@ -30,13 +30,14 @@ function loadTasks(): Task[] {
       ? Promise.resolve()
       : new Promise((r) => window.addEventListener("load", r, { once: true }));
   return [
-    { label: "memuat font", promise: fonts },
-    { label: "memuat foto", promise: images },
-    { label: "memuat halaman", promise: page },
+    { label: "loading fonts", promise: fonts },
+    { label: "loading photos", promise: images },
+    { label: "loading page", promise: page },
   ];
 }
 
-const DATA_LINE = `data: ${projects.length} proyek magang · ${profile.campusProjects.length} proyek kampus · ${profile.certifications.length} sertifikat`;
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+const DATA_LINE = `data: ${plural(projects.length, "internship project")} · ${plural(profile.campusProjects.length, "campus project")} · ${plural(profile.certifications.length, "certificate")}`;
 
 type LogLine = { label: string; ok: boolean };
 
@@ -292,7 +293,7 @@ export function Preloader() {
           </span>
           <span className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent shadow-[0_0_10px_#3b82f6]" />
-            {ready ? "// siap" : "// memuat portofolio"}
+            {ready ? "// ready" : "// loading portfolio"}
           </span>
         </div>
 

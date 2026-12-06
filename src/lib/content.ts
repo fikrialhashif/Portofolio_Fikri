@@ -15,16 +15,16 @@ function present(v: string | string[] | undefined): v is string | string[] {
 export function getProjectSections(p: Project): Section[] {
   const challenge = [p.challenge, p.solution].filter((x): x is string => present(x));
   return [
-    { key: "problem", label: "Masalah", value: p.problem },
-    { key: "role", label: "Peran saya", value: p.role },
-    { key: "features", label: "Fitur", value: p.features },
-    { key: "stack", label: "Stack", value: p.stack },
+    { key: "problem", label: "Problem", value: p.problem },
+    { key: "role", label: "My Role", value: p.role },
+    { key: "features", label: "Features", value: p.features },
+    { key: "stack", label: "Tech Stack", value: p.stack },
     {
       key: "challenge",
-      label: "Tantangan & solusi",
+      label: "Challenges & Solutions",
       value: p.challenge ? challenge : undefined,
     },
-    { key: "result", label: "Hasil", value: p.result },
+    { key: "result", label: "Results", value: p.result },
   ];
 }
 

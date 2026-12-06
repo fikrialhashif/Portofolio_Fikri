@@ -17,10 +17,10 @@ export function Contact({ cvAvailable }: { cvAvailable: boolean }) {
       <div className="grid gap-10 md:grid-cols-[1fr_1.1fr] md:gap-16">
         <div>
           <p className="font-mono text-sm text-accent-soft">
-            <Scramble text="// kontak" />
+            <Scramble text="// contact" />
           </p>
-          <h2 id="judul-kontak" className="mt-3 font-display text-4xl font-bold tracking-tight md:text-6xl">
-            <SplitReveal text="Mari terhubung." />
+          <h2 id="judul-kontak" lang="en" className="mt-3 font-display text-4xl font-bold tracking-tight md:text-6xl">
+            <SplitReveal text="Let's connect." />
           </h2>
           <p className="mt-4 max-w-md text-muted md:text-lg">
             Terbuka untuk kesempatan kerja sebagai software engineer. Cara tercepat menghubungi saya lewat email.
@@ -31,7 +31,7 @@ export function Contact({ cvAvailable }: { cvAvailable: boolean }) {
               download="CV-Fikri-Al-Hashif.pdf"
               className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-full bg-accent-strong px-5 text-sm font-semibold text-white shadow-[0_8px_30px_-8px_rgba(37,99,235,0.7)] transition-colors hover:bg-accent"
             >
-              <DownloadIcon /> Unduh CV
+              <DownloadIcon /> Download CV
             </a>
           )}
         </div>

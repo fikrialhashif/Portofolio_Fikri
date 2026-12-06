@@ -13,20 +13,20 @@ export function Portfolio({ projects }: { projects: Project[] }) {
       aria-labelledby="judul-portofolio"
       className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24"
     >
-      <SectionHeading label="// portofolio" title="Portofolio" id="judul-portofolio" />
+      <SectionHeading label="// portfolio" title="Portfolio" id="judul-portofolio" />
       <Tabs
         label="Isi portofolio"
         group="portofolio"
         items={[
           {
             key: "magang",
-            label: "Proyek Magang",
+            label: "Internship Projects",
             count: projects.length,
             content: <ProjectCards projects={projects} />,
           },
           {
             key: "kampus",
-            label: "Proyek Kampus",
+            label: "Campus Projects",
             count: profile.campusProjects.length,
             content: (
               <ul data-testid="campus-projects" className="grid gap-3 md:grid-cols-2">
@@ -44,7 +44,7 @@ export function Portfolio({ projects }: { projects: Project[] }) {
           },
           {
             key: "sertifikasi",
-            label: "Sertifikasi & Organisasi",
+            label: "Certifications & Organizations",
             count: profile.certifications.length + profile.organizations.length,
             content: (
               <ul className="grid gap-3 md:grid-cols-2">
@@ -54,7 +54,7 @@ export function Portfolio({ projects }: { projects: Project[] }) {
                       <AwardIcon />
                     </span>
                     <span>
-                      <span className="font-mono text-[11px] uppercase text-muted">Sertifikasi · {c.year}</span>
+                      <span className="font-mono text-[11px] uppercase text-muted">Certification · {c.year}</span>
                       <span className="block font-semibold">{c.title}</span>
                     </span>
                   </li>
@@ -65,7 +65,7 @@ export function Portfolio({ projects }: { projects: Project[] }) {
                       <UsersIcon />
                     </span>
                     <span>
-                      <span className="font-mono text-[11px] uppercase text-muted">Organisasi · {o.date}</span>
+                      <span className="font-mono text-[11px] uppercase text-muted">Organization · {o.date}</span>
                       <span className="block font-semibold">{o.name}</span>
                       <span className="block text-sm text-muted">{o.role}</span>
                     </span>
@@ -76,7 +76,7 @@ export function Portfolio({ projects }: { projects: Project[] }) {
           },
           {
             key: "keahlian",
-            label: "Keahlian",
+            label: "Skills",
             count: profile.skills.reduce((n, g) => n + g.items.length, 0),
             content: (
               <dl id="keahlian" className="grid gap-4 md:grid-cols-3">

@@ -13,7 +13,7 @@ export const projects: Project[] = [
     role: "Mobile developer: mengembangkan aplikasi Flutter",
     stack: ["Flutter", "Laravel", "OpenCV", "Push Notification"],
     featured: true,
-    status: "Uji coba",
+    status: "In Testing",
     features: [
       "Absen dengan pengenalan wajah (OpenCV)",
       "Validasi lokasi GPS",

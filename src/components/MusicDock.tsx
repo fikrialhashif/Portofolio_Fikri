@@ -43,8 +43,8 @@ export function MusicDock({ name }: { name: string }) {
     document.getElementById("musik")?.scrollIntoView?.({ behavior: "smooth" });
   };
 
-  const label = playing ? "Jeda musik" : "Putar musik";
-  const status = playing ? "Sedang diputar" : ready ? "Putar musik" : "Buka playlist";
+  const label = playing ? "Pause music" : "Play music";
+  const status = playing ? "Now playing" : ready ? "Play music" : "Open playlist";
   return (
     <div className="intro-late fixed bottom-4 left-4 z-40 md:bottom-6 md:left-6">
       <div

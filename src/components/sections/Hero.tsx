@@ -38,7 +38,7 @@ export function Hero({ cvAvailable }: { cvAvailable: boolean }) {
     >
       <div className="grid items-center gap-12 md:grid-cols-[1fr_auto] md:gap-16">
         <div className="min-w-0">
-          <p className="hero-fade font-mono text-sm text-accent-soft">{"// selamat datang di portofolio saya"}</p>
+          <p className="hero-fade font-mono text-sm text-accent-soft">{"// welcome to my portfolio"}</p>
           <HeroParallax>
             <h1
               id="judul-utama"
@@ -69,15 +69,15 @@ export function Hero({ cvAvailable }: { cvAvailable: boolean }) {
             </p>
           </div>
           <div className="hero-fade mt-10 flex flex-wrap gap-3" style={{ "--d": "800ms" } as React.CSSProperties}>
-            <ButtonLink href="#proyek">Lihat Proyek</ButtonLink>
+            <ButtonLink href="#proyek">View Projects</ButtonLink>
             {cvAvailable && (
               <ButtonLink href={CV_PUBLIC_PATH} variant="ghost" download="CV-Fikri-Al-Hashif.pdf">
-                Unduh CV <span aria-hidden>↓</span>
+                Download CV <span aria-hidden>↓</span>
               </ButtonLink>
             )}
           </div>
           <div className="hero-fade mt-8 flex items-center gap-3" style={{ "--d": "950ms" } as React.CSSProperties}>
-            <span className="font-mono text-[11px] font-semibold uppercase text-accent-soft">temukan saya</span>
+            <span className="font-mono text-[11px] font-semibold uppercase text-accent-soft">find me</span>
             <span aria-hidden className="h-px w-6 bg-line" />
             {[
               { href: profile.github, label: "GitHub", Icon: GithubIcon, external: true },

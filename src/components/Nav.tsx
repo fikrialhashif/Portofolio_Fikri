@@ -10,11 +10,11 @@ import { SoundToggle } from "./SoundToggle";
 
 /** `sections`: id bagian di halaman utama yang membuat tautan ini menyala. */
 const links = [
-  { href: "/#beranda", label: "Beranda", sections: ["beranda"], mobile: false },
-  { href: "/#tentang", label: "Tentang", sections: ["tentang"], mobile: true },
-  { href: "/#pengalaman", label: "Pengalaman", sections: ["pengalaman"], mobile: true },
-  { href: "/#proyek", label: "Proyek", sections: ["proyek", "portofolio", "musik"], mobile: true },
-  { href: "/#kontak", label: "Kontak", sections: ["kontak"], mobile: true },
+  { href: "/#beranda", label: "Home", sections: ["beranda"], mobile: false },
+  { href: "/#tentang", label: "About", sections: ["tentang"], mobile: true },
+  { href: "/#pengalaman", label: "Experience", sections: ["pengalaman"], mobile: true },
+  { href: "/#proyek", label: "Projects", sections: ["proyek", "portofolio", "musik"], mobile: true },
+  { href: "/#kontak", label: "Contact", sections: ["kontak"], mobile: true },
 ];
 const SPY_IDS = links.flatMap((l) => l.sections);
 
@@ -106,7 +106,7 @@ export function Nav() {
           aria-label="Navigasi utama"
           className="pointer-events-auto flex items-center gap-1 rounded-full border border-white/15 bg-[rgba(8,10,20,0.72)] p-1.5 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md"
         >
-          <ul ref={list} className="relative flex items-center text-[13px] font-semibold md:text-[15px]">
+          <ul ref={list} lang="en" className="relative flex items-center text-[13px] font-semibold md:text-[15px]">
             <span
               ref={pill}
               aria-hidden

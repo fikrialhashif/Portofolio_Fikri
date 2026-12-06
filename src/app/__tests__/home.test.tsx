@@ -9,8 +9,8 @@ describe("home page", () => {
   it("leads with the name and the two primary actions", () => {
     render(<Page />);
     expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(/Fikri\s+Al Hashif/);
-    expect(screen.getByRole("link", { name: /Lihat Proyek/i })).toHaveAttribute("href", "#proyek");
-    const cv = screen.getAllByRole("link", { name: /Unduh CV/i, hidden: true });
+    expect(screen.getByRole("link", { name: /View Projects/i })).toHaveAttribute("href", "#proyek");
+    const cv = screen.getAllByRole("link", { name: /Download CV/i, hidden: true });
     expect(cv.length).toBe(2);
     cv.forEach((a) => {
       expect(a).toHaveAttribute("href", CV_PUBLIC_PATH);
@@ -20,13 +20,13 @@ describe("home page", () => {
 
   it("hides the CV button when the file is missing", () => {
     render(<Hero cvAvailable={false} />);
-    expect(screen.queryByText(/Unduh CV/i)).toBeNull();
+    expect(screen.queryByText(/Download CV/i)).toBeNull();
   });
 
   it("features the attendance project with its trial status", () => {
     render(<Page />);
     const featured = document.getElementById("proyek-unggulan")!;
-    expect(within(featured).getByText("Uji coba")).toBeInTheDocument();
+    expect(within(featured).getByText("In Testing")).toBeInTheDocument();
     expect(within(featured).getByRole("link", { name: /detail/i })).toHaveAttribute(
       "href",
       "/proyek/absensi-karyawan-mobile",
@@ -124,10 +124,10 @@ describe("portfolio tabs", () => {
     render(<Page />);
     const tabs = screen.getAllByRole("tab");
     expect(tabs.map((t) => t.textContent)).toEqual([
-      "Proyek Magang7",
-      "Proyek Kampus8",
-      "Sertifikasi & Organisasi3",
-      "Keahlian11",
+      "Internship Projects7",
+      "Campus Projects8",
+      "Certifications & Organizations3",
+      "Skills11",
     ]);
     expect(tabs[0]).toHaveAttribute("aria-selected", "true");
     fireEvent.click(tabs[1]);
@@ -138,9 +138,9 @@ describe("portfolio tabs", () => {
     fireEvent.keyDown(tabs[2], { key: "Home" });
     expect(tabs[0]).toHaveAttribute("aria-selected", "true");
     // Folder di "Tentang saya" menampilkan jumlah dari data, dan tombol "ooo" membuka tab yang sesuai.
-    expect(screen.getByRole("button", { name: "Proyek Magang: 7. Buka folder" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Proyek Kampus: 8. Buka folder" })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("link", { name: "Buka tab Proyek Kampus di Portofolio" }));
+    expect(screen.getByRole("button", { name: "Internship Projects: 7. Open folder" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Campus Projects: 8. Open folder" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("link", { name: "Open Campus Projects in Portfolio" }));
     expect(tabs[1]).toHaveAttribute("aria-selected", "true");
   });
 });

@@ -13,20 +13,20 @@ import { Timeline } from "../Timeline";
 const folders: Folder[] = [
   {
     key: "magang",
-    label: "Proyek Magang",
+    label: "Internship Projects",
     count: projects.length,
     tab: "magang",
     kind: "project",
     docs: projects.map((p) => ({
       title: p.title,
-      meta: p.status ?? "Proyek magang",
+      meta: p.status ?? "Internship project",
       chips: p.stack,
       href: `/proyek/${p.slug}`,
     })),
   },
   {
     key: "sertifikat",
-    label: "Sertifikat",
+    label: "Certificates",
     count: profile.certifications.length,
     tab: "sertifikasi",
     kind: "certificate",
@@ -34,7 +34,7 @@ const folders: Folder[] = [
   },
   {
     key: "kampus",
-    label: "Proyek Kampus",
+    label: "Campus Projects",
     count: profile.campusProjects.length,
     tab: "kampus",
     kind: "campus",
@@ -56,17 +56,17 @@ export function About({ cvAvailable = false }: { cvAvailable?: boolean }) {
       <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
         <div className="text-center">
           <p className="font-mono text-sm text-accent">
-            <Scramble text="// tentang saya" />
+            <Scramble text="// about me" />
           </p>
-          <h2 id="judul-tentang" className="mt-2 font-display text-4xl font-bold tracking-tight md:text-6xl">
-            <SplitReveal text="Tentang Saya" />
+          <h2 id="judul-tentang" lang="en" className="mt-2 font-display text-4xl font-bold tracking-tight md:text-6xl">
+            <SplitReveal text="About Me" />
           </h2>
         </div>
 
         <div className="mt-6 grid items-center gap-10 md:mt-12 md:grid-cols-[1fr_1.05fr_1fr] md:gap-8">
           {/* Kiri: sapaan dan nama */}
           <div className="order-2 text-center md:order-1 md:text-left">
-            <p className="text-gradient font-display text-4xl font-bold md:text-5xl">Halo, saya</p>
+            <p lang="en" className="text-gradient font-display text-4xl font-bold md:text-5xl">Hi, I&apos;m</p>
             <p className="mt-2 font-display text-4xl font-bold leading-[1.05] tracking-tight md:text-5xl">
               {[first, ...rest].map((w) => (
                 <span key={w} className="block">
@@ -81,7 +81,7 @@ export function About({ cvAvailable = false }: { cvAvailable?: boolean }) {
                 rel="noopener"
                 className={`${btn} mt-8 bg-accent-strong text-white shadow-[0_10px_30px_-10px_rgba(37,99,235,0.8)] hover:bg-accent`}
               >
-                <DownloadIcon /> Lihat CV
+                <DownloadIcon /> View CV
               </a>
             )}
           </div>
@@ -103,8 +103,8 @@ export function About({ cvAvailable = false }: { cvAvailable?: boolean }) {
               />
             </div>
             <figcaption className="mt-1 text-center font-mono text-xs text-muted">
-              <span className="hint-hover">{"// arahkan kursor ke foto · klik untuk melihat penuh"}</span>
-              <span className="hint-touch">{"// ketuk foto"}</span>
+              <span className="hint-hover">{"// hover the photo · click to reveal"}</span>
+              <span className="hint-touch">{"// tap the photo"}</span>
             </figcaption>
           </figure>
 
@@ -115,7 +115,7 @@ export function About({ cvAvailable = false }: { cvAvailable?: boolean }) {
               href="#portofolio"
               className={`${btn} mt-8 border border-accent/50 bg-accent/10 text-white hover:bg-accent/20`}
             >
-              <CodeIcon /> Jelajahi Portofolio
+              <CodeIcon /> Explore Portfolio
             </a>
           </div>
         </div>
@@ -124,7 +124,7 @@ export function About({ cvAvailable = false }: { cvAvailable?: boolean }) {
 
         <div className="mx-auto mt-20 max-w-2xl">
           <h3 className="font-mono text-sm text-accent">
-            <Scramble text="// pendidikan" />
+            <Scramble text="// education" />
           </h3>
           <Timeline className="mt-4 space-y-6 pl-6">
             {profile.education.map((e) => (

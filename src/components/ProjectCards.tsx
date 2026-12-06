@@ -25,7 +25,7 @@ export function ProjectCards({ projects }: { projects: Project[] }) {
                 </span>
                 {p.featured && (
                   <span className="absolute right-3 top-3 rounded-full bg-accent-strong px-2.5 py-0.5 text-[11px] font-semibold text-white">
-                    Unggulan
+                    Featured
                   </span>
                 )}
               </span>
@@ -41,7 +41,7 @@ export function ProjectCards({ projects }: { projects: Project[] }) {
                   ))}
                 </span>
                 <span className="mt-5 inline-flex w-max items-center gap-1.5 rounded-full border border-line px-3.5 py-1.5 text-xs font-semibold transition-colors group-hover:border-accent group-hover:bg-accent-strong group-hover:text-white">
-                  Detail <ArrowUpRightIcon className="h-3.5 w-3.5" />
+                  Details <ArrowUpRightIcon className="h-3.5 w-3.5" />
                 </span>
               </span>
             </Link>

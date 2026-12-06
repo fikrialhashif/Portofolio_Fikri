@@ -8,7 +8,7 @@ export function Experience() {
   return (
     <section id="pengalaman" aria-labelledby="judul-pengalaman" className="border-y border-line/60 bg-surface/20">
       <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
-        <SectionHeading label="// pengalaman" title="Pengalaman" id="judul-pengalaman" />
+        <SectionHeading label="// experience" title="Experience" id="judul-pengalaman" />
         <Timeline className="space-y-4 pl-6">
           {profile.experiences.map((e) => (
             <Reveal as="li" key={e.company} className="relative">

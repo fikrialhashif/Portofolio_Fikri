@@ -2,11 +2,11 @@ import { profile } from "@/data/profile";
 import { ArrowUpIcon, GithubIcon, LinkedinIcon, MailIcon } from "./icons";
 
 const nav = [
-  { href: "/#beranda", label: "Beranda" },
-  { href: "/#tentang", label: "Tentang" },
-  { href: "/#pengalaman", label: "Pengalaman" },
-  { href: "/#portofolio", label: "Portofolio" },
-  { href: "/#kontak", label: "Kontak" },
+  { href: "/#beranda", label: "Home" },
+  { href: "/#tentang", label: "About" },
+  { href: "/#pengalaman", label: "Experience" },
+  { href: "/#portofolio", label: "Portfolio" },
+  { href: "/#kontak", label: "Contact" },
 ];
 
 export function Footer() {
@@ -28,8 +28,8 @@ export function Footer() {
           </p>
         </div>
         <div>
-          <p className="font-mono text-xs font-semibold uppercase text-accent-soft">Navigasi</p>
-          <ul className="mt-3 space-y-2 text-sm">
+          <p className="font-mono text-xs font-semibold uppercase text-accent-soft">Navigation</p>
+          <ul lang="en" className="mt-3 space-y-2 text-sm">
             {nav.map((l) => (
               <li key={l.href}>
                 <a href={l.href} className="text-muted transition-colors hover:text-fg">
@@ -40,7 +40,7 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <p className="font-mono text-xs font-semibold uppercase text-accent-soft">Terhubung</p>
+          <p className="font-mono text-xs font-semibold uppercase text-accent-soft">Connect</p>
           <ul className="mt-3 flex gap-2">
             {social.map(({ href, label, Icon, external }) => (
               <li key={label}>
@@ -66,7 +66,7 @@ export function Footer() {
           href="#konten"
           className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line px-3 transition-colors hover:border-accent hover:text-fg"
         >
-          Kembali ke atas <ArrowUpIcon className="h-3.5 w-3.5" />
+          Back to top <ArrowUpIcon className="h-3.5 w-3.5" />
         </a>
       </div>
     </footer>

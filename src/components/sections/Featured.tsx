@@ -8,7 +8,7 @@ import { Tilt } from "../Tilt";
 export function Featured({ project }: { project: Project }) {
   return (
     <section id="proyek" aria-labelledby="judul-proyek" className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
-      <SectionHeading label="// proyek unggulan" title="Proyek" id="judul-proyek" />
+      <SectionHeading label="// featured projects" title="Featured Projects" id="judul-proyek" />
       <PinFeatures>
         <article id="proyek-unggulan" className="glass rounded-3xl border border-line p-6 md:p-10">
           <div className="flex flex-wrap items-center gap-3">
@@ -17,7 +17,7 @@ export function Featured({ project }: { project: Project }) {
                 {project.status}
               </span>
             )}
-            <span className="font-mono text-xs text-muted">Magang · PT Bumi Siak Pusako</span>
+            <span className="font-mono text-xs text-muted">Internship · PT Bumi Siak Pusako</span>
           </div>
           <div className="mt-6 grid gap-10 md:grid-cols-[1.2fr_1fr]">
             <div>
@@ -27,7 +27,7 @@ export function Featured({ project }: { project: Project }) {
                 <span className="font-mono text-xs text-accent">peran → </span>
                 {project.role}
               </p>
-              <ul className="mt-4 flex flex-wrap gap-2" aria-label="Stack">
+              <ul className="mt-4 flex flex-wrap gap-2" aria-label="Tech stack">
                 {project.stack.map((s) => (
                   <li key={s}>
                     <Tag>{s}</Tag>
@@ -38,7 +38,7 @@ export function Featured({ project }: { project: Project }) {
                 href={`/proyek/${project.slug}`}
                 className="mt-8 inline-flex min-h-11 items-center gap-2 font-semibold text-accent hover:underline"
               >
-                Lihat detail proyek <span aria-hidden>→</span>
+                View project details <span aria-hidden>→</span>
               </Link>
             </div>
             {project.features && (

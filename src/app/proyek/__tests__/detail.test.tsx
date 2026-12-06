@@ -14,27 +14,27 @@ afterEach(() => vi.unstubAllEnvs());
 describe("project detail page", () => {
   it("shows the filled sections of the featured project", async () => {
     await renderProject("absensi-karyawan-mobile");
-    for (const h of ["Peran saya", "Fitur", "Stack", "Tantangan & solusi", "Hasil"]) {
+    for (const h of ["My Role", "Features", "Tech Stack", "Challenges & Solutions", "Results"]) {
       expect(screen.getByRole("heading", { name: h })).toBeInTheDocument();
     }
     expect(document.body.textContent).toContain(
       "Saya mempelajari Flutter dari nol selama magang, memakai AI sebagai alat bantu belajar",
     );
-    expect(screen.getByText("Uji coba")).toBeInTheDocument();
+    expect(screen.getByText("In Testing")).toBeInTheDocument();
   });
 
   it("hides empty sections and never says PLACEHOLDER in production", async () => {
     vi.stubEnv("NODE_ENV", "production");
     await renderProject("monitoring-kontrak-lelang");
     expect(document.body.textContent).not.toMatch(/PLACEHOLDER/);
-    expect(screen.queryByRole("heading", { name: "Tantangan & solusi" })).toBeNull();
-    expect(screen.getByRole("heading", { name: "Peran saya" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Challenges & Solutions" })).toBeNull();
+    expect(screen.getByRole("heading", { name: "My Role" })).toBeInTheDocument();
   });
 
   it("shows a placeholder box for empty sections in development", async () => {
     vi.stubEnv("NODE_ENV", "development");
     await renderProject("monitoring-kontrak-lelang");
-    expect(screen.getByText("[PLACEHOLDER: isi tantangan & solusi]")).toBeInTheDocument();
+    expect(screen.getByText("[PLACEHOLDER: isi challenges & solutions]")).toBeInTheDocument();
   });
 
   it("links to the next project", async () => {

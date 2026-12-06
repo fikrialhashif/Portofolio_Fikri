@@ -84,7 +84,7 @@ export default async function ProjectPage({ params }: Props) {
         href="/#proyek"
         className="inline-flex min-h-11 items-center gap-2 font-mono text-sm text-muted hover:text-accent"
       >
-        <span aria-hidden>←</span> Kembali ke proyek
+        <span aria-hidden>←</span> Back to projects
       </Link>
 
       <header className="mt-6 border-b border-line pb-10">
@@ -94,7 +94,7 @@ export default async function ProjectPage({ params }: Props) {
               {project.status}
             </span>
           )}
-          <span className="font-mono text-xs text-muted">Magang · PT Bumi Siak Pusako</span>
+          <span className="font-mono text-xs text-muted">Internship · PT Bumi Siak Pusako</span>
         </div>
         <h1 className="mt-5 font-display text-4xl font-bold leading-[1.05] tracking-tight [overflow-wrap:anywhere] md:text-6xl">
           {project.title}
@@ -119,8 +119,8 @@ export default async function ProjectPage({ params }: Props) {
         ))}
       </div>
 
-      <nav aria-label="Proyek lain" className="mt-12 border-t border-line pt-8">
-        <p className="font-mono text-xs text-muted">proyek berikutnya</p>
+      <nav aria-label="Other projects" className="mt-12 border-t border-line pt-8">
+        <p className="font-mono text-xs text-muted">next project</p>
         <Link
           href={`/proyek/${next.slug}`}
           className="mt-2 inline-flex min-h-11 items-center gap-3 font-display text-2xl font-bold hover:text-accent md:text-3xl"
