@@ -7,6 +7,7 @@ import type { Project } from "./types";
 export const projects: Project[] = [
   {
     slug: "absensi-karyawan-mobile",
+    art: "attendance",
     title: "Sistem Absensi Karyawan Mobile",
     summary:
       "Aplikasi absensi karyawan berbasis mobile dengan pengenalan wajah, validasi lokasi GPS, dan dukungan absen offline.",
@@ -29,6 +30,7 @@ export const projects: Project[] = [
   },
   {
     slug: "monitoring-kontrak-lelang",
+    art: "contract",
     title: "Sistem Monitoring Kontrak Lelang",
     summary: "Memantau kontrak lelang dari berbagai vendor.",
     role: "Backend",
@@ -36,6 +38,7 @@ export const projects: Project[] = [
   },
   {
     slug: "spd-dpd",
+    art: "travel",
     title: "Sistem SPD & DPD",
     summary: "Pengelolaan Surat Perjalanan Dinas (SPD) dan Deklarasi Perjalanan Dinas (DPD).",
     role: "Frontend",
@@ -43,6 +46,7 @@ export const projects: Project[] = [
   },
   {
     slug: "pengumpulan-media-kolektif",
+    art: "media",
     title: "Sistem Pengumpulan Media Kolektif",
     summary: "Mengumpulkan media berupa gambar dan file dari seluruh departemen perusahaan.",
     role: "Backend",
@@ -50,6 +54,7 @@ export const projects: Project[] = [
   },
   {
     slug: "peminjaman-ruangan",
+    art: "room",
     title: "Sistem Peminjaman Ruangan",
     summary: "Peminjaman ruangan perusahaan, seperti aula dan ruang rapat.",
     role: "Backend (Laravel)",
@@ -57,6 +62,7 @@ export const projects: Project[] = [
   },
   {
     slug: "tlht",
+    art: "audit",
     title: "Sistem TLHT",
     summary: "Tindak Lanjut Hasil Temuan (TLHT): menindaklanjuti hasil temuan audit.",
     role: "Frontend",
@@ -64,6 +70,7 @@ export const projects: Project[] = [
   },
   {
     slug: "website-template",
+    art: "template",
     title: "Website Template for Future Project",
     summary: "Fondasi siap pakai untuk proyek-proyek web berikutnya.",
     role: "Solo, fullstack",
@@ -80,4 +87,9 @@ export function getProject(slug: string): Project | undefined {
 export function getAdjacentProject(slug: string): Project {
   const i = projects.findIndex((p) => p.slug === slug);
   return projects[(i + 1) % projects.length];
+}
+
+export function getPrevProject(slug: string): Project {
+  const i = projects.findIndex((p) => p.slug === slug);
+  return projects[(i - 1 + projects.length) % projects.length];
 }

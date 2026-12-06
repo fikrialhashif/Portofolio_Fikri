@@ -8,14 +8,20 @@ export type Project = {
   stack: string[];
   featured?: boolean;
   status?: string;
+  /** Ilustrasi SVG di halaman detail (buatan sendiri, data contoh; bukan tangkapan layar). */
+  art?: ProjectArt;
   // Field cerita di bawah ini opsional. Biarkan kosong jika belum ada datanya:
   // di situs produksi bagian yang kosong otomatis disembunyikan.
   problem?: string;
+  /** Alur pakai dari sudut pandang pengguna, 3–5 langkah singkat. */
+  flow?: string[];
   features?: string[];
   challenge?: string;
   solution?: string;
   result?: string;
 };
+
+export type ProjectArt = "attendance" | "contract" | "travel" | "media" | "room" | "audit" | "template";
 
 export type CampusArt = "isbn" | "rpg" | "isp" | "iot" | "energy" | "gis" | "virus" | "library";
 

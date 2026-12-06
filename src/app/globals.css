@@ -586,6 +586,13 @@ html.preloading body > :not(.preloader) * {
 @keyframes ca-reticle { 0%, 100% { transform: translate(0, 0) rotate(0); } 33% { transform: translate(-120px, -56px) rotate(60deg); } 66% { transform: translate(110px, -70px) rotate(120deg); } }
 @keyframes ca-ring { 50% { transform: scale(1.12); opacity: 0.4; } }
 @keyframes ca-orbit { to { transform: rotate(360deg); } }
+/* Halaman detail proyek: kartu temuan berpindah kolom (Temuan → Tindak lanjut → Selesai). */
+.pa-move { animation: pa-move 6s ease-in-out infinite; }
+@keyframes pa-move {
+  0%, 12% { transform: translateX(-96px); }
+  38%, 62% { transform: translateX(0); }
+  88%, 100% { transform: translateX(96px); }
+}
 @keyframes ca-rise { from { transform: translateY(0); opacity: 0.9; } to { transform: translateY(-150px); opacity: 0.08; } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -648,3 +655,8 @@ html.preloading body > :not(.preloader) * {
     animation: none !important;
   }
 }
+
+/* Titik status berdenyut (pengganti animate-ping: opasitas minimum 0.08, bukan 0). */
+.status-ping { animation: status-ping 1.4s cubic-bezier(0, 0, 0.2, 1) infinite; }
+@keyframes status-ping { 75%, 100% { transform: scale(2.2); opacity: 0.08; } }
+@media (prefers-reduced-motion: reduce) { .status-ping { animation: none; } }

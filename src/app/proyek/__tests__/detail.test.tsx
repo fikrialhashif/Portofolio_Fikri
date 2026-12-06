@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import ProjectPage, { generateMetadata, generateStaticParams } from "../[slug]/page";
-import { getAdjacentProject } from "@/data/projects";
+import { getAdjacentProject, getPrevProject } from "@/data/projects";
 
 const params = (slug: string) => Promise.resolve({ slug });
 
@@ -14,9 +14,14 @@ afterEach(() => vi.unstubAllEnvs());
 describe("project detail page", () => {
   it("shows the filled sections of the featured project", async () => {
     await renderProject("absensi-karyawan-mobile");
-    for (const h of ["My Role", "Features", "Tech Stack", "Challenges & Solutions", "Results"]) {
-      expect(screen.getByRole("heading", { name: h })).toBeInTheDocument();
+    for (const h of ["Features", "Challenges & Solutions", "Results"]) {
+      expect(screen.getByRole("heading", { name: new RegExp(h) })).toBeInTheDocument();
     }
+    // Peran dan stack ada di kartu ringkasan, bukan sebagai bagian terpisah.
+    expect(screen.getByText("my role")).toBeInTheDocument();
+    expect(screen.getByText("Mobile developer: mengembangkan aplikasi Flutter")).toBeInTheDocument();
+    expect(screen.getByRole("list", { name: "Tech stack" })).toHaveTextContent("OpenCV");
+    expect(screen.getByText("ilustrasi")).toBeInTheDocument();
     expect(document.body.textContent).toContain(
       "Saya mempelajari Flutter dari nol selama magang, memakai AI sebagai alat bantu belajar",
     );
@@ -27,20 +32,24 @@ describe("project detail page", () => {
     vi.stubEnv("NODE_ENV", "production");
     await renderProject("monitoring-kontrak-lelang");
     expect(document.body.textContent).not.toMatch(/PLACEHOLDER/);
-    expect(screen.queryByRole("heading", { name: "Challenges & Solutions" })).toBeNull();
-    expect(screen.getByRole("heading", { name: "My Role" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: /Challenges & Solutions/ })).toBeNull();
+    expect(screen.queryByRole("heading", { name: /How It Works/ })).toBeNull();
+    expect(screen.getByText("Backend")).toBeInTheDocument();
   });
 
   it("shows a placeholder box for empty sections in development", async () => {
     vi.stubEnv("NODE_ENV", "development");
     await renderProject("monitoring-kontrak-lelang");
     expect(screen.getByText("[PLACEHOLDER: isi challenges & solutions]")).toBeInTheDocument();
+    expect(screen.getByText("[PLACEHOLDER: isi how it works]")).toBeInTheDocument();
   });
 
-  it("links to the next project", async () => {
+  it("links to the previous and next project", async () => {
     await renderProject("tlht");
     const next = getAdjacentProject("tlht");
+    const prev = getPrevProject("tlht");
     expect(screen.getByRole("link", { name: new RegExp(next.title) })).toHaveAttribute("href", `/proyek/${next.slug}`);
+    expect(screen.getByRole("link", { name: new RegExp(prev.title) })).toHaveAttribute("href", `/proyek/${prev.slug}`);
   });
 });
 

@@ -4,7 +4,7 @@ import { Link } from "next-view-transitions";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Project } from "@/data/types";
 import { MOTION_OK, canAnimate, getGsap } from "@/lib/gsap";
-import { TECH_ICONS } from "@/lib/techIcons";
+import { StackChips } from "../StackChips";
 import { Magnetic } from "../Magnetic";
 import { smoothScrollTo } from "../SmoothScroll";
 import { Tilt } from "../Tilt";
@@ -102,7 +102,7 @@ export function FeaturedShowcase({ project }: { project: Project }) {
             {project.status && (
               <span className="inline-flex items-center gap-2 rounded-full border border-accent/50 bg-accent/10 px-3 py-1 font-mono text-xs text-accent">
                 <span className="relative flex h-2 w-2" aria-hidden>
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75 motion-reduce:animate-none" />
+                  <span className="absolute inline-flex h-full w-full status-ping rounded-full bg-accent opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
                 </span>
                 {project.status}
@@ -116,32 +116,7 @@ export function FeaturedShowcase({ project }: { project: Project }) {
             <span className="font-mono text-xs text-accent">peran → </span>
             {project.role}
           </p>
-          <ul className="mt-4 flex flex-wrap gap-2" aria-label="Tech stack">
-            {project.stack.map((s) => {
-              const icon = TECH_ICONS[s];
-              return (
-                <li
-                  key={s}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-bg/50 px-2.5 py-1.5 font-mono text-xs transition-colors hover:border-accent/60"
-                >
-                  {icon && (
-                    <svg
-                      viewBox="0 0 24 24"
-                      aria-hidden
-                      className="h-3.5 w-3.5"
-                      style={{ color: icon.color }}
-                      {...(icon.stroke
-                        ? { fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" }
-                        : { fill: "currentColor" })}
-                    >
-                      <path d={icon.path} />
-                    </svg>
-                  )}
-                  {s}
-                </li>
-              );
-            })}
-          </ul>
+          <StackChips stack={project.stack} className="mt-4" />
         </div>
 
         {n > 0 && (

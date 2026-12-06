@@ -1,6 +1,6 @@
 import type { Project } from "@/data/types";
 
-export type SectionKey = "problem" | "role" | "features" | "stack" | "challenge" | "result";
+export type SectionKey = "problem" | "role" | "flow" | "features" | "stack" | "challenge" | "result";
 export type Section = {
   key: SectionKey;
   label: string;
@@ -17,6 +17,7 @@ export function getProjectSections(p: Project): Section[] {
   return [
     { key: "problem", label: "Problem", value: p.problem },
     { key: "role", label: "My Role", value: p.role },
+    { key: "flow", label: "How It Works", value: p.flow },
     { key: "features", label: "Features", value: p.features },
     { key: "stack", label: "Tech Stack", value: p.stack },
     {
