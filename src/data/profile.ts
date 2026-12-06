@@ -20,11 +20,13 @@ export const profile: Profile = {
       program: "Sarjana Terapan (D4) Teknik Informatika",
       period: "Agu 2023 – Okt 2027 (perkiraan)",
       note: "IPK 3.40/4.00 · Mahasiswa aktif semester 7",
+      logo: { src: "/images/logos/politeknik-caltex-riau-light.png", width: 955, height: 121 },
     },
     {
       school: "SMKN 5 Pekanbaru",
       program: "Teknik Komputer dan Jaringan (TKJ)",
       period: "Jul 2020 – Mei 2023",
+      logo: { src: "/images/logos/smkn-5-pekanbaru.png", width: 225, height: 220 },
     },
   ],
   experiences: [

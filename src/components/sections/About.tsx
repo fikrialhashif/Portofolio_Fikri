@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { CV_PUBLIC_PATH } from "@/lib/cv";
@@ -135,7 +136,20 @@ export function About({ cvAvailable = false }: { cvAvailable?: boolean }) {
                   className="absolute -left-[1.85rem] top-2 h-2.5 w-2.5 rounded-full border-2 border-accent bg-bg"
                 />
                 <p className="font-mono text-xs text-muted">{e.period}</p>
-                <p className="mt-1 font-display text-lg font-bold">{e.school}</p>
+                <div className="mt-2 flex items-center gap-4">
+                  {e.logo && (
+                    <span className="flex h-16 shrink-0 items-center">
+                      <Image
+                        src={e.logo.src}
+                        width={e.logo.width}
+                        height={e.logo.height}
+                        alt={`Logo ${e.school}`}
+                        className={e.logo.width > e.logo.height * 2 ? "h-9 w-auto sm:h-11" : "h-16 w-auto drop-shadow-[0_6px_18px_rgba(59,130,246,0.35)]"}
+                      />
+                    </span>
+                  )}
+                </div>
+                <p className="mt-3 font-display text-lg font-bold">{e.school}</p>
                 <p>{e.program}</p>
                 {e.note && <p className="text-sm text-muted">{e.note}</p>}
               </li>

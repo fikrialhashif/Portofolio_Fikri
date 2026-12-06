@@ -39,6 +39,8 @@ export type Education = {
   program: string;
   period: string;
   note?: string;
+  /** Logo instansi berlatar transparan di public/images/logos (ukuran asli file, untuk rasio). */
+  logo?: { src: string; width: number; height: number };
 };
 
 export type Profile = {
