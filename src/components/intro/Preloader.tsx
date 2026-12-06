@@ -272,6 +272,7 @@ export function Preloader() {
   return (
     <div
       ref={root}
+      data-pre-ready={ready || undefined}
       className="preloader fixed inset-0 z-[100] flex-col overflow-hidden bg-bg"
       style={{
         backgroundImage:
@@ -295,7 +296,7 @@ export function Preloader() {
           </span>
         </div>
 
-        <div className="px-5 md:px-10">
+        <div className="px-5 text-center md:px-10">
           <p className="sr-only" aria-live="polite">
             {ready ? `Portofolio ${profile.name} siap. Tekan Enter untuk masuk.` : `Memuat portofolio ${profile.name}`}
           </p>
@@ -306,7 +307,7 @@ export function Preloader() {
             {words.map((w, wi) => (
               <span
                 key={wi}
-                className="pre-mask mr-[0.25em] block overflow-hidden pb-[0.06em] md:inline-block md:align-bottom"
+                className="pre-mask mx-[0.125em] block overflow-hidden pb-[0.06em] md:inline-block md:align-bottom"
               >
                 <span data-pre-word className="pre-word inline-block" style={{ "--i": wi } as React.CSSProperties}>
                   {Array.from(w).map((ch) => {
@@ -345,20 +346,6 @@ export function Preloader() {
             </ul>
 
             <div className="flex items-end justify-between gap-6 md:justify-end">
-              {ready && (
-                <p
-                  aria-hidden
-                  data-pre-hint
-                  className="pre-hint flex items-center gap-3 rounded-full border border-accent/40 bg-accent-strong/15 px-4 py-2 font-mono text-xs text-fg backdrop-blur md:text-sm"
-                >
-                  <span className="relative flex h-2.5 w-2.5">
-                    <span className="absolute inset-0 animate-ping rounded-full bg-accent" />
-                    <span className="relative h-2.5 w-2.5 rounded-full bg-accent-soft" />
-                  </span>
-                  <span className="hint-hover">klik di mana saja untuk masuk · Enter</span>
-                  <span className="hint-touch">ketuk layar untuk masuk</span>
-                </p>
-              )}
               <div aria-hidden className="ml-auto flex items-end">
                 <span className="flex font-display text-[clamp(3.5rem,12vw,9rem)] font-bold leading-none tabular-nums">
                   {[0, 1, 2].map((col) => (

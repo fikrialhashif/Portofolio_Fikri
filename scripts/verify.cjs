@@ -110,8 +110,8 @@ async function head(page, url) {
     const t0 = Date.now();
     // Setelah 100% layar menunggu klik pengunjung (klik itu juga mengizinkan efek suara).
     await p
-      .waitForSelector("[data-pre-hint]", { timeout: 10000 })
-      .catch(() => fail("petunjuk \"klik untuk masuk\" tidak muncul dalam 10 detik"));
+      .waitForSelector("[data-pre-ready]", { timeout: 10000 })
+      .catch(() => fail("layar pembuka tidak mencapai 100% dalam 10 detik"));
     await p.waitForTimeout(800);
     if (!(await p.evaluate(() => document.documentElement.classList.contains("preloading"))))
       fail("layar pembuka masuk sendiri tanpa menunggu klik");
